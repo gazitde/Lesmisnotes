@@ -24,7 +24,7 @@ Do not paste an unconditional Google tag into the HTML. Do not set the verificat
 
 ## Consent, collection and URL boundaries
 
-- Basic consent mode: analytics is entirely off before analytics-specific opt-in. Functional storage and spoilers are independent choices. Privacy consent version 3 requires a new analytics choice after this expanded, disclosed event scope. Valid unexpired version-2 records are normalized in memory with their existing functional/media choices and exact expiry preserved, so saved language and bookmarks still work; analytics is forced off. Migration neither persists a new grant nor extends its lifetime.
+- Basic consent mode: analytics is entirely off before analytics-specific opt-in. Functional storage and spoilers are independent choices. Privacy consent version 4 requires a new analytics choice for counts by labelled link. Valid unexpired version-2 and version-3 records are normalized in memory with their existing functional/media choices and exact expiry preserved, so saved language and bookmarks still work; analytics is forced off. Migration neither persists a new grant nor extends its lifetime.
 - Opt-in queues only post-consent events while the tag loads, up to 100 events in memory. Earlier activity is never replayed. Script load failure clears the queue and leaves collection disabled.
 - Withdrawal sets Google's `ga-disable-G-FWWTDG9CHN` flag first, blocks application calls, drops pending events, removes the loader and the owned `lesmis_ga` cookies. A loaded third-party library cannot be unloaded merely by removing its script. Information already transmitted or requests already in flight cannot be recalled. Consent expiry and cross-tab updates use the same shutdown path.
 - Reconsent starts with one current-page pageview, never replays the withdrawn period, and reuses an already-loaded tag without inserting another script.
@@ -33,6 +33,48 @@ Do not paste an unconditional Google tag into the HTML. Do not set the verificat
 - Every event has `page_id`, `ui_language`, `language`, canonical `page_location`, empty `page_referrer`, fixed `page_title`, `active_journey` (one of five IDs or `none`) and `send_to`.
 - Schemas reject extra keys, unknown event names/IDs, arbitrary strings and inconsistent counts. There are no names, emails, free-text answers, search queries, contact contents, submission identifiers, access URLs, user IDs or custom fingerprinting. Google's own basic events, pseudonymous browser identifier and standard connection/device information can still exist after opt-in; analytics is not anonymous.
 - `ad_storage`, `ad_user_data` and `ad_personalization` stay denied; `allow_google_signals` and `allow_ad_personalization_signals` are false. First-party host-only analytics cookies expire after 180 days without sliding renewal. Google-side report retention is a separate account setting.
+
+## Counts by public link category / ספירת כניסות לפי סוג קישור
+
+For an outreach link, append a single lowercase `via` value, for example
+`https://www.lesmisnotes.com/he/before/?via=theatre`. If the link already has a
+query, add `&via=reading` before any fragment. Use a localised HTML destination.
+A direct PDF download does not run the analytics code.
+
+| via | GA4 event name / שם האירוע | Suggested use / שימוש |
+| --- | --- | --- |
+| reading | entry_reading | Reading groups / קבוצות קריאה |
+| theatre | entry_theatre | Theatre / תיאטרון |
+| press | entry_press | Press / עיתונות |
+| podcast | entry_podcast | Podcast / הסכת |
+| social | entry_social | Social channels / רשתות חברתיות |
+| teachers | entry_teachers | Educators / הוראה |
+| library | entry_library | Libraries / ספריות |
+| calendar | entry_calendar | Reading calendar / לוח קריאה |
+
+In GA4 Events, filter by names beginning with `entry_`. No custom dimension is
+required. The event has the same sanitised fields as a pageview. A fixed event
+name indicates the link label only. It cannot tell who sent the link, establish
+a unique visit, or show whether a recipient read anything. The diagnostics field
+`attribution` describes automatic campaign and referrer attribution only.
+
+The first analytics start with consent in a document checks the current URL once.
+There is no pre-consent capture, label storage, or later backfill. Leaving the
+labelled page before accepting can lose the count. Reloads can count again.
+Unknown or duplicate labels and reader-bound links are ignored. Changing page,
+language or consent in that document cannot produce another entry. Pending events
+are discarded on withdrawal or script failure.
+
+הוסיפו לקישור לעמוד באתר סימון אחד מהרשימה. בדוח האירועים של GA4 סננו שמות
+המתחילים ב־`entry_`. הספירה מתייחסת לסוג הקישור בלבד. קישור שהועבר הלאה
+ימשיך לשאת את אותו סימון. אין להסיק ממנה כמה אנשים הגיעו, מהיכן הגיעו בפועל
+או כמה מהם קראו פרק. הורדה ישירה של קובץ אינה מפעילה את קוד המדידה.
+
+רק לאחר הסכמה למדידה, ובהפעלה הראשונה בעמוד הטעון, נבדק הקישור הפתוח באותו רגע.
+לא נאספים סימונים לפני ההסכמה, ובהמשך אין שחזור של הסימון אם המשתמש כבר עבר
+לעמוד אחר. סימון כפול או לא מוכר וקישור עם מיקום קורא אישי אינם נספרים.
+טעינה מחדש עשויה להיספר פעם נוספת. השדה אינו נשמר במכשיר לצורכי מדידה.
+כתובת המפנה ופרמטרי קמפיין אינם נשלחים גם כשניתנה הסכמה.
 
 ## Event taxonomy
 
@@ -87,7 +129,7 @@ Local VM/source tests were run during implementation. The restricted local execu
 
 ### Interest-led paths and legacy renewal
 
-The three fixed journey identifiers `interest-novel`, `interest-musical`, and `interest-both` use the same four-stop event schema. No free-text interests or URL query values are sent. Valid version-2 analytics grants require one renewed choice for the expanded version-3 scope; prior refusals remain refused, and saved functional preferences are retained. The renewal marker is in memory until a new explicit choice replaces the consent record.
+The three fixed journey identifiers `interest-novel`, `interest-musical`, and `interest-both` use the same four-stop event schema. No free-text interests or raw query strings are sent. Valid version-2 and version-3 analytics grants require one renewed choice for the expanded version-4 scope; prior refusals remain refused, and saved functional preferences are retained. The renewal marker is in memory until a new explicit choice replaces the consent record.
 
 ## Measurement diagnosis, 1 November 2026
 
@@ -99,7 +141,7 @@ These observations alone do not establish a broken tag. Basic consent mode,
 visitor choices, blockers and low traffic must be distinguished from a load failure.
 No account settings or visitor consent defaults were changed in this investigation.
 
-Channel attribution is deliberately suppressed: `ignore_referrer:true`, an empty
+Automatic campaign attribution is deliberately suppressed: `ignore_referrer:true`, an empty
 `page_referrer`, canonical URLs without query strings, and all six campaign fields
 fixed to `not_collected`. Google documents that campaign fields override incoming
 UTM values and that unmatched source/medium combinations are Unassigned. This

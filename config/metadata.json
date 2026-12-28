@@ -25,12 +25,12 @@
     },
     "before": {
       "title": {
-        "he": "לפני שרואים עלובי החיים: הכנה למחזמר ולביקור",
-        "en": "Before seeing Les Misérables: a spoiler-safe theatre guide"
+        "he": "לפני שרואים את עלובי החיים: מדריך למחזמר בלי ספוילרים",
+        "en": "Before seeing Les Misérables: a spoiler-free musical guide"
       },
       "description": {
-        "he": "היכרות חמה עם הסיפור והדמויות, טיפים להקשבה, משך ההצגה ושיקולים לילדים ולמושבים. מידע לונדון מסומן עם מקורות.",
-        "en": "A welcoming introduction to the story, listening tips, family content guidance and seat considerations. London-specific visitor information is clearly sourced."
+        "he": "מי הם ולז׳אן וז׳אבר ומה כדאי לשמוע בפתיחה? היכרות בלי ספוילרים, קישור לעדכון מתיאטרון חיפה ומידע על משך ההצגה, גיל ומושבים בלונדון.",
+        "en": "Meet the characters and learn what to listen for without spoiling the ending. Find Haifa Theatre updates and London running time, age guidance and seating tips."
       },
       "shareCard": {
         "heading": {
@@ -551,12 +551,12 @@
     },
     "israel": {
       "title": {
-        "he": "עלובי החיים בישראל: הקאמרי, הבימה והספר בעברית",
-        "en": "Les Misérables in Israel: Cameri, Habima and Hebrew editions"
+        "he": "עלובי החיים בישראל: תיאטרון חיפה 2027, הקאמרי והבימה",
+        "en": "Les Misérables in Israel: Haifa 2027, Cameri and Habima"
       },
       "description": {
-        "he": "הפקות עלובי החיים בישראל, מדודו פישר לקאסט הבימה, תרגומי הספר לעברית וביצועים ישראליים עם מקורות וקישורים.",
-        "en": "Explore Les Misérables in Israel, from Dudu Fisher and the Cameri to Habima, Hebrew book translations and Israeli performances with source links."
+        "he": "מה הכריז תיאטרון חיפה בחוברת 2027? ארבעים שנה אחרי הפקת הקאמרי, חוזרים לדודו פישר, לאמיר דדון ולרוני דלומי, לביצועים בעברית ולתרגומי הספר.",
+        "en": "Explore Haifa Theatre’s 2027 announcement, 40 years after the Cameri production. Hear Hebrew performances from Habima and discover the novel in translation."
       },
       "shareCard": {
         "heading": {
@@ -574,12 +574,12 @@
     },
     "watch": {
       "title": {
-        "he": "איפה רואים עלובי החיים: הפקות וקישורים רשמיים",
-        "en": "Where to watch Les Misérables: productions and official links"
+        "he": "איפה רואים את עלובי החיים? לוח תיאטרון חיפה, לונדון וצפייה בבית",
+        "en": "Where to watch Les Misérables: Haifa, London and home viewing"
       },
       "description": {
-        "he": "בחרו בין הפקות בימתיות פעילות, הופעות שהוכרזו והקלטות. מידע מתוארך וקישורים למפיקים ולתיאטראות, בעברית ובאנגלית.",
-        "en": "Find current stage productions, announced returns and recorded performances. Dated guidance with direct links to producers and theatres in English and Hebrew."
+        "he": "עלובי החיים נכלל בעונת 2026/27 של תיאטרון חיפה. כאן תוכלו לבדוק מועדים בלוח הרשמי, להכיר הפקות נוספות ולבחור בין הסרט לקונצרט מצולם.",
+        "en": "Check Haifa Theatre’s official calendar for its announced 2026/27 season, find the London production or choose between the film and a recorded concert."
       },
       "shareCard": {
         "heading": {
@@ -656,6 +656,75 @@
           ]
         },
         "artwork": "paris"
+      }
+    },
+    "reading-2027": {
+      "title": {
+        "he": "עלובי החיים ב־365 ימים | לוח קריאה לשנת 2027",
+        "en": "Read Les Misérables in 365 days | 2027 reading calendar"
+      },
+      "description": {
+        "he": "לוח קריאה חינמי להורדה. לכל יום פרק משלו, תקציר והקשר מתוך הרומן המלא של ויקטור הוגו. שבע שאלות לשבוע הראשון במועדון הקריאה.",
+        "en": "A free 2027 calendar for all 365 chapters of Victor Hugo’s Les Misérables, with daily chapter notes, printable PDF and seven book club questions."
+      },
+      "shareCard": {
+        "heading": {
+          "he": [
+            "פרק ביום",
+            "לוח קריאה לשנת 2027"
+          ],
+          "en": [
+            "365 chapters.",
+            "One year."
+          ]
+        },
+        "artwork": "book"
+      }
+    },
+    "on-my-own": {
+      "title": {
+        "he": "לבדי מתוך עלובי החיים | רוני דלומי וגרסאות באנגלית",
+        "en": "On My Own in Les Misérables | Éponine in three performances"
+      },
+      "description": {
+        "he": "למי אפונין שרה? השוואה בין רוני דלומי בהבימה, לוסי תומאס והקונצרט המבוים, עם שאלות להאזנה וקישור לדמות ברומן.",
+        "en": "Compare Roni Dalumi at Habima, Lucy Thomas and the staged concert. Three listening prompts explore how Éponine imagines someone walking beside her."
+      },
+      "shareCard": {
+        "heading": {
+          "he": [
+            "למי אפונין שרה",
+            "את ״לבדי״?"
+          ],
+          "en": [
+            "On My Own",
+            "Three voices"
+          ]
+        },
+        "artwork": "paris"
+      }
+    },
+    "one-day-more": {
+      "title": {
+        "he": "רק עוד יום מתוך עלובי החיים | הבימה, הקונצרט והסרט",
+        "en": "One Day More | Comparing Les Misérables on stage and screen"
+      },
+      "description": {
+        "he": "איך עוקבים אחרי קול אחד בתוך האנסמבל? השוו את רק עוד יום בהבימה, בקונצרט 25 השנה ובמעבר מהבמה למסך.",
+        "en": "Follow one voice in the crowd. Compare One Day More in Hebrew at Habima, in the 25th anniversary concert and in the transition from stage to screen."
+      },
+      "shareCard": {
+        "heading": {
+          "he": [
+            "רק עוד יום",
+            "אחרי מי תעקבו?"
+          ],
+          "en": [
+            "One Day More",
+            "Follow one voice"
+          ]
+        },
+        "artwork": "portraits"
       }
     }
   }

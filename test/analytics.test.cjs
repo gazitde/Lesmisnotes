@@ -8,7 +8,7 @@ const privacy = fs.readFileSync('dist/privacy.js', 'utf8');
 function harness({verified = true, realPrivacy = false} = {}) {
   let permission = false, now = Date.now(); const scripts = [], listeners = {}, disk = new Map(), writes = [];
   const storage = {getItem:k=>disk.get(k)||null,setItem:(k,v)=>disk.set(k,v),removeItem:k=>disk.delete(k)};
-  const c = { SITE_CONFIG:{gaMeasurementId:'G-TEST123',gaEnhancedMeasurementDisabled:verified},
+  const c = { URLSearchParams, SITE_CONFIG:{gaMeasurementId:'G-TEST123',gaEnhancedMeasurementDisabled:verified},
     SITE_METADATA:{origin:'https://www.lesmisnotes.com',pages:{home:{},quiz:{},map:{},contact:{},listening:{},tribute:{canonicalRoute:'listening'}}},
     location:{href:'https://secret.example/unknown/?q=reader@example.com#private-message',search:'?q=reader@example.com',hash:'#private-message'},
     document:{referrer:'https://private.example/?token=secret',title:'Private user text',createElement:()=>({remove(){this.removed=true}}),head:{appendChild:s=>scripts.push(s)},addEventListener:(n,f)=>listeners[n]=f},
@@ -52,7 +52,7 @@ test('analytics: reconsent reuses loaded tag/queue and does not replay prior act
 test('analytics: expiry, cross-tab rejection and upgraded consent invalidate measurement',()=>{
   const h=harness({realPrivacy:true});h.c.SitePrivacy.subscribe(()=>h.A.consent());h.choose(true);h.load();h.advance(181*86400000);h.listeners.timer();assert.equal(h.A.active(),false);assert.equal(h.c['ga-disable-G-TEST123'],true);
   h.choose(true);const choice=h.c.SitePrivacy.choice();h.disk.set(h.c.SitePrivacy.key,JSON.stringify({...choice,analytics:false}));h.listeners.storage({key:h.c.SitePrivacy.key});assert.equal(h.A.track('search_open'),false);
-  h.disk.set(h.c.SitePrivacy.key,JSON.stringify({...choice,version:2}));h.c.SitePrivacy.refresh();assert.equal(h.c.SitePrivacy.allowed('analytics'),false);assert.equal(h.c.SitePrivacy.choice().version,3);
+  h.disk.set(h.c.SitePrivacy.key,JSON.stringify({...choice,version:2}));h.c.SitePrivacy.refresh();assert.equal(h.c.SitePrivacy.allowed('analytics'),false);assert.equal(h.c.SitePrivacy.choice().version,4);
 });
 test('analytics: advertising stays denied; config disables automatic pageview, signal and personalization',()=>{
   const h=harness();h.choose(true);const config=Array.from(h.c.dataLayer).find(x=>x[0]==='config')[2];assert.equal(config.send_page_view,false);assert.equal(config.allow_google_signals,false);assert.equal(config.allow_ad_personalization_signals,false);assert.equal(config.cookie_expires,15552000);assert.equal(config.cookie_update,false);assert.equal(config.cookie_domain,'none');for(const key of ['campaign_id','campaign_source','campaign_medium','campaign_name','campaign_term','campaign_content'])assert.equal(config[key],'not_collected');
@@ -86,10 +86,63 @@ test('privacy upgrade: valid v2 remembering/language/bookmarks survive while ana
   const prior={version:2,savedAt:now-86400000,expiresAt:now+179*86400000,functional:true,analytics:true,media:true};
   h.disk.set(h.c.SitePrivacy.key,JSON.stringify(prior));h.disk.set('barricade-lang','he');h.disk.set('barricade-bookmarks','["map","novel"]');
   h.c.SitePrivacy.refresh();const choice=h.c.SitePrivacy.choice();
-  assert.equal(choice.version,3);assert.equal(choice.functional,true);assert.equal(choice.media,true);assert.equal(choice.analytics,false);
+  assert.equal(choice.version,4);assert.equal(choice.functional,true);assert.equal(choice.media,true);assert.equal(choice.analytics,false);
   assert.equal(choice.savedAt,prior.savedAt);assert.equal(choice.expiresAt,prior.expiresAt);
   assert.equal(h.c.SitePrivacy.get('barricade-lang'),'he');assert.equal(h.c.SitePrivacy.get('barricade-bookmarks'),'["map","novel"]');
   assert.equal(h.disk.get(h.c.SitePrivacy.key),JSON.stringify(prior),'Migration does not persist a new grant or extend expiry');
   h.A.consent();assert.equal(h.scripts.length,0);
   h.advance(181*86400000);h.c.SitePrivacy.refresh();assert.equal(h.c.SitePrivacy.choice(),null);assert.equal(h.c.SitePrivacy.allowed('functional'),false);
+});
+
+test('labelled links count only a fixed event after opt-in, once per document, without exposing the original URL',()=>{
+  for (const label of ['reading','theatre','press','podcast','social','teachers','library','calendar']) {
+    const h=harness({realPrivacy:true});
+    const query='?via='+label+'&focus=chapter%3Ap1-b1-c1&utm_source=private&utm_campaign=secret&q=sensitive';
+    let reads=0;
+    Object.defineProperty(h.c.location,'search',{get(){ reads++; return query; }});
+    h.A.context('listening','he');
+    h.A.consent();
+    assert.equal(reads,0);
+    assert.equal(h.c.dataLayer,undefined);
+    h.choose(true);
+    assert.equal(h.events().length,0);
+    h.A.consent();
+    h.load();
+    assert.deepEqual(h.events().map(([name])=>name),['page_view','entry_'+label]);
+    const payload=h.events()[1][1];
+    assert.equal(payload.page_location,'https://www.lesmisnotes.com/he/listening/');
+    assert.equal(payload.page_referrer,'');
+    assert.equal(payload.campaign_source,'not_collected');
+    assert.doesNotMatch(JSON.stringify(h.c.dataLayer),/private|secret|sensitive|reader@|utm_|via=|p1-b1-c1/);
+    assert.equal(h.A.track('entry_'+label),false);
+    h.A.context('map','he');
+    assert.equal(h.events().filter(([n])=>n.startsWith('entry_')).length,1);
+    assert.deepEqual([...h.disk.keys()],['barricade-consent-v1']);
+    assert.doesNotMatch(h.disk.get(h.c.SitePrivacy.key),/reading|theatre|press|podcast|social|teachers|library|calendar/);
+    h.choose(false);h.choose(true);
+    assert.deepEqual(h.events().map(([name])=>name),['page_view']);
+  }
+});
+
+test('duplicate, unknown, private reader or arbitrary campaign labels never become events',()=>{
+  for (const query of ['?via=reading&via=press','?via=reading&via=reading','?via=press&v%69a=','?via=press&reader=p1-b1-c1','?via=constructor','?via=__proto__','?via=','?via=Press','?via=reading%0a','?via=reader%40example.com','?utm_source=press','?via=press%2Fprivate','?via=social+press']) {
+    const h=harness();h.c.location.search=query;h.choose(true);h.load();
+    assert.deepEqual(h.events().map(([name])=>name),['page_view'],query);
+    h.c.location.search='?via=library';h.A.context('map','he');h.A.consent();
+    assert.deepEqual(h.events().map(([name])=>name),['page_view','page_view']);
+  }
+});
+
+test('link events are never replayed after a failed load, withdrawal or navigation before opt-in',()=>{
+  const h=harness();
+  h.c.location.search='?via=teachers';h.A.context('home','en');h.A.consent();
+  h.c.location.search='';h.A.context('quiz','en');h.choose(true);h.load();
+  assert.deepEqual(h.events().map(([n])=>n),['page_view']);
+  for (const action of ['withdraw','error']){
+    const t=harness();t.c.location.search='?via=podcast';t.choose(true);
+    const stale=t.scripts[0].onload;
+    if(action==='withdraw')t.choose(false);else t.scripts[0].onerror();
+    stale();t.choose(true);t.load();
+    assert.deepEqual(t.events().map(([n])=>n),['page_view']);
+  }
 });

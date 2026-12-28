@@ -67,6 +67,25 @@
     if (name === 'language_change' && values.from_language === values.to_language) return false;
     return publish(name, values);
   }
+  // Read only the current URL at first opt-in. No pre-consent capture or replay.
+  // Static event names make the counts usable without custom GA dimensions.
+  const entryEvents = new Map([
+    ['reading', 'entry_reading'], ['theatre', 'entry_theatre'],
+    ['press', 'entry_press'], ['podcast', 'entry_podcast'],
+    ['social', 'entry_social'], ['teachers', 'entry_teachers'],
+    ['library', 'entry_library'], ['calendar', 'entry_calendar']
+  ]);
+  let entryChecked = false;
+  function countLinkEntry() {
+    if (entryChecked || !active || !allowed()) return;
+    entryChecked = true;
+    if (typeof URLSearchParams !== 'function' || !window.location?.search) return;
+    const params = new URLSearchParams(window.location.search);
+    const labels = params.getAll('via');
+    if (labels.length !== 1 || params.has('reader')) return;
+    const eventName = entryEvents.get(labels[0]);
+    if (eventName) publish(eventName, {});
+  }
   function pageView() {
     if (!active || !allowed()) return;
     const key = safe().page_location;
@@ -109,6 +128,7 @@
     window.gtag('js', new Date());
     window.gtag('config', id, { ...safe(), send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, ignore_referrer: true, cookie_prefix: 'lesmis', cookie_domain: 'none', cookie_path: '/', cookie_expires: 15552000, cookie_update: false, cookie_flags: 'SameSite=Lax;Secure' });
     pageView();
+    countLinkEntry();
     if (loaded) { finish(version); return; }
     script = document.createElement('script'); script.id = 'lesmis-analytics-tag'; script.async = true;
     script.referrerPolicy = 'no-referrer'; script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;

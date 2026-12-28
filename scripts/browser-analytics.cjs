@@ -82,6 +82,14 @@ const equal=(actual,expected,message)=>{assert.deepEqual(actual,expected,message
   serialized=await page.evaluate(()=>JSON.stringify(window.dataLayer));ok(!/Private Person|reader@|confidential|signature|not-real|test-only/.test(serialized),'No contact fields, ticket, or server response data');
   const stalePlayer=await page.evaluate(()=>{window.__oldPlayer=window.__testPlayers?.[0];return !!window.__oldPlayer});
   await consent(false);equal(await page.evaluate(()=>window['ga-disable-G-TEST123']),true,'Withdrawal disables tag');equal((await events()).length,0,'Withdrawal clears pending/history queue');await go('map');await page.locator('[data-geo-place="bastille"]').click();if(stalePlayer)await page.evaluate(()=>window.__oldPlayer.options.events.onStateChange({data:1}));equal((await events()).length,0,'Route, map and stale player remain silent after withdrawal');equal(tagRequests,1,'Withdrawal never reloads tag');
+  await page.goto(base+'/he/before/?via=theatre&utm_source=private-label');
+  equal(await count('entry_theatre'),0,'A labelled URL is silent without consent');
+  await consent(true);await page.waitForFunction(()=>window.SiteAnalytics.active());
+  equal(await count('entry_theatre'),1,'One allowlisted entry on the consenting page');
+  equal((await named('entry_theatre'))[0].page_id,'before','Canonical route only');
+  ok(!/private-label|utm_source|via=/.test(await page.evaluate(()=>JSON.stringify(window.dataLayer))),'No raw URL label or campaign content');
+  await go('home');equal(await count('entry_theatre'),1,'SPA navigation never duplicates the entry count');
+  await consent(false);
   equal(forbiddenRequests,0,'No real GA collection request attempted');
   await context.close();
   console.log(`PASS: ${checks} analytics browser assertions; all five journeys, HE/EN/Back/Forward, search, map, quiz, media, bookmarks, sharing, contact and withdrawal. All external requests mocked/blocked; zero real analytics or mail traffic.`);

@@ -20,3 +20,16 @@ for(const lang of ['en','he']){
  });
  test(`prior rejection remains respected without renewed prompt (${lang})`,()=>{const h=harness(lang,prior(false));assert.equal(h.c.P.allowed('analytics'),false);assert.doesNotMatch(h.html(),/class="privacy-banner"/)});
 }
+
+for (const lang of ['en','he']) for (const granted of [true,false]) test('v3 analytics choice is never expanded implicitly ('+lang+', granted='+granted+')',()=>{
+ const record={...prior(granted),version:3},h=harness(lang,record);
+ const current=h.c.P.choice();
+ assert.equal(current.version,4);assert.equal(current.analytics,false);
+ assert.equal(current.analyticsChoiceRequired,granted);
+ assert.equal(current.functional,true);assert.equal(current.media,true);
+ assert.equal(current.expiresAt,record.expiresAt);
+ assert.equal(h.disk.get(h.c.P.key),JSON.stringify(record));
+ assert.equal(h.html().includes('class="privacy-banner"'),granted);
+ assert.match(h.html(),lang==='he'?/כניסות לפי סוג קישור/:/entries by link category/);
+ if(granted){h.act('privacy-accept');assert.equal(h.c.P.allowed('analytics'),true);assert.equal(JSON.parse(h.disk.get(h.c.P.key)).version,4)}
+});
