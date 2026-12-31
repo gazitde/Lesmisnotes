@@ -133,7 +133,7 @@ html[lang=he] .home-discovery-door h3 { font-family: LesMisHebrew, Arial, sans-s
 .musical-journey-page .musical-journey-header > h1 { font-size: clamp(2.4rem, 4.7vw, 4rem); letter-spacing: -.035em; }
 .musical-journey-page .musical-journey-header > p { max-width: 62ch; }
 .musical-journey-page .musical-journey-body { padding-top: 32px; }
-.musical-journey-page .show-gate { border: 0; border-bottom: 1px solid var(--editorial-rule); padding: 0 0 30px; gap: 42px; background: transparent; }
+.musical-journey-page .show-gate { align-items: start; border: 1px solid var(--editorial-rule); box-shadow: none; padding: 36px 40px 40px; gap: 42px; background: var(--editorial-surface); }
 .musical-journey-page .journey-value-taste { border-color: #c8c7bb; padding-inline-end: 36px; }
 .musical-journey-page .show-gate .eyebrow { justify-content: flex-start; color: #854645; }
 .safe-opening-cards { gap: 0; }
@@ -196,7 +196,7 @@ html[lang=he] .home-discovery-door h3 { font-family: LesMisHebrew, Arial, sans-s
   .dual-home .hero h1 { font-size: 3.6rem; }
   .dual-home .path-card { grid-template-columns: minmax(0, 1fr) 52px; gap: 0 14px; padding: 24px; }
   .dual-home .interest-icon { width: 50px; height: 48px; }
-  .musical-journey-page .show-gate { gap: 25px; }
+  .musical-journey-page .show-gate { padding: 28px; gap: 25px; }
   .musical-journey-page .journey-value-taste { padding-inline-end: 24px; }
   .musical-journey-page .journey-entry-choice { padding: 22px; }
 }
@@ -204,7 +204,7 @@ html[lang=he] .home-discovery-door h3 { font-family: LesMisHebrew, Arial, sans-s
   .musical-journey-page .musical-journey-header { margin-top: 20px; padding: 15px 20px 24px; }
   .musical-journey-page .musical-journey-header > h1 { font-size: 2.1rem; }
   .musical-journey-page .musical-journey-header:after { width: 120px; height: 170px; opacity: .3; }
-  .musical-journey-page .show-gate { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 20px; }
+  .musical-journey-page .show-gate { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px 20px 20px; }
   .musical-journey-page .journey-value-taste { padding-inline-end: 0; padding-bottom: 0; border: 0; }
   .musical-journey-page .journey-entry-choice { padding: 22px; }
   .musical-journey-page .journey-entry-choice h2 { font-size: 1.5rem; }
@@ -310,3 +310,12 @@ html[lang=he] .home-discovery-door h3 { font-family: LesMisHebrew, Arial, sans-s
 
 /* The small section label sits over navy on guide pages. */
 .page-top .eyebrow {color:#f4dbb5}
+
+/* The rows under the opening share one edge, and a closed row has no empty space inside it. */
+.musical-journey-page .musical-journey-body > .musical-journey-primer,
+.musical-journey-page .musical-journey-body > .show-version-notes { padding-inline: 0; margin-inline: 0; max-width: none; }
+.musical-journey-page .musical-journey-body > .musical-journey-primer > summary,
+.musical-journey-page .musical-journey-body > .show-version-notes > summary { padding-inline: 0; color: var(--editorial-ink); }
+.safe-opening-card > details:not([open]) { padding-block: 0; }
+.safe-opening-card > details > summary { min-height: 0; padding-block: 9px; }
+.musical-journey-page .musical-journey-body > .show-version-notes { padding-block: 16px; margin-top: 0; }
