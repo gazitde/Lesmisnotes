@@ -4,8 +4,8 @@ const root=process.env.LESMIS_SOURCE||path.resolve(__dirname,'..');
 test('home has two focused audience routes while featured performances remain in the catalogue',()=>{
  for(const lang of ['en','he']){
   const page=fs.readFileSync(path.join(root,`dist/${lang}/home/index.html`),'utf8');
-  assert.equal((page.match(/class="path-card"/g)||[]).length,2);
-  assert.ok(page.includes('data-interest="musical"')&&page.includes('data-interest="novel"'));
+  assert.equal((page.match(/data-home-song=/g)||[]).length,7);
+  assert.ok(page.includes('class="home-stage"')&&page.includes('class="home-novel"'));
   for(const token of ['data-interest="both"','data-home-journey=','class="vinyl"','stats-review-note','data-gallery-link="JMGMSgPHJoI"','data-gallery-link="_6nTyXcmgLc"'])assert.ok(!page.includes(token));
   const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'dist/extras.js'),'utf8'),ctx);
   for(const id of ['JMGMSgPHJoI','_6nTyXcmgLc'])assert.ok(ctx.window.EXTRA_CONTENT.gallery.items.some(item=>item.id===id),'Featured recording remains in catalogue '+id);

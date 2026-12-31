@@ -11,12 +11,12 @@ for(const lang of ['en','he'])test(`direct arrivals distinguish novel and musica
    assert.ok(target.startsWith(`/${lang}/`));
    assert.ok(fs.existsSync('dist'+target.split('?')[0]+'index.html'),target);
   }
-  assert.ok(nav.includes(`?interest=${musical.includes(route)?'novel':'musical'}#home-classic-heading`));
+  assert.ok(nav.includes(`<a class="journey-switch" href="/${lang}/${musical.includes(route)?'novel-journey':'musical'}/">`),'One click to the other audience');
   assert.doesNotMatch(nav,/data-action="enable-spoilers"|data-profile-link|character-/);
  }
  const home=fs.readFileSync(`dist/${lang}/home/index.html`,'utf8');
- assert.ok(home.includes(lang==='en'?'I’m here for the novel':'אני כאן בשביל הספר'));
- assert.ok(home.includes(lang==='en'?'I’m here for the musical':'אני כאן בשביל המחזמר'));
+ assert.ok(home.includes(lang==='en'?'Here for the novel?':'באתם בשביל הספר?'));
+ assert.equal((home.match(/data-home-song=/g)||[]).length,7,'The musical itself is on the first screen');
 });
 test('six clear route groups keep the musical plot separate from the reading entrance',()=>{
  const app=fs.readFileSync('dist/app.js','utf8');

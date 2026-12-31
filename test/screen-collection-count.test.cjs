@@ -19,7 +19,7 @@ for(const language of ['en','he'])test(`Screen collection counts follow data on 
   assert.equal(api.screenCollectionCount(),count);
   api.navigate('home',language);
   assert(!app.innerHTML.includes(count+(language==='en'?' selected screen versions':' גרסאות נבחרות למסך')));
-  assert.equal((app.innerHTML.match(/class="path-card"/g)||[]).length,2);
+  assert.equal((app.innerHTML.match(/data-home-song=/g)||[]).length,7);
   assert(!app.innerHTML.includes(language==='en'?'nine selected screen versions':'תשע גרסאות נבחרות למסך'));
   api.navigate('screen',language);
   assert(app.innerHTML.includes(count+(language==='en'?' selected stops in film':' תחנות נבחרות בקולנוע')));

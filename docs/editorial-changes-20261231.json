@@ -1,0 +1,282 @@
+[
+ {
+  "path": "history.timeline.4.title.en",
+  "before": "A new king, unfinished hopes",
+  "after": "The July Revolution"
+ },
+ {
+  "path": "history.timeline.4.title.he",
+  "before": "מלך חדש, תקוות שלא התממשו",
+  "after": "מהפכת יולי"
+ },
+ {
+  "path": "history.timeline.5.title.en",
+  "before": "A funeral becomes a flashpoint",
+  "after": "General Lamarque’s funeral"
+ },
+ {
+  "path": "history.timeline.5.title.he",
+  "before": "הלוויה הופכת לנקודת התלקחות",
+  "after": "ההלוויה של גנרל למארק"
+ },
+ {
+  "path": "history.timeline.7.title.en",
+  "before": "History becomes a novel",
+  "after": "The novel is published"
+ },
+ {
+  "path": "history.timeline.7.title.he",
+  "before": "ההיסטוריה נעשית רומן",
+  "after": "הרומן יוצא לאור"
+ },
+ {
+  "path": "hugo.sections.4.title.en",
+  "before": "An entire society between the covers",
+  "after": "Why the novel starts with a bishop"
+ },
+ {
+  "path": "hugo.sections.4.title.he",
+  "before": "חברה שלמה בין הכריכות",
+  "after": "למה הרומן נפתח בבישוף"
+ },
+ {
+  "path": "hugo.sections.5.title.en",
+  "before": "A sensation, and an argument",
+  "after": "How the book was received"
+ },
+ {
+  "path": "hugo.sections.5.title.he",
+  "before": "הצלחה גדולה, וגם ויכוח",
+  "after": "איך התקבל הספר"
+ },
+ {
+  "path": "hugo.sections.6.title.en",
+  "before": "Six small objects, an enormous book",
+  "after": "The quills he wrote it with"
+ },
+ {
+  "path": "hugo.sections.6.title.he",
+  "before": "שישה חפצים קטנים, ספר עצום",
+  "after": "הנוצות שבהן נכתב הספר"
+ },
+ {
+  "path": "curtain.before.introTitle.he",
+  "before": "קצת להכיר. הרבה לגלות באולם.",
+  "after": "מה כדאי לדעת לפני ההצגה"
+ },
+ {
+  "path": "curtain.before.introTitle.en",
+  "before": "A little context. Plenty left to discover.",
+  "after": "What to know before the show"
+ },
+ {
+  "path": "gallery.groups.0.title.he",
+  "before": "Stars: שתי דרכים להיות ז׳אבר",
+  "after": "Stars: מייקל בול ובראדלי ג׳יידן"
+ },
+ {
+  "path": "gallery.groups.0.title.en",
+  "before": "Stars: two ways to be Javert",
+  "after": "Stars: Michael Ball and Bradley Jaden"
+ },
+ {
+  "path": "gallery.groups.1.title.he",
+  "before": "Bring Him Home: קול ובקשה",
+  "after": "Bring Him Home: אלפי בו ואמיר דדון"
+ },
+ {
+  "path": "gallery.groups.1.title.en",
+  "before": "Bring Him Home: a voice and a plea",
+  "after": "Bring Him Home: Alfie Boe and Amir Dadon"
+ },
+ {
+  "path": "gallery.groups.2.title.he",
+  "before": "On My Own: אותו געגוע, שתי שפות",
+  "after": "On My Own: באנגלית ובעברית"
+ },
+ {
+  "path": "gallery.groups.2.title.en",
+  "before": "On My Own: one longing, two languages",
+  "after": "On My Own: English and Hebrew"
+ },
+ {
+  "path": "gallery.groups.3.title.he",
+  "before": "One Day More: כולם באותו מחר",
+  "after": "One Day More: הבימה וקונצרט 25 השנה"
+ },
+ {
+  "path": "gallery.groups.3.title.en",
+  "before": "One Day More: one shared tomorrow",
+  "after": "One Day More: Habima and the 25th anniversary"
+ },
+ {
+  "path": "gallery.groups.5.title.he",
+  "before": "Empty Chairs: מקרוב, בשתי דרכים",
+  "after": "Empty Chairs: אדי רדמיין וג׳ונתן אנטואן"
+ },
+ {
+  "path": "gallery.groups.5.title.en",
+  "before": "Empty Chairs: two intimate approaches",
+  "after": "Empty Chairs: Eddie Redmayne and Jonathan Antoine"
+ },
+ {
+  "path": "gallery.groups.8.title.he",
+  "before": "ניק פיטרה: אדם אחד, עולם של קולות",
+  "after": "ניק פיטרה: מחרוזת של איש אחד"
+ },
+ {
+  "path": "gallery.groups.8.title.en",
+  "before": "Nick Pitera: one person, a world of voices",
+  "after": "Nick Pitera: a one-man medley"
+ },
+ {
+  "path": "gallery.groups.10.title.he",
+  "before": "Bring Him Home: בלי מילה אחת",
+  "after": "Bring Him Home: פסנתר וצ׳לו"
+ },
+ {
+  "path": "gallery.groups.10.title.en",
+  "before": "Bring Him Home: without a single word",
+  "after": "Bring Him Home: piano and cello"
+ },
+ {
+  "path": "gallery.groups.11.title.he",
+  "before": "משפחת לברון: הסלון מכיר את כל התפקידים",
+  "after": "משפחת לברון שרה One Day More"
+ },
+ {
+  "path": "gallery.groups.11.title.en",
+  "before": "The LeBarons: a living room full of roles",
+  "after": "The LeBaron family sings One Day More"
+ },
+ {
+  "path": "gallery.groups.12.title.he",
+  "before": "פתאום, העיר מתחילה לשיר",
+  "after": "פלאשמובים בחמש ערים"
+ },
+ {
+  "path": "gallery.groups.12.title.en",
+  "before": "Suddenly, the city starts singing",
+  "after": "Flash mobs in five cities"
+ },
+ {
+  "path": "gallery.groups.13.title.he",
+  "before": "Shows at Home: יחד, מרחוק",
+  "after": "Shows at Home: יפן, 2020"
+ },
+ {
+  "path": "gallery.groups.13.title.en",
+  "before": "Shows at Home: together, at a distance",
+  "after": "Shows at Home: Japan, 2020"
+ },
+ {
+  "path": "gallery.groups.34.title.he",
+  "before": "שלוש חתונות, מחר משותף",
+  "after": "One Day More בשלוש חתונות"
+ },
+ {
+  "path": "gallery.groups.34.title.en",
+  "before": "Three weddings, one shared tomorrow",
+  "after": "One Day More at three weddings"
+ },
+ {
+  "path": "israel.hero.eyebrow.he",
+  "before": "הסיפור לומד עברית",
+  "after": "הפקות, הקלטות ותרגומים"
+ },
+ {
+  "path": "israel.hero.eyebrow.en",
+  "before": "The story finds a Hebrew voice",
+  "after": "Productions, recordings and translations"
+ },
+ {
+  "path": "israel.hero.title.he",
+  "before": "מפריז לתל אביב, ומן הדף אל השיר",
+  "after": "עלובי החיים בישראל"
+ },
+ {
+  "path": "israel.hero.title.en",
+  "before": "From Paris to Tel Aviv, from page to song",
+  "after": "Les Misérables in Israel"
+ },
+ {
+  "path": "israel.sections.0.title.he",
+  "before": "1987: המתרס מגיע לקאמרי",
+  "after": "1987: ההפקה של הקאמרי"
+ },
+ {
+  "path": "israel.sections.0.title.en",
+  "before": "1987: the barricade arrives at the Cameri",
+  "after": "1987: the Cameri production"
+ },
+ {
+  "path": "israel.sections.1.title.he",
+  "before": "דודו פישר: ולז׳אן שחצה שפות",
+  "after": "דודו פישר בתל אביב, בלונדון ובברודוויי"
+ },
+ {
+  "path": "israel.sections.1.title.en",
+  "before": "Dudu Fisher: a Valjean across languages",
+  "after": "Dudu Fisher in Tel Aviv, London and on Broadway"
+ },
+ {
+  "path": "israel.sections.2.title.he",
+  "before": "1999: חוליה נוספת בסיפור",
+  "after": "1999: ההפקה של צמח ועופר"
+ },
+ {
+  "path": "israel.sections.2.title.en",
+  "before": "1999: another chapter on stage",
+  "after": "1999: the Tzemach–Ofer production"
+ },
+ {
+  "path": "israel.sections.3.title.he",
+  "before": "2016: דור חדש בהבימה",
+  "after": "2016: ההפקה של הבימה"
+ },
+ {
+  "path": "israel.sections.3.title.en",
+  "before": "2016: a new generation at Habima",
+  "after": "2016: the Habima production"
+ },
+ {
+  "path": "israel.sections.4.title.he",
+  "before": "אהוד מנור: עברית שצריכה גם לשיר",
+  "after": "התרגום של אהוד מנור"
+ },
+ {
+  "path": "israel.sections.4.title.en",
+  "before": "Ehud Manor: Hebrew that has to sing",
+  "after": "Ehud Manor’s translation"
+ },
+ {
+  "path": "israel.sections.5.title.he",
+  "before": "לפני שמתחילים לשיר: הרומן בעברית",
+  "after": "הרומן בעברית"
+ },
+ {
+  "path": "israel.sections.5.title.en",
+  "before": "Before the singing: reading Hugo in Hebrew",
+  "after": "The novel in Hebrew"
+ },
+ {
+  "path": "israel.novelTranslations.title.he",
+  "before": "שלושה שמות על מדף הספרים",
+  "after": "שלושה מתרגמים"
+ },
+ {
+  "path": "israel.novelTranslations.title.en",
+  "before": "Three names on the bookshelf",
+  "after": "Three translators"
+ },
+ {
+  "path": "recordingChooser.title.en",
+  "before": "Which Les Mis fits your evening?",
+  "after": "Which version to watch or hear?"
+ },
+ {
+  "path": "recordingChooser.title.he",
+  "before": "איזה עלובי החיים מתאים לערב שלכם?",
+  "after": "איזו גרסה לראות או לשמוע?"
+ }
+]

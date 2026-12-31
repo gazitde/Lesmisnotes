@@ -7,7 +7,7 @@ vm.runInNewContext(fs.readFileSync('dist/seo.js','utf8'),ctx);
 const metadata = ctx.window.SITE_METADATA;
 const appSource=fs.readFileSync('dist/app.js','utf8');
 const groups=vm.runInNewContext('('+appSource.match(/^const navGroups=(.*);$/m)[1]+')');
-const hubs=['novel-journey','musical-journey','characters','listening','map','ideas'];
+const hubs=['musical','listening','characters','novel-journey','map','ideas'];
 test('six clearly named navigation hubs partition real canonical guide pages without duplicates',()=>{
   assert.deepEqual(Object.values(groups).map(g=>g.hub),hubs);
   const pages=Object.values(groups).flatMap(g=>g.pages);
@@ -17,7 +17,7 @@ test('six clearly named navigation hubs partition real canonical guide pages wit
     assert.ok(group.pages.includes(group.hub));
     for(const page of group.pages) assert.ok(metadata.pages[page]&&!metadata.pages[page].canonicalRoute,page);
   }
-  assert.deepEqual(Object.values(groups).map(g=>g.title.en),['Read','Musical','Characters','Watch & listen','Explore','Ideas & history']);
+  assert.deepEqual(Object.values(groups).map(g=>g.title.en),['Musical','Watch & listen','Characters','Novel','Explore','Ideas & history']);
 });
 test('all canonical pages expose six localized crawlable hubs and the complete sitemap', () => {
   for (const lang of ['en','he']) for (const [route, meta] of Object.entries(metadata.pages)) {

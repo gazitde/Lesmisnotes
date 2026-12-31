@@ -10,8 +10,8 @@ const base=process.env.SEARCH_TEST_URL||'http://localhost:8873',dir=path.join(pr
   const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(`${base}/${lang}/home/`);await p.evaluate(()=>document.fonts.ready);await p.locator('[data-action="privacy-reject"]').first().click();
   check(await p.locator('.vinyl,.feature-split,.feature-copy a[data-gallery-link]').count()===0,'Removed promotional clutter stays absent');
-  check(await p.locator('.path-card').count()===2,'Two focused audience entrances');
-  for(const action of await p.locator('.path-card').all()){await action.focus();check(await action.evaluate(e=>e===document.activeElement),'Audience entrances remain keyboard reachable')}
+  check(await p.locator('[data-home-song]').count()===7&&await p.locator('.home-novel-door').count()===1,'Songs and the novel door open the home page');
+  for(const action of await p.locator('[data-home-song],.home-novel-door').all()){await action.focus();check(await action.evaluate(e=>e===document.activeElement),'Audience entrances remain keyboard reachable')}
   await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:path.join(dir,`${lang}-home-${width}.png`),fullPage:true});
   await p.goto(`${base}/${lang}/novel-journey/`);await p.evaluate(()=>document.fonts.ready);
   const first=p.locator('.reader-start .btn').first();

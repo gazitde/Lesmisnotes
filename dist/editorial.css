@@ -7,6 +7,11 @@
   --editorial-muted: #596166;
   --editorial-rule: #d8d3c7;
   --editorial-accent: #a33443;
+  /* One dark tone and one paper tone across every page. */
+  --navy: #172b3b;
+  --navy2: #21394b;
+  --line: #d8d3c7;
+  --white: #fffdf8;
 }
 body { background: var(--editorial-paper); }
 ::selection { background: #ead8bb; color: #172b3b; }

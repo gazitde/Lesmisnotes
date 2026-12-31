@@ -12,7 +12,7 @@ async function checkChapterLanding(page,id,check,label){
 for(const {width,height} of [{width:390,height:844},{width:500,height:844},{width:1180,height:757},{width:1280,height:844}])for(const lang of ['en','he']){
  const c=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
  let releasePart;const partReady=new Promise(resolve=>{releasePart=resolve});await c.route('**/reading/part-1.json',async r=>{await partReady;await r.continue()});
- await p.goto(`${base}/${lang}/home/`);await p.locator('.privacy-banner [data-action="privacy-reject"]').click();await p.locator('[data-interest="novel"]').click();
+ await p.goto(`${base}/${lang}/home/`);await p.locator('.privacy-banner [data-action="privacy-reject"]').click();await p.goto(`${base}/${lang}/home/?interest=novel`);
  check(await p.locator('.path-card').count()===0,'Chosen cards collapse');check(await p.locator('h1').count()===1,'One H1');
  check((await p.locator('.interest-start').boundingBox()).y<height,'Primary first action in view');await p.locator('.interest-start').click();
  await p.locator('#reading-book-panel[data-reader-ready="false"]').waitFor();await settleLayout(p);releasePart();
@@ -23,7 +23,7 @@ for(const {width,height} of [{width:390,height:844},{width:500,height:844},{widt
  check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chapter no horizontal overflow');
  await p.goto(`${base}/${lang}/musical-journey/`);check(await p.locator('.musical-journey-orientation').count()===1,'Safe orientation');check(await p.locator('#show-slide').count()===0,'Full scene hidden before consent');check(await p.locator('a[href="https://www.youtube.com/watch?v=5vnlCwsoKCs"]').count()===1,'Approved official opening excerpt');
  await settleLayout(p);
- const entryBounds=await p.evaluate(()=>{const gate=document.querySelector('.show-gate').getBoundingClientRect(),section=document.getElementById('musical-journey').getBoundingClientRect();return {left:gate.left,right:gate.right,parentLeft:section.left,parentRight:section.right}});
+ const entryBounds=await p.evaluate(()=>{const gate=document.querySelector('.journey-open').getBoundingClientRect(),section=document.getElementById('musical-journey').getBoundingClientRect();return {left:gate.left,right:gate.right,parentLeft:section.left,parentRight:section.right}});
  check(Math.abs(entryBounds.left-entryBounds.parentLeft)<=1&&Math.abs(entryBounds.right-entryBounds.parentRight)<=1,'Closed entry aligns with both section edges '+JSON.stringify(entryBounds));
  check(await p.locator('[data-opening-preview] iframe').count()===0,'No opening iframe before choice');
  await p.locator('[data-opening-preview]>summary').click();
@@ -32,7 +32,7 @@ for(const {width,height} of [{width:390,height:844},{width:500,height:844},{widt
  check((await p.locator('[data-opening-preview] iframe').getAttribute('src')).includes('autoplay=0'),'Opening never autoplays');
  check(await p.locator('#show-slide').count()===0,'Opening viewing does not grant plot consent');
  await p.locator('[data-opening-preview]>summary').click();await p.locator('[data-opening-preview] iframe').waitFor({state:'detached'});check(await p.locator('[data-opening-preview] iframe').count()===0,'Closing removes opening iframe');
- await p.locator('.show-gate').scrollIntoViewIfNeeded();fs.mkdirSync('test-results',{recursive:true});await p.screenshot({path:`test-results/journey-entry-${lang}-${width}.png`});
+ await p.locator('.journey-open').scrollIntoViewIfNeeded();fs.mkdirSync('test-results',{recursive:true});await p.screenshot({path:`test-results/journey-entry-${lang}-${width}.png`});
  check(!new URL(p.url()).searchParams.has('focus'),'Journey consent begins at the no-focus root');const beforeOpenHistory=await p.evaluate(()=>history.length);
  await p.locator('[data-action="show-open"]').click();await p.locator('#show-slide').waitFor();check(await p.locator('[data-slide-surface="show"]').count()===1,'Designated slide surface');
  const firstSceneURL=p.url(),firstSceneTitle=await p.locator('#show-current-title').textContent();check(new URL(firstSceneURL).searchParams.get('focus')==='song:work-song','Consent canonicalizes the actual first scene');check(await p.evaluate(()=>history.length)===beforeOpenHistory,'Consent replaces root without adding a Back step');

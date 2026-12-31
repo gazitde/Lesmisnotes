@@ -5,7 +5,7 @@ for(const lang of ['he','en'])test(`difficult beginnings is visible, sourced and
  const start=html.indexOf('<section class="musical-section creation-reception musical-beginnings"');
  assert.ok(start>0);
  const story=html.slice(start,html.indexOf('</section>',start));
- assert.ok(story.includes(lang==='he'?'כל ההתחלות קשות':'Every beginning is difficult'));
+ assert.ok(story.includes(lang==='he'?'הביקורות של 1985':'The 1985 reviews'));
  assert.ok(story.includes(lang==='he'?'שיחת הטלפון לקופה':'telephone call to the box office'));
  assert.ok(story.includes(lang==='he'?'4 בדצמבר 1985':'4 December 1985'));
  assert.ok(story.includes('1980'));

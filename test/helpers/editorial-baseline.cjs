@@ -3,8 +3,19 @@
 // this release's explicitly reviewed paths, after verifying the exact new value.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const changes=JSON.parse(fs.readFileSync('docs/editorial-changes-20261020.json','utf8'));
+// Plain headings, 31 December 2026: undone first because it is the newest pass.
+const plainHeadings=JSON.parse(fs.readFileSync('docs/editorial-changes-20261231.json','utf8'));
+function beforePlainHeadings(input,kind){
+ if(kind!=='extras')return input;
+ const x=JSON.parse(JSON.stringify(input));
+ for(const change of plainHeadings){
+  const keys=change.path.split('.'),key=keys.pop();let owner=x;for(const k of keys)owner=owner[k];
+  assert.equal(owner[key],change.after,`Reviewed plain heading: ${change.path}`);owner[key]=change.before;
+ }
+ return x;
+}
 exports.beforeEditorial=(input,kind)=>{
- const x=require('./content-audit-baseline.cjs').beforeContentAudit(input,kind);
+ const x=require('./content-audit-baseline.cjs').beforeContentAudit(beforePlainHeadings(input,kind),kind);
  if(kind==='extras'){
   assert.deepEqual(x.curtain.before.title,{en:'Before seeing Les Misérables',he:'לפני שרואים את עלובי החיים'},'Reviewed October 28 acquisition title');
   x.curtain.before.title.en='Before the curtain';

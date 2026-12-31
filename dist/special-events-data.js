@@ -50,8 +50,8 @@ window.EXTRA_CONTENT.specialEvents = [
     "id": "concert-2010",
     "year": "2010",
     "title": {
-      "en": "Twenty-five years: the theatre becomes an arena",
-      "he": "25 שנים: התיאטרון הופך לארנה"
+      "en": "Twenty-five years: the concert at The O2",
+      "he": "25 שנים: הקונצרט באולם O2"
     },
     "format": {
       "en": "Anniversary concert · filmed performance",
@@ -96,8 +96,8 @@ window.EXTRA_CONTENT.specialEvents = [
     "id": "concert-2019",
     "year": "2019",
     "title": {
-      "en": "A temporary home that became a recording to keep",
-      "he": "בית זמני שהפך למופע שרוצים לשמור"
+      "en": "The Staged Concert at the Gielgud Theatre",
+      "he": "הקונצרט המבוים בתיאטרון גילגוד"
     },
     "format": {
       "en": "Staged concert · filmed in 2019 · home release in 2020",
@@ -149,8 +149,8 @@ window.EXTRA_CONTENT.specialEvents = [
     "id": "gala-2025",
     "year": "2025",
     "title": {
-      "en": "Forty years: a gala with a cause close to the story",
-      "he": "40 שנים: ערב גאלה עם מטרה שקרובה לסיפור"
+      "en": "Forty years: the charity gala",
+      "he": "40 שנים: ערב הגאלה"
     },
     "format": {
       "en": "Charity gala · live theatre event",
@@ -195,8 +195,8 @@ window.EXTRA_CONTENT.specialEvents = [
     "id": "album-2026",
     "year": "2026",
     "title": {
-      "en": "The fortieth-anniversary album: a new company in your headphones",
-      "he": "אלבום 40 השנים: צוות חדש באוזניות"
+      "en": "The fortieth-anniversary album: the new cast",
+      "he": "אלבום 40 השנים: הלהקה החדשה"
     },
     "format": {
       "en": "Audio cast album · streaming, download & two CDs",

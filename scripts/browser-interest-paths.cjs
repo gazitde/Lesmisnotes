@@ -28,7 +28,6 @@ const equal=(actual,expected,message)=>{
 };
 const routePath=(lang,route)=>`/${lang}/${route}/`;
 const journeyId=interest=>`interest-${interest}`;
-const card=(page,interest)=>page.locator(`.path-card[data-interest="${interest}"]`);
 const stateId=page=>page.evaluate(()=>history.state?.lesmisJourney||null);
 
 async function makeContext(browser,lang,width,javaScriptEnabled=true){
@@ -63,7 +62,7 @@ async function touchTargets(page,selector,label){
   const targets=page.locator(selector);
   check(await targets.count()>0,`${label} has actionable targets`);
   for(const target of await targets.all()){
-    await target.scrollIntoViewIfNeeded();
+    await target.evaluate(n=>n.scrollIntoView({block:'center',inline:'center'}));
     const bounds=await target.boundingBox();
     const width=page.viewportSize().width;
     check(bounds&&bounds.width>=43.5&&bounds.height>=43.5,
@@ -157,20 +156,20 @@ async function stop(page,lang,interest,index,{screenshot=false,width}={}){
 
 async function initialHome(page,lang,width){
   await page.goto(base+routePath(lang,'home'));
-  equal(await page.locator('.path-card[data-interest]').count(),2,'exactly two audience entrances');
-  equal(await page.locator('.path-card[aria-current="true"]').count(),0,'fresh home makes no silent selection');
-  for(const interest of Object.keys(routes))equal(await card(page,interest).getAttribute('href'),entranceHref(lang,interest),'useful no-JS destination');
+  equal(await page.locator('.path-card').count(),0,'no choice screen in front of the content');
+  equal(await page.locator('[data-home-song]').count(),7,'the musical is there at once');
+  for(const interest of Object.keys(routes))check(await page.locator('main a[href="'+entranceHref(lang,interest)+'"]').count()>0,'a plain link to each journey');
   equal(await page.locator('[data-interest="both"], [data-home-journey], .home-more-paths, .vinyl, .hero-band, [data-moment-entry]').count(),0,'no old chooser or promotional clutter');
   await noOverflow(page,'fresh home');
   await page.screenshot({path:path.join(dir,`interest-home-first-${lang}-${width}.png`)});
-  await touchTargets(page,'.path-card[data-interest]','audience choices');
+  await touchTargets(page,'[data-home-song],.home-novel-door','first choices');
   await storageCheck(page);
 }
 
 async function exerciseInterest(page,lang,width,interest){
   currentCase=`${lang}/${width}/${interest}`;
   const otherLang=lang==='he'?'en':'he';
-  await page.goto(base+routePath(lang,'home'));await card(page,interest).click();await plan(page,lang,interest);
+  await page.goto(base+routePath(lang,'home'));await page.goto(base+routePath(lang,'home')+'?interest='+interest);await plan(page,lang,interest);
   await touchTargets(page,'#interest-plan .interest-start','primary action');
   await page.locator('.audience-more > summary').click();await touchTargets(page,'.audience-option-grid a','supporting actions');
   await page.locator('#interest-plan').screenshot({path:path.join(dir,`interest-plan-${interest}-${lang}-${width}.png`)});
@@ -179,12 +178,12 @@ async function exerciseInterest(page,lang,width,interest){
   await page.goBack();await plan(page,lang,interest);
   const alternative=interest==='musical'?'novel':'musical';
   await page.locator('.interest-selection .journey-switch').click();
-  equal(await page.locator('.path-card').count(),2,'Switch returns to both choices');
-  await card(page,alternative).click();await plan(page,lang,alternative);
-  await page.goBack();equal(await page.locator('.path-card').count(),2,'Back restores chooser');
+  await page.locator('.home-stage').waitFor();equal(await page.locator('.home-novel').count(),1,'Switch returns to the full home page');
+  await page.goto(base+routePath(lang,'home')+'?interest='+alternative);await plan(page,lang,alternative);
+  await page.goBack();await page.locator('.home-stage').waitFor();
   await page.goBack();await plan(page,lang,interest);
-  await page.goForward();equal(await page.locator('.path-card').count(),2,'Forward restores chooser');
-  await card(page,interest).click();await plan(page,lang,interest);
+  await page.goForward();await page.locator('.home-stage').waitFor();
+  await page.goto(base+routePath(lang,'home')+'?interest='+interest);await plan(page,lang,interest);
   await page.locator('#interest-plan .interest-start').click();
   equal(new URL(page.url()).pathname,entranceHref(lang,interest),'primary opens the dedicated journey');
   equal(await page.locator('.journey-continuation').count(),0,'No competing guided-tour bar above dedicated journey');
@@ -241,11 +240,11 @@ async function withoutJavaScript(browser,lang,width){
   try{
     for(const interest of Object.keys(routes)){
       await page.goto(base+routePath(lang,'home'));
-      equal(await page.locator('.path-card[data-interest]').count(),2,'static HTML retains both interest anchors');
-      equal(await card(page,interest).getAttribute('href'),entranceHref(lang,interest),'static anchor has a useful dedicated-journey fallback');
+      equal(await page.locator('.path-card[data-interest]').count(),0,'static HTML puts content first, not a choice screen');
+      const door=page.locator('main a[href="'+entranceHref(lang,interest)+'"]').first();equal(await door.count(),1,'static home links straight to the journey');
       equal(await page.locator('details.home-more-paths [data-home-journey]').count(),0,'static HTML omits the older chooser');
-      await card(page,interest).click();
-      equal(new URL(page.url()).pathname,entranceHref(lang,interest),'card works without JavaScript');
+      await door.click();
+      equal(new URL(page.url()).pathname,entranceHref(lang,interest),'link works without JavaScript');
       equal(await page.locator('h1').count(),1,'fallback destination has its page heading');
       equal(await page.locator('.story-chapter, #show-slide, .novel-event').count(),0,'no-JS fallback does not expose protected plot content');
       await noOverflow(page,'no-JS fallback');
