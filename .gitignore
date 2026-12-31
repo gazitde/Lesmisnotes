@@ -15,6 +15,7 @@ dist/robots.txt
 dist/sitemap.xml
 dist/reading-shells/
 dist/seo.js
+dist/*.ics
 dist/character-profiles-data.js
 dist/profile-readers/
 test-results/
