@@ -202,6 +202,34 @@
         ]
       }
     },
+    "which-character": {
+      "title": {
+        "he": "איזו דמות מעלובי החיים אתם? שמונה שאלות, בלי ספוילרים",
+        "en": "Which Les Misérables character are you? Eight questions, no spoilers"
+      },
+      "description": {
+        "he": "ולז׳אן, ז׳אבר, אפונין או אולי בני הזוג תנרדייה? ענו על שמונה שאלות מחיי היום־יום וגלו איזו דמות יוצאת לכם.",
+        "en": "Valjean, Javert, Éponine or, let’s be honest, the Thénardiers? Answer eight everyday questions and find out which character you are."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "Which character",
+            "are you?"
+          ],
+          "he": [
+            "איזו דמות",
+            "אתם?"
+          ]
+        },
+        "artwork": [
+          "javert",
+          "eponine",
+          "bishop",
+          "gavroche"
+        ]
+      }
+    },
     "map": {
       "title": {
         "he": "מפת המסע של עלובי החיים: צרפת ופריז",

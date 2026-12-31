@@ -72,6 +72,8 @@ const dir=process.env.SEARCH_ARTIFACT_DIR||'test-results/listening-pointers';
    const moduleCounts=await page.evaluate(()=>Object.fromEntries(Object.entries(window.LISTENING_POINTERS).map(([k,v])=>[k,Object.keys(v).length])));
    check(await page.locator('[data-listening-pointers^="songs:"]').count()===0,'Story pointers absent before consent');
    check(await page.locator('#show-journey').count()===0,'Full journey absent before consent');
+   // The three opening hints wait inside their own disclosure.
+   await page.locator('.journey-listening-start > summary').click();
    for(const id of ['01','02','03'])await pointers('opening',id);
    await page.locator('.music-primer-disclosure > summary').click();
    for(const id of ['solo','dialogue','ensemble','reprise'])await pointers('primer',id);

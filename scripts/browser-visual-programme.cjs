@@ -39,7 +39,7 @@ const base=process.env.SEARCH_TEST_URL||'http://localhost:8873',dir=path.join(pr
     check(await page.locator('.safe-character-card .character-portrait').count()===10,'All ten original portraits remain');
     check(await page.locator('.graph-node.selected').first().getAttribute('data-character')==='valjean','Character map selection is retained');
     const selectedColors=await page.locator('.graph-node.selected strong').first().evaluate(e=>({text:getComputedStyle(e).color,background:getComputedStyle(e).backgroundColor}));
-    check(selectedColors.text==='rgb(255, 253, 247)'&&selectedColors.background==='rgb(23, 43, 59)','Selected character retains readable contrast');
+    check(selectedColors.text==='rgb(23, 43, 59)'&&selectedColors.background==='rgb(255, 244, 224)','Selected character retains readable contrast');
     check(await page.locator('.graph-zone').first().evaluate(e=>getComputedStyle(e).opacity)==='1','Category opacity does not fade its text');
    }
    await page.locator('#toast.visible').waitFor({state:'hidden'});

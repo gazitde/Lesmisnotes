@@ -32,7 +32,6 @@ html[lang=he] .stage-songs b { text-align: right; }
 .stage-face { width: 46px; height: 46px; border-radius: 50%; background: #eae2d1; flex: none; }
 .stage-now { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 30px; padding: 30px; align-items: center; min-width: 0; }
 .now-poster { position: relative; aspect-ratio: 16 / 10; background: radial-gradient(circle at 50% 42%, #f0e6cf 0 24%, #b99f6e 46%, #3a4a55 78%, #22384a); display: grid; place-items: center; overflow: hidden; }
-.now-portrait { width: auto; height: 78%; border-radius: 50%; background: #eee5d3; }
 .now-play { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #101f2bee; color: #fff; text-decoration: none; font-weight: 700; line-height: 1.35; }
 .now-play small { display: block; font-weight: 400; color: #d5dadb; font-size: .9rem; }
 .now-play-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #d3202f; font-size: 1.05rem; flex: none; padding-inline-start: 3px; direction: ltr; }
@@ -58,8 +57,6 @@ html[lang=he] .stage-songs b { text-align: right; }
 .home-cast { padding-block: 44px 0; }
 .home-cast ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; }
 .home-cast li a { display: grid; justify-items: center; gap: 9px; color: var(--editorial-ink); text-decoration: none; text-align: center; line-height: 1.35; font-size: .95rem; }
-.cast-face { width: 100%; max-width: 96px; height: auto; aspect-ratio: 1; border-radius: 50%; background: #eae2d1; transition: box-shadow .18s ease; }
-.home-cast a:hover .cast-face { box-shadow: 0 0 0 4px var(--editorial-accent); }
 .home-cast a:hover b { text-decoration: underline; text-underline-offset: 5px; }
 .home-about-musical { padding-block: 48px 0; }
 .home-about-musical ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 26px; }
@@ -144,7 +141,7 @@ html[lang=he] .stage-songs b { text-align: right; }
   .journey-songbook ol { columns: 1; }
   .journey-first-scene { padding: 20px; }
 }
-.now-portrait, .stage-face, .cast-face { clip-path: circle(43%); }
+.stage-face { clip-path: circle(43%); }
 .home-about-musical li a { align-content: start; }
 .musical-spotlight .spotlight-detail { max-width: none; padding: clamp(20px, 3vw, 38px); background: var(--editorial-surface); border: 1px solid var(--editorial-rule); }
 .page-top { background-color: #172b3b; }

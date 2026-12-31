@@ -20,7 +20,7 @@ for(const lang of ['he','en']){
  ok((html.match(/data-recipe-card=/g)||[]).length===data.recipes.length,'All rendered recipes');
  ok((html.match(/class="inn-food-art"/g)||[]).length===data.recipes.length,'Original illustrations');
  ok((html.match(/data-recipe-print=/g)||[]).length===data.recipes.length,'Print each recipe');
- ok(html.includes('data-menu-print'),'Print menu');ok(!/<(?:img|iframe|script)\b/.test(html),'No remote media');
+ ok(html.includes('data-menu-print'),'Print menu');ok(!/<(?:iframe|script)\b|<img(?![^>]*src="\/assets\/)/.test(html),'No remote media');
  for(const r of data.recipes){
   ok(html.includes(`id="recipe-${r.id}" tabindex="-1"`),'Focusable recipe');
   for(const key of ['title','novelFoodLabel','modernDishLabel','adaptation','servings','availability','allergens'])ok(html.includes(esc(r[key][lang])),key);
