@@ -1,7 +1,7 @@
 /* Dedicated musical journey. All overrides stay inside its own surface. */
 .musical-journey-page .musical-journey-header{padding-block:24px 22px;border-bottom:1px solid var(--line)}
 .musical-journey-page .page-top-tools{margin-bottom:18px;gap:14px}
-.musical-journey-page .musical-journey-breadcrumb{padding:8px 12px;background:#eef3fa;border-inline-start:3px solid var(--red);border-radius:3px}
+.musical-journey-page .musical-journey-breadcrumb{padding:8px 12px;background:#f4efe3;border-inline-start:3px solid var(--red);border-radius:3px}
 .musical-journey-page .musical-journey-breadcrumb ol{flex-wrap:wrap;gap:8px 13px}
 .musical-journey-page .musical-journey-breadcrumb a{min-height:30px;display:inline-flex;align-items:center}
 .musical-journey-page .musical-journey-breadcrumb [aria-current=page]{font-weight:700;color:var(--navy)}
@@ -10,7 +10,7 @@
 .musical-journey-page .musical-journey-header>p{font-size:1rem;line-height:1.7;margin:0;color:var(--muted);max-width:79ch}
 .musical-journey-page .musical-journey-body{padding-block:22px 45px}
 .musical-journey-page #musical-journey{scroll-margin-top:20px;outline-offset:5px}
-.musical-journey-page .musical-journey-orientation{margin-bottom:22px;padding:24px;border:1px solid var(--line);background:#f6f8fc}
+.musical-journey-page .musical-journey-orientation{margin-bottom:22px;padding:24px;border:1px solid var(--line);background:#fbf8f0}
 .musical-journey-page .musical-journey-orientation h2{font-size:1.4rem;line-height:1.35;letter-spacing:0;margin:0 0 8px}
 .musical-journey-page .musical-journey-orientation>p{font-size:.95rem;line-height:1.7;margin:0 0 18px;max-width:90ch}
 .musical-journey-page .musical-journey-orientation dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0}
@@ -24,7 +24,7 @@
 .musical-journey-page .show-gate>.text-link{display:flex;width:fit-content;margin:18px auto 0;font-size:.9rem;min-height:36px}
 .musical-journey-page .spoiler-banner{margin:0 0 18px;padding:11px 16px;font-size:.85rem}
 .musical-journey-page .show-journey-workspace{display:grid;grid-template-columns:minmax(235px,.3fr) minmax(0,1fr);gap:28px;align-items:start}
-.musical-journey-page .show-journey-tools{min-width:0;border:1px solid var(--line);background:#f6f8fc;padding:18px;position:sticky;top:16px}
+.musical-journey-page .show-journey-tools{min-width:0;border:1px solid var(--line);background:#fbf8f0;padding:18px;position:sticky;top:16px}
 .musical-journey-page .show-control-head{display:block;margin:0 0 15px}
 .musical-journey-page .show-control-head h2{font-family:inherit;letter-spacing:0;font-size:1.08rem;line-height:1.5;margin:0 0 12px}
 .musical-journey-page .show-control-head .filter-row{display:flex;flex-wrap:wrap;gap:5px;margin:0}
@@ -55,7 +55,7 @@
 .musical-journey-page .show-act-ribbon li{padding:9px;font-size:.8rem}
 .musical-journey-page .show-station-nav{top:0;border-color:#9fb2d0;border-radius:3px;box-shadow:0 4px 14px #09295610}
 .musical-journey-page .show-station-nav [data-show-move="prev"]{background:transparent;color:var(--muted);font-weight:600}
-.musical-journey-page .show-station-nav [data-show-move="prev"]:hover:not(:disabled){background:#eef3fa;color:var(--navy)}
+.musical-journey-page .show-station-nav [data-show-move="prev"]:hover:not(:disabled){background:#f4efe3;color:var(--navy)}
 .musical-journey-page .show-swipe-hint{font-size:.8rem;line-height:1.55;margin:9px 0 13px}
 .musical-journey-page .show-slide-copy{padding:28px;max-width:none}
 .musical-journey-page .show-scene-location{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
@@ -69,13 +69,13 @@
 .musical-journey-page .show-bottom-nav .btn{font-size:.84rem;padding:12px 15px;min-height:48px}
 .musical-journey-page .interval-slide{grid-template-columns:100px minmax(0,1fr);padding:28px;gap:24px}
 .musical-journey-page .interval-mark{font-size:5rem}
-.musical-journey-page .musical-journey-primer{margin-top:28px;border:1px solid var(--line);padding:0 22px;background:#fafbfd}
+.musical-journey-page .musical-journey-primer{margin-top:28px;border:1px solid var(--line);padding:0 22px;background:#fbf8f0}
 .musical-journey-page .musical-journey-primer>summary{padding-block:16px;font-weight:700;font-size:.93rem;cursor:pointer}
 .musical-journey-page .musical-journey-primer .music-form-primer{margin-block:8px 22px}
 .musical-journey-page .show-version-notes{margin-top:16px;padding:18px 22px}
 .musical-journey-page .musical-journey-exits{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
 .musical-journey-page .musical-journey-exits a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.92rem;line-height:1.6}
-.musical-journey-page.musical-journey-entry{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 28px;margin:0 0 28px;background:#edf3fc;border:1px solid #afc2df;border-inline-start:5px solid var(--red)}
+.musical-journey-page.musical-journey-entry{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 28px;margin:0 0 28px;background:#f4efe3;border:1px solid #afc2df;border-inline-start:5px solid var(--red)}
 .musical-journey-page.musical-journey-entry .eyebrow{margin-bottom:9px;font-size:.75rem}
 .musical-journey-page.musical-journey-entry h2{font-size:1.7rem;line-height:1.3;margin:0 0 10px}
 .musical-journey-page.musical-journey-entry p{font-size:.95rem;line-height:1.75;margin:0;max-width:70ch}
@@ -139,7 +139,7 @@
 .musical-journey-page .musical-journey-opening>.btn{flex-shrink:0;background:white;color:var(--navy);font-size:.9rem;max-width:28ch;line-height:1.6;text-align:center}
 /* Compact continuation surfaces for the home choice and novel journey. */
 .home-selected .home-classic-paths{padding-block:24px 42px;margin-top:0}
-.home-selected .interest-selection{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;margin-bottom:18px;background:#eef3fa;border-inline-start:3px solid var(--red);font-size:.92rem}
+.home-selected .interest-selection{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;margin-bottom:18px;background:#f4efe3;border-inline-start:3px solid var(--red);font-size:.92rem}
 .home-selected .interest-selection>span{font-weight:700}
 .home-selected .interest-selection .journey-switch{font-size:.85rem;min-height:36px;display:inline-flex;align-items:center}
 .home-selected .interest-plan{margin-top:0;padding-block:24px}
@@ -150,13 +150,13 @@
 .novel-journey-page .journey-page-heading h1{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.15;max-width:30ch;margin:0 0 10px}
 .novel-journey-page .journey-page-heading p{font-size:1rem;line-height:1.7;color:var(--muted);margin:0}
 .novel-journey-page .reading-locator{padding:0;margin:0;border:0;background:none}
-.novel-journey-page .reader-start{padding:24px 28px;margin-bottom:22px;border:1px solid #b4c6df;border-inline-start:5px solid var(--red);background:#f2f6fc}
+.novel-journey-page .reader-start{padding:24px 28px;margin-bottom:22px;border:1px solid #b4c6df;border-inline-start:5px solid var(--red);background:#f4efe3}
 .novel-journey-page .reader-start h2{font-size:1.8rem;line-height:1.3;margin:0 0 12px}
 .novel-journey-page .reader-start>p{font-size:1rem;line-height:1.8;margin:0;max-width:75ch}
 .novel-journey-page .reader-start .button-row{align-items:center;gap:12px 20px;margin-block:20px 15px}
 .novel-journey-page .reader-start .button-row>.btn{min-height:50px;font-size:.95rem}
 .novel-journey-page .reader-start>p.small{font-size:.85rem;line-height:1.75}
-.novel-journey-page .reader-breadcrumbs{background:#eef3fa;border:1px solid #d2ddeb;border-inline-start:3px solid var(--red);padding:6px 15px;margin:0 0 18px;border-radius:3px}
+.novel-journey-page .reader-breadcrumbs{background:#f4efe3;border:1px solid #d2ddeb;border-inline-start:3px solid var(--red);padding:6px 15px;margin:0 0 18px;border-radius:3px}
 .novel-journey-page .reader-breadcrumbs ol{margin:0;gap:5px 11px;font-size:.85rem}
 .novel-journey-page .reader-breadcrumbs a{min-height:34px}
 .novel-journey-page .reader-breadcrumbs li:not(:last-child)::after{margin-inline-start:11px}
@@ -165,7 +165,7 @@
 .novel-journey-page .focused-chapter-panel .reader-chapter-card{width:100%;max-width:860px;box-sizing:border-box;margin-inline:auto;padding:clamp(22px,4vw,40px);border:1px solid #c9d5e5;box-shadow:0 8px 24px #09295608}
 .novel-journey-page .focused-chapter-panel .reader-chapter-card h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.35}
 .novel-journey-page .focused-chapter-panel .chapter-summary-text{font-size:1.08rem;line-height:1.95;max-width:68ch}
-.novel-journey-page .reader-location-tools,.novel-journey-page .reader-settings,.novel-journey-page .journey-further,.novel-journey-page .reading-method{padding:0 18px;margin:18px 0;border:1px solid var(--line);background:#f8fafc;border-radius:4px}
+.novel-journey-page .reader-location-tools,.novel-journey-page .reader-settings,.novel-journey-page .journey-further,.novel-journey-page .reading-method{padding:0 18px;margin:18px 0;border:1px solid var(--line);background:#fbf8f0;border-radius:4px}
 .novel-journey-page .reader-location-tools{max-width:860px;box-sizing:border-box;margin:0 auto 16px}
 .novel-journey-page .reader-location-tools>summary,.novel-journey-page .reader-settings>summary,.novel-journey-page .journey-further>summary,.novel-journey-page .reading-method>summary{padding:13px 0;min-height:44px;box-sizing:border-box;font-size:.9rem;line-height:1.6;font-weight:700;cursor:pointer;color:var(--navy)}
 .novel-journey-page .reader-location-tools .reader-book-tools{margin-block:6px 18px}
@@ -174,7 +174,7 @@
 .novel-journey-page .chapter-slide-nav .slide-next{background:var(--navy);color:#fff;padding:11px 17px;min-height:48px;box-sizing:border-box;border:1px solid var(--navy)}
 .novel-journey-page .chapter-slide-nav .slide-next:hover{background:#183d73}
 .novel-journey-page .chapter-slide-nav .slide-prev{background:transparent;color:var(--muted);padding:10px 12px;min-height:46px;box-sizing:border-box}
-.novel-journey-page .chapter-slide-nav .slide-prev:hover{background:#f0f4fa;color:var(--navy)}
+.novel-journey-page .chapter-slide-nav .slide-prev:hover{background:#f4efe3;color:var(--navy)}
 .novel-journey-page .chapter-slide-nav [aria-disabled]{opacity:.4;pointer-events:none}
 @media(max-width:760px){
  .musical-journey-page .musical-journey-opening{display:block;padding:22px 20px}
@@ -200,7 +200,7 @@
 /* Keep location visible while the single chapter is in focus. */
 .novel-journey-page .reader-breadcrumbs{position:sticky;top:8px;z-index:3;box-shadow:0 3px 12px #0929560d}
 .novel-journey-page .reader-chapter-card{scroll-margin-top:100px}
-.novel-journey-page .reader-focused-essay{max-width:860px;margin:0 auto 16px;padding:16px 18px;border-inline-start:3px solid var(--gold);background:#f7f8fb;box-sizing:border-box;font-size:.9rem}
+.novel-journey-page .reader-focused-essay{max-width:860px;margin:0 auto 16px;padding:16px 18px;border-inline-start:3px solid var(--gold);background:#fbf8f0;box-sizing:border-box;font-size:.9rem}
 @media(prefers-reduced-motion:reduce){.home-selected,.novel-journey-page,.musical-journey-page{scroll-behavior:auto}}
 
 /* A theatre programme and a reader's frontispiece. Original, local artwork;
@@ -306,7 +306,7 @@ html[lang=he] .dual-home .hero h1{font-size:clamp(3rem,5.1vw,5rem);line-height:1
 .musical-journey-page .journey-value-promise{font-weight:700;color:var(--navy);margin-bottom:0!important}
 .musical-journey-page .journey-entry-choice>.text-link{display:flex;width:fit-content;margin-top:16px;min-height:36px;align-items:center;font-size:.85rem}
 .musical-journey-page .journey-entry-choice>.btn{max-width:100%;white-space:normal;line-height:1.5}
-.musical-journey-page .musical-opening-preview,.musical-journey-page .journey-orientation-details{margin-top:18px;border:1px solid var(--line);background:#fafbfd}
+.musical-journey-page .musical-opening-preview,.musical-journey-page .journey-orientation-details{margin-top:18px;border:1px solid var(--line);background:#fbf8f0}
 .musical-journey-page .musical-opening-preview>summary,.musical-journey-page .journey-orientation-details>summary{padding:16px 22px;font-size:.93rem;font-weight:700;cursor:pointer;min-height:48px;box-sizing:border-box}
 .musical-journey-page .musical-opening-preview .musical-journey-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin:0;border:0;border-radius:0;background:#f6f0e6;color:#182940}
 .musical-journey-page .musical-opening-player{min-width:0}

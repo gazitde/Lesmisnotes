@@ -15,7 +15,7 @@ for(const lang of ['he','en'])for(const width of [1920,1366,1024,768,390,320]){
  await page.locator('[data-home-song=on-my-own]').click();check(await page.locator('#now-screen iframe').count()===0,'Changing song removes the player '+name);
  const first=await page.locator('.now-versions a').first().getAttribute('data-home-play');check(first===(lang==='he'?'Mea49KwLiMg':'d4sPDLqMxDs'),'The visitor’s language comes first '+name);
  for(const s of ['.stage-songs a','.now-versions a','.home-cast a','.home-about-musical a'])for(const e of await page.locator(s).all()){const b=await e.boundingBox();check(b.height>=44&&b.width>=44,s+' touch size '+name)}
- check(await page.locator('.home-cast a[href*="character-"]').count()===10,'Ten characters '+name);
+ check(await page.locator('.home-cast a[href*="character-"]').count()===10,'Ten characters '+name);for(const r of ['musical-journey','story','israel','special-events','before'])check(await page.locator('.home-about-musical a[href*="/'+r+'/"]').count()===1,r+' is one click away '+name);
  await page.goto(base+'/'+lang+'/musical-journey/');check(await page.locator('[data-songbook-stop]').count()===38,'All songs listed '+name);
  check(await page.locator('#show-slide').count()===0,'Plot still closed '+name);
  await page.locator('[data-songbook-stop=stars]').click();check(await page.locator('#show-current-title').isVisible(),'One click opens the song '+name);check((await page.locator('#show-slide').innerText()).includes('Stars'),'The right song opens '+name);

@@ -1,4 +1,4 @@
-.chapter-progress{margin-block:1.6rem;padding:1.15rem 1.3rem;border:1px solid #c9d1df;border-inline-start:4px solid #234683;border-radius:.75rem;background:#f5f7fb;color:#1b2940}
+.chapter-progress{margin-block:1.6rem;padding:1.15rem 1.3rem;border:1px solid #c9d1df;border-inline-start:4px solid #234683;border-radius:.75rem;background:#fbf8f0;color:#1b2940}
 .chapter-progress-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem}
 .chapter-progress-heading h3,.chapter-progress-heading p{margin:0;font-size:1rem}
 .chapter-progress-heading p{font-weight:700}
