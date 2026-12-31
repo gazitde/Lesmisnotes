@@ -1,0 +1,5251 @@
+[
+ {
+  "id": "london-1985",
+  "city": {
+   "en": "London",
+   "he": "לונדון"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 51.5116,
+  "lng": -0.1329,
+  "venue": "Sondheim Theatre (since the Barbican and the Palace Theatre; the Sondheim was called the Queen’s until 2019)",
+  "from": "1985-10-08",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "now",
+  "hook": {
+   "en": "The run has had three London homes: the Barbican, the Palace Theatre from 4 December 1985, and the present theatre since April 2004.",
+   "he": "ההפקה החליפה שלושה בתים בלונדון: הברביקן, תיאטרון פאלאס מ־4 בדצמבר 1985, והאולם הנוכחי מאפריל 2004."
+  },
+  "sources": [
+   {
+    "url": "https://london.lesmis.com/",
+    "title": "Les Misérables London – official site",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.cameronmackintosh.com/about/history/1981-1990",
+    "title": "History 1981–1990 – Cameron Mackintosh",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.mtishows.com/show-history/1293",
+    "title": "Les Misérables: show history – Music Theatre International",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Official site: booking extended to October 2027 (existing site data says 2 Oct 2027). Move to the Queen’s: MTI and Wikipedia say 3 Apr 2004, cameronmackintosh.com says 15 Apr 2004. Interruptions: closed for rebuild July-Dec 2019 (concert next door) and Covid."
+ },
+ {
+  "id": "madrid-2025",
+  "city": {
+   "en": "Madrid",
+   "he": "מדריד"
+  },
+  "country": {
+   "en": "Spain",
+   "he": "ספרד"
+  },
+  "cc": "ES",
+  "lat": 40.412,
+  "lng": -3.7038,
+  "venue": "Teatro Apolo",
+  "from": "2025-11-28",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Spanish",
+   "he": "ספרדית"
+  },
+  "status": "now",
+  "hook": {
+   "en": "The show returned to the same Madrid theatre where Spain first saw it in 1992.",
+   "he": "המחזמר חזר לאותו תיאטרון במדריד שבו ראתה אותו ספרד לראשונה, ב־1992."
+  },
+  "sources": [
+   {
+    "url": "https://miserableselmusical.es/",
+    "title": "Los Miserables, el musical – official Madrid site",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.masescena.es/otras-disciplinas/los-miserables-el-musical-del-verano/",
+    "title": "Los Miserables, el musical del verano – Masescena",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.ecartelera.com/entradas/los-miserables/",
+    "title": "Los Miserables, Teatro Nuevo Apolo – eCartelera",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "eCartelera listing runs to 4 Apr 2027; the official site says June [2027] is on sale, so the end is open. El Español (4 Sep 2026) presents 28 Nov as still to come, but Masescena (30 Jun 2026) speaks of last 28 November and eCartelera gives 2025."
+ },
+ {
+  "id": "oslo-2026",
+  "city": {
+   "en": "Oslo",
+   "he": "אוסלו"
+  },
+  "country": {
+   "en": "Norway",
+   "he": "נורווגיה"
+  },
+  "cc": "NO",
+  "lat": 59.9149,
+  "lng": 10.75,
+  "venue": "Folketeateret",
+  "from": "2026-09-03",
+  "to": "2027-03-06",
+  "kind": "resident",
+  "language": {
+   "en": "Norwegian",
+   "he": "נורווגית"
+  },
+  "status": "now",
+  "hook": {
+   "en": "More than 100,000 tickets were sold and the run was extended into the winter of 2027.",
+   "he": "נמכרו יותר מ־100,000 כרטיסים, והעונה הוארכה אל חורף 2027."
+  },
+  "sources": [
+   {
+    "url": "https://www.showpakker.no/oslo/musikal/les-miserables-hotellpakke-med-billetter",
+    "title": "Les Misérables, Folketeateret vinteren 2027 – Showpakker",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.visitoslo.com/event/the-miserable",
+    "title": "Les Misérables, Folketeateret – Visit Oslo",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Winter leg 8 Jan to 6 Mar 2027 in the date list; the same page’s fact box says 27 Feb 2027. Producer Scenekvelder. Language: Norwegian company, page does not state it outright."
+ },
+ {
+  "id": "olney-2026",
+  "city": {
+   "en": "Olney, Maryland",
+   "he": "אולני, מרילנד"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 39.144,
+  "lng": -77.04,
+  "venue": "Olney Theatre Center, Roberts Mainstage",
+  "from": "2026-10-30",
+  "to": "2027-01-31",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "now",
+  "hook": {
+   "en": "A brand-new staging for the 40th anniversary, and the first time this Maryland theatre has produced the show.",
+   "he": "העמדה חדשה לגמרי לרגל שנת הארבעים, ובפעם הראשונה שהתיאטרון הזה במרילנד מפיק את המחזמר."
+  },
+  "sources": [
+   {
+    "url": "https://www.olneytheatre.org/whats-playing/les-miserables",
+    "title": "Les Misérables – Olney Theatre Center",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Licensed regional production."
+ },
+ {
+  "id": "paris-chatelet-2026",
+  "city": {
+   "en": "Paris",
+   "he": "פריז"
+  },
+  "country": {
+   "en": "France",
+   "he": "צרפת"
+  },
+  "cc": "FR",
+  "lat": 48.8575,
+  "lng": 2.3469,
+  "venue": "Théâtre du Châtelet",
+  "from": "2026-11-11",
+  "to": "2027-01-10",
+  "kind": "resident",
+  "language": {
+   "en": "French",
+   "he": "צרפתית"
+  },
+  "status": "now",
+  "hook": {
+   "en": "A return visit of the new French staging, which has won a Molière since its first Châtelet season.",
+   "he": "סיבוב שני של ההפקה הצרפתית החדשה, שזכתה בפרס מולייר מאז העונה הראשונה שלה בשאטלה."
+  },
+  "sources": [
+   {
+    "url": "https://www.paris.fr/evenements/les-miserables-112222",
+    "title": "Les Misérables, Théâtre du Châtelet – Ville de Paris",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.chatelet.com/en/programmation/26-27/les-miserables-2/",
+    "title": "Les Misérables 26/27 – Théâtre du Châtelet",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "syracuse-2026",
+  "city": {
+   "en": "Syracuse, New York",
+   "he": "סירקיוז, ניו יורק"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 43.044,
+  "lng": -76.138,
+  "venue": "Syracuse Stage (John D. Archbold Theatre)",
+  "from": "2026-11-27",
+  "to": "2027-01-03",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "now",
+  "hook": {
+   "en": "The whole run sold out; the theatre tells latecomers to phone on the day.",
+   "he": "כל ההצגות אזלו; התיאטרון מציע לאחרוני הקונים להתקשר ביום ההצגה."
+  },
+  "sources": [
+   {
+    "url": "https://www.syracusestage.org/lesmis",
+    "title": "Les Misérables – Syracuse Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.mtishows.com/productions-map.php?show_id=1293",
+    "title": "Les Misérables productions map – Music Theatre International",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "MTI map says to 10 Jan 2027; theatre’s own page says through 3 Jan, used here."
+ },
+ {
+  "id": "san-juan-2026",
+  "city": {
+   "en": "San Juan, Puerto Rico",
+   "he": "סן חואן, פוארטו ריקו"
+  },
+  "country": {
+   "en": "Puerto Rico (United States)",
+   "he": "פוארטו ריקו (ארצות הברית)"
+  },
+  "cc": "PR",
+  "lat": 18.446,
+  "lng": -66.069,
+  "venue": "Centro de Bellas Artes de Santurce, Sala René Marqués",
+  "from": "2026-12-18",
+  "to": "2027-01-10",
+  "kind": "resident",
+  "language": null,
+  "status": "now",
+  "hook": {
+   "en": "Billed as the producing company’s 100th show, with about 60 performers, and raising money for the American Cancer Society.",
+   "he": "ההפקה ה־100 של חברת ההפקות המקומית, עם כ־60 משתתפים, והכנסותיה מוקדשות לאגודה האמריקאית למלחמה בסרטן."
+  },
+  "sources": [
+   {
+    "url": "https://www.elnuevodia.com/entretenimiento/cultura/notas/les-miserables-celebra-40-anos-de-historia-con-una-gran-produccion-musical-en-puerto-rico/",
+    "title": "Les Misérables celebra 40 años – El Nuevo Día",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.mtishows.com/productions-map.php?show_id=1293",
+    "title": "Les Misérables productions map – Music Theatre International",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Opening from El Nuevo Día; end date from the MTI map only. Language not stated by the source."
+ },
+ {
+  "id": "regina-2027",
+  "city": {
+   "en": "Regina",
+   "he": "רג׳ינה"
+  },
+  "country": {
+   "en": "Canada",
+   "he": "קנדה"
+  },
+  "cc": "CA",
+  "lat": 50.449,
+  "lng": -104.611,
+  "venue": "Globe Theatre, Rawlinson Main Stage",
+  "from": "2027-02-10",
+  "to": "2027-03-21",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The theatre and the city’s symphony orchestra are working together for the first time, with 14 musicians in the pit.",
+   "he": "שיתוף פעולה ראשון בין התיאטרון לתזמורת הסימפונית של העיר, עם 14 נגנים."
+  },
+  "sources": [
+   {
+    "url": "https://globetheatrelive.com/show/les-miserables/",
+    "title": "Les Misérables – Globe Theatre Regina",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.ctvnews.ca/regina/article/globe-theatre-regina-symphony-orchestra-announce-first-time-partnership/",
+    "title": "Globe Theatre and Regina Symphony Orchestra partnership – CTV News",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "First two nights are previews. MTI map says 16 Feb to 27 Mar; the theatre’s own dates are used."
+ },
+ {
+  "id": "budapest-2027",
+  "city": {
+   "en": "Budapest",
+   "he": "בודפשט"
+  },
+  "country": {
+   "en": "Hungary",
+   "he": "הונגריה"
+  },
+  "cc": "HU",
+  "lat": 47.4979,
+  "lng": 19.0402,
+  "venue": "Madách Színház",
+  "from": "2027-02-26",
+  "to": "2027-03-07",
+  "kind": "resident",
+  "language": {
+   "en": "Hungarian",
+   "he": "הונגרית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Tamás Szirtes’s Hungarian staging was first seen in the open air at Szeged in August 2015.",
+   "he": "ההפקה ההונגרית של טמאש סירטש עלתה לראשונה תחת כיפת השמיים בסגד, באוגוסט 2015."
+  },
+  "sources": [
+   {
+    "url": "https://madach.jegy.hu/program/les-miserables-a-nyomorultak-62349",
+    "title": "Les Misérables – A nyomorultak – Madách Színház box office",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://madachszinhaz.hu/en/play/les-miserables-1",
+    "title": "Les Misérables – Madách Theatre",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Eleven dates listed 26 Feb to 7 Mar 2027; the page says six more exist but does not show them. Theatre’s own page: Hungarian with English subtitles."
+ },
+ {
+  "id": "brno-2027",
+  "city": {
+   "en": "Brno",
+   "he": "ברנו"
+  },
+  "country": {
+   "en": "Czech Republic",
+   "he": "צ׳כיה"
+  },
+  "cc": "CZ",
+  "lat": 49.1951,
+  "lng": 16.6068,
+  "venue": "Městské divadlo Brno, Hudební scéna",
+  "from": "2027-02-27",
+  "to": "2027-02-28",
+  "kind": "resident",
+  "language": {
+   "en": "Czech",
+   "he": "צ׳כית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Three performances in two days, all sold out. The current staging opened in January 2026.",
+   "he": "שלוש הצגות ביומיים, וכולן אזלו. ההפקה הנוכחית עלתה בינואר 2026."
+  },
+  "sources": [
+   {
+    "url": "https://www.mdb.cz/cs/inscenace/les-miserables-bidnici-2",
+    "title": "Les Misérables (Bídníci) – Městské divadlo Brno",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.novinky.cz/clanek/kultura-divadlo-legendarni-muzikalovy-velehit-bidnici-se-vraci-na-brnenska-prkna-40558845",
+    "title": "Bídníci se vrací na brněnská prkna – Novinky",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Repertory production, premiere 24 Jan 2026; year of the listed dates inferred from the weekdays (Sat 27 Feb = 2027). More dates may follow."
+ },
+ {
+  "id": "sacramento-2027",
+  "city": {
+   "en": "Sacramento",
+   "he": "סקרמנטו"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 38.579,
+  "lng": -121.487,
+  "venue": "UC Davis Health Pavilion (Broadway At Music Circus)",
+  "from": "2027-03-09",
+  "to": "2027-03-21",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The show’s first visit to this Sacramento theatre in 20 years.",
+   "he": "ביקור ראשון של המחזמר בתיאטרון הזה בסקרמנטו מזה 20 שנה."
+  },
+  "sources": [
+   {
+    "url": "https://my.broadwaysacramento.com/overview/les-miserables-2027",
+    "title": "Les Misérables 2027 – Broadway Sacramento",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "16 performances listed."
+ },
+ {
+  "id": "cleveland-2027",
+  "city": {
+   "en": "Cleveland",
+   "he": "קליבלנד"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 41.501,
+  "lng": -81.681,
+  "venue": "Hanna Theatre, Playhouse Square (Great Lakes Theater)",
+  "from": "2027-03-12",
+  "to": "2027-04-11",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "A thrust stage puts the audience on three sides of the barricade.",
+   "he": "במה הבולטת אל תוך האולם מושיבה את הקהל סביב המתרס."
+  },
+  "sources": [
+   {
+    "url": "https://www.playhousesquare.org/events/detail/les-miserables-3",
+    "title": "Les Misérables – Playhouse Square",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.greatlakestheater.org/shows-events/shows/2026-27/les-misrables",
+    "title": "Les Misérables – Great Lakes Theater",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "MTI map gives 4 Apr as the end; both theatre sites say 11 Apr."
+ },
+ {
+  "id": "halifax-2027",
+  "city": {
+   "en": "Halifax",
+   "he": "הליפקס"
+  },
+  "country": {
+   "en": "Canada",
+   "he": "קנדה"
+  },
+  "cc": "CA",
+  "lat": 44.646,
+  "lng": -63.576,
+  "venue": "Neptune Theatre, Fountain Hall Stage",
+  "from": "2027-03-30",
+  "to": "2027-06-06",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "A run of almost ten weeks on Canada’s Atlantic coast.",
+   "he": "כמעט עשרה שבועות של הצגות בחוף האטלנטי של קנדה."
+  },
+  "sources": [
+   {
+    "url": "https://www.neptunetheatre.com/box-office/les-miserables",
+    "title": "Les Misérables – Neptune Theatre",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "charleston-2027",
+  "city": {
+   "en": "Charleston, South Carolina",
+   "he": "צ׳רלסטון, דרום קרוליינה"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 32.778,
+  "lng": -79.93,
+  "venue": "Dock Street Theatre (Charleston Stage)",
+  "from": "2027-03-31",
+  "to": "2027-04-25",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Two performances are sold on a pay-what-you-choose basis.",
+   "he": "לשתי הצגות הקהל קובע בעצמו כמה לשלם."
+  },
+  "sources": [
+   {
+    "url": "https://charlestonstage.com/shows-and-tickets/lesmis",
+    "title": "Les Misérables – Charleston Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "MTI map starts 24 Mar and ticket agents list 26 Mar (previews); the theatre’s dates are used."
+ },
+ {
+  "id": "lyric-boston-2027",
+  "city": {
+   "en": "Boston",
+   "he": "בוסטון"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 42.348,
+  "lng": -71.074,
+  "venue": "Lyric Stage Company of Greater Boston",
+  "from": "2027-04-30",
+  "to": "2027-06-20",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "De’Lon Grant plays Valjean in the theatre’s own new staging, directed by Courtney O’Connor.",
+   "he": "דלון גרנט מגלם את ולז׳אן בהעמדה חדשה של התיאטרון, בבימוי קורטני או׳קונור."
+  },
+  "sources": [
+   {
+    "url": "https://www.lyricstage.com/production/les-miserables/",
+    "title": "Les Misérables – Lyric Stage Boston",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "salt-lake-city-2027",
+  "city": {
+   "en": "Salt Lake City",
+   "he": "סולט לייק סיטי"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 40.763,
+  "lng": -111.849,
+  "venue": "Pioneer Theatre Company, Simmons Pioneer Memorial Theatre",
+  "from": "2027-04-30",
+  "to": "2027-05-15",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The best-selling title in this company’s 65-year history returns, 20 years after it first played here.",
+   "he": "הלהיט הנמכר ביותר ב־65 שנות התיאטרון חוזר, 20 שנה אחרי שעלה בו לראשונה."
+  },
+  "sources": [
+   {
+    "url": "https://pioneertheatre.org/production/les-miserables-2027/",
+    "title": "Les Misérables – Pioneer Theatre Company",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "santo-domingo-2027",
+  "city": {
+   "en": "Santo Domingo",
+   "he": "סנטו דומינגו"
+  },
+  "country": {
+   "en": "Dominican Republic",
+   "he": "הרפובליקה הדומיניקנית"
+  },
+  "cc": "DO",
+  "lat": 18.472,
+  "lng": -69.911,
+  "venue": "Teatro Nacional Eduardo Brito",
+  "from": "2027-04-30",
+  "to": "2027-05-31",
+  "kind": "resident",
+  "language": null,
+  "status": "coming",
+  "hook": {
+   "en": "The Dominican Republic’s national theatre is on the licensor’s map for spring 2027.",
+   "he": "התיאטרון הלאומי של הרפובליקה הדומיניקנית מופיע במפת בעלי הזכויות לאביב 2027."
+  },
+  "sources": [
+   {
+    "url": "https://www.mtishows.com/productions-map.php?show_id=1293",
+    "title": "Les Misérables productions map – Music Theatre International",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Only source is the licensor MTI’s production map; no local announcement found. Treat dates as provisional."
+ },
+ {
+  "id": "memphis-2027",
+  "city": {
+   "en": "Memphis",
+   "he": "ממפיס"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 35.136,
+  "lng": -90.013,
+  "venue": "Playhouse on the Square",
+  "from": "2027-05-28",
+  "to": "2027-06-27",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Shares the 2026–27 season at this Memphis playhouse with Ain’t Too Proud.",
+   "he": "חלק מעונת 2026–27 של התיאטרון בממפיס, לצד המחזמר Ain’t Too Proud."
+  },
+  "sources": [
+   {
+    "url": "https://www.mtishows.com/productions-map.php?show_id=1293",
+    "title": "Les Misérables productions map – Music Theatre International",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://dailymemphian.com/article/60424/playhouse-on-the-square-2026-27-season",
+    "title": "Playhouse on the Square 2026–27 season – Daily Memphian",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Dates from MTI map; Daily Memphian confirms the title in the season."
+ },
+ {
+  "id": "munich-2027",
+  "city": {
+   "en": "Munich",
+   "he": "מינכן"
+  },
+  "country": {
+   "en": "Germany",
+   "he": "גרמניה"
+  },
+  "cc": "DE",
+  "lat": 48.1317,
+  "lng": 11.576,
+  "venue": "Staatstheater am Gärtnerplatz",
+  "from": "2027-05-29",
+  "to": "2027-06-04",
+  "kind": "resident",
+  "language": {
+   "en": "German",
+   "he": "גרמנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Four evenings only. The staging was made together with Theater St. Gallen in Switzerland and first seen in Munich in March 2024.",
+   "he": "ארבעה ערבים בלבד. ההפקה נוצרה בשיתוף תיאטרון סנט גאלן בשווייץ ועלתה במינכן לראשונה במרץ 2024."
+  },
+  "sources": [
+   {
+    "url": "https://www.gaertnerplatztheater.de/en/productions/les-miserables.html",
+    "title": "Les Misérables – Gärtnerplatztheater",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Dates 29, 30 May and 3, 4 June 2027. Munich premiere 22 Mar 2024; also played Sept-Nov 2026."
+ },
+ {
+  "id": "la-mirada-2027",
+  "city": {
+   "en": "La Mirada, California",
+   "he": "לה מיראדה, קליפורניה"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 33.901,
+  "lng": -118.011,
+  "venue": "La Mirada Theatre for the Performing Arts",
+  "from": "2027-06-04",
+  "to": "2027-06-27",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The theatre plans a free karaoke evening on the patio for ticket holders in the middle of the run.",
+   "he": "באמצע העונה מתוכנן ערב קריוקי חינם בחצר התיאטרון לבעלי כרטיסים."
+  },
+  "sources": [
+   {
+    "url": "https://lamiradatheatre.gov/current_events/broadway_series/lesmiserables/",
+    "title": "Les Misérables – La Mirada Theatre",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "pittsburgh-2027",
+  "city": {
+   "en": "Pittsburgh",
+   "he": "פיטסבורג"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 40.443,
+  "lng": -80.002,
+  "venue": "Byham Theater (Confluence Theater of Pittsburgh)",
+  "from": "2027-06-15",
+  "to": "2027-06-27",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Two weeks in June from the Confluence Theater of Pittsburgh.",
+   "he": "שבועיים ביוני, בהפקת תיאטרון קונפלואנס של פיטסבורג."
+  },
+  "sources": [
+   {
+    "url": "https://confluencetheater.culturaldistrict.org/production/110169",
+    "title": "Les Misérables – Confluence Theater of Pittsburgh",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "vancouver-2027",
+  "city": {
+   "en": "Vancouver",
+   "he": "ונקובר"
+  },
+  "country": {
+   "en": "Canada",
+   "he": "קנדה"
+  },
+  "cc": "CA",
+  "lat": 49.261,
+  "lng": -123.139,
+  "venue": "Stanley BFL CANADA Stage (Arts Club)",
+  "from": "2027-06-24",
+  "to": "2027-08-22",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "One August performance is a sing-along for the audience.",
+   "he": "אחת ההצגות באוגוסט היא ערב שבו הקהל מוזמן לשיר יחד עם השחקנים."
+  },
+  "sources": [
+   {
+    "url": "https://artsclub.com/shows/2026-2027/les-miserables",
+    "title": "Les Misérables – Arts Club Theatre Company",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "kansas-city-2027",
+  "city": {
+   "en": "Kansas City",
+   "he": "קנזס סיטי"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 39.007,
+  "lng": -94.533,
+  "venue": "Starlight Theatre",
+  "from": "2027-07-06",
+  "to": "2027-07-11",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Eight performances in one July week, including weekend matinees.",
+   "he": "שמונה הצגות בשבוע אחד של יולי, כולל הצגות צהריים בסוף השבוע."
+  },
+  "sources": [
+   {
+    "url": "https://www.kcstarlight.com/blog/2027-broadway-season-kansas-city/",
+    "title": "Broadway Is Coming to Kansas City in 2027 – Starlight",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Page does not say who produces."
+ },
+ {
+  "id": "copenhagen-2027",
+  "city": {
+   "en": "Copenhagen",
+   "he": "קופנהגן"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 55.681,
+  "lng": 12.531,
+  "venue": "Falkonersalen, Frederiksberg",
+  "from": "2027-08-25",
+  "to": "2027-09-12",
+  "kind": "tour",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The Danish premiere stop of a new production that will then travel the country.",
+   "he": "תחנת הבכורה של הפקה דנית חדשה, שתצא אחריה למסע ברחבי המדינה."
+  },
+  "sources": [
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/",
+    "title": "Les Misérables – Lion Musicals (official Danish producer)",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/koeb-billet/",
+    "title": "Køb billet – Lion Musicals",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "sydney-2027",
+  "city": {
+   "en": "Sydney",
+   "he": "סידני"
+  },
+  "country": {
+   "en": "Australia",
+   "he": "אוסטרליה"
+  },
+  "cc": "AU",
+  "lat": -33.8568,
+  "lng": 151.2153,
+  "venue": "Sydney Opera House, Joan Sutherland Theatre",
+  "from": "2027-08-27",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The first time the show will play the Opera House, 40 years after Australia first saw it.",
+   "he": "בפעם הראשונה בבית האופרה של סידני, 40 שנה אחרי הבכורה באוסטרליה."
+  },
+  "sources": [
+   {
+    "url": "https://lesmis.com.au/",
+    "title": "Les Misérables Sydney Opera House – official",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://au.variety.com/2026/tv/theatre/les-miserables-sydney-opera-house-2027-41266/",
+    "title": "Les Misérables to Make Sydney Opera House Premiere in 2027 – Variety Australia",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "No end date published. Presented by Opera Australia."
+ },
+ {
+  "id": "tokyo-2027",
+  "city": {
+   "en": "Tokyo",
+   "he": "טוקיו"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 35.659,
+  "lng": 139.7036,
+  "venue": "Tokyu Theatre Orb, Shibuya",
+  "from": "2027-10",
+  "to": "2027-11",
+  "kind": "resident",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Opens the 40th-anniversary season of the Japanese production, first seen in Tokyo in June 1987.",
+   "he": "פותחת את עונת ה־40 של ההפקה היפנית, שעלתה בטוקיו לראשונה ביוני 1987."
+  },
+  "sources": [
+   {
+    "url": "https://www.tohostage.com/lesmiserables/ticket.html",
+    "title": "Les Misérables 2027–28 schedule – TOHO Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "TOHO gives months only; exact dates not yet published."
+ },
+ {
+  "id": "bergen-2027",
+  "city": {
+   "en": "Bergen",
+   "he": "ברגן"
+  },
+  "country": {
+   "en": "Norway",
+   "he": "נורווגיה"
+  },
+  "cc": "NO",
+  "lat": 60.389,
+  "lng": 5.328,
+  "venue": "Grieghallen (Griegsalen)",
+  "from": "2027-10-08",
+  "to": "2027-10-17",
+  "kind": "tour",
+  "language": {
+   "en": "Norwegian",
+   "he": "נורווגית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The Oslo hit moves west; extra performances have already been added.",
+   "he": "הלהיט מאוסלו עובר מערבה, וכבר נוספו לו הצגות."
+  },
+  "sources": [
+   {
+    "url": "https://en.visitbergen.com/whats-on/les-miserables-p8728803",
+    "title": "Les Misérables, Grieghallen – Visit Bergen",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.ticketmaster.no/artist/les-miserables-tickets/2613?language=en-us",
+    "title": "Les Misérables, Grieghallen – Ticketmaster Norway",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "14 performances listed by Ticketmaster."
+ },
+ {
+  "id": "viborg-2027",
+  "city": {
+   "en": "Viborg",
+   "he": "ויבורג"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 56.4532,
+  "lng": 9.402,
+  "venue": "Jet Sport Arena",
+  "from": "2027-10-15",
+  "to": "2027-10-17",
+  "kind": "tour",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The first road stop of what the producers call the first Danish-language staging to tour the whole country.",
+   "he": "התחנה הראשונה בדרכים של ההפקה, שלפי מפיקיה היא הראשונה בדנית שיוצאת למסע בכל המדינה."
+  },
+  "sources": [
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/",
+    "title": "Les Misérables – Lion Musicals (official Danish producer)",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/koeb-billet/",
+    "title": "Køb billet – Lion Musicals",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "odense-2027",
+  "city": {
+   "en": "Odense",
+   "he": "אודנסה"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 55.4038,
+  "lng": 10.4024,
+  "venue": "Odeon",
+  "from": "2027-10-22",
+  "to": "2027-10-24",
+  "kind": "tour",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Odense was also where Denmark first saw the musical, in April 1991.",
+   "he": "באודנסה גם ראתה דנמרק לראשונה את המחזמר, באפריל 1991."
+  },
+  "sources": [
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/",
+    "title": "Les Misérables – Lion Musicals (official Danish producer)",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/koeb-billet/",
+    "title": "Køb billet – Lion Musicals",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "esbjerg-2027",
+  "city": {
+   "en": "Esbjerg",
+   "he": "אסביירג"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 55.466,
+  "lng": 8.452,
+  "venue": "Musikhuset Esbjerg",
+  "from": "2027-10-29",
+  "to": "2027-10-31",
+  "kind": "tour",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "Three days on Denmark’s west coast, with Troels Lyby and Annette Heick as the innkeepers.",
+   "he": "שלושה ימים בחוף המערבי של דנמרק, עם טרולס לובי ואנט הייק בתפקידי בעלי הפונדק."
+  },
+  "sources": [
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/",
+    "title": "Les Misérables – Lion Musicals (official Danish producer)",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/koeb-billet/",
+    "title": "Køb billet – Lion Musicals",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://kulturnyt.net/show/les-miserables-danmarksturne-2027/",
+    "title": "Les Misérables på Danmarksturné – Kulturnyt",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "aarhus-2027",
+  "city": {
+   "en": "Aarhus",
+   "he": "אורהוס"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 56.153,
+  "lng": 10.199,
+  "venue": "Musikhuset Aarhus",
+  "from": "2027-11-05",
+  "to": "2027-11-14",
+  "kind": "tour",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The longest stop of the Danish tour outside the capital.",
+   "he": "התחנה הארוכה ביותר במסע הדני מחוץ לבירה."
+  },
+  "sources": [
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/",
+    "title": "Les Misérables – Lion Musicals (official Danish producer)",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/koeb-billet/",
+    "title": "Køb billet – Lion Musicals",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "holstebro-2027",
+  "city": {
+   "en": "Holstebro",
+   "he": "הולסטברו"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 56.36,
+  "lng": 8.616,
+  "venue": "Musikteatret Holstebro",
+  "from": "2027-11-19",
+  "to": "2027-11-21",
+  "kind": "tour",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The last of the six Danish cities on the 2027 tour.",
+   "he": "האחרונה מבין שש הערים במסע הדני של 2027."
+  },
+  "sources": [
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/",
+    "title": "Les Misérables – Lion Musicals (official Danish producer)",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lionmusicals.dk/lesmiserables/koeb-billet/",
+    "title": "Køb billet – Lion Musicals",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "naha-2027",
+  "city": {
+   "en": "Naha, Okinawa",
+   "he": "נאהה, אוקינאווה"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 26.2124,
+  "lng": 127.6792,
+  "venue": "Naha Cultural Arts Theater NAHArt",
+  "from": "2027-12",
+  "to": "2027-12",
+  "kind": "tour",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The anniversary tour goes as far south as the island of Okinawa.",
+   "he": "מסע יובל הארבעים מגיע דרומה עד האי אוקינאווה."
+  },
+  "sources": [
+   {
+    "url": "https://www.tohostage.com/lesmiserables/ticket.html",
+    "title": "Les Misérables 2027–28 schedule – TOHO Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "TOHO gives months only; exact dates not yet published."
+ },
+ {
+  "id": "hanover-2027",
+  "city": {
+   "en": "Hanover",
+   "he": "הנובר"
+  },
+  "country": {
+   "en": "Germany",
+   "he": "גרמניה"
+  },
+  "cc": "DE",
+  "lat": 52.3728,
+  "lng": 9.7418,
+  "venue": "Staatsoper Hannover",
+  "from": "2027-12-11",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "German",
+   "he": "גרמנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The opera house’s first ever staging of the show, shared with Dortmund.",
+   "he": "בית האופרה מעלה את המחזמר לראשונה בתולדותיו, בהפקה משותפת עם דורטמונד."
+  },
+  "sources": [
+   {
+    "url": "https://www.musicalpuls.com/news/lles-miserables-kommt-2027-erstmals-nach-hannover/",
+    "title": "Les Misérables kommt 2027 erstmals nach Hannover – Musicalpuls",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.theaterdo.de/news-liste/detail/les-miserables-kommt-in-der-spielzeit-2829-ins-opernhaus-dortmund/",
+    "title": "Les Misérables kommt in der Spielzeit 28|29 – Theater Dortmund",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Only the premiere date is public; sale from 30 Apr 2027."
+ },
+ {
+  "id": "fukuoka-2028",
+  "city": {
+   "en": "Fukuoka",
+   "he": "פוקואוקה"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 33.5902,
+  "lng": 130.4017,
+  "venue": "Hakataza Theater",
+  "from": "2028-01",
+  "to": "2028-01",
+  "kind": "tour",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The first stop of the anniversary tour in 2028.",
+   "he": "התחנה הראשונה של מסע היובל בשנת 2028."
+  },
+  "sources": [
+   {
+    "url": "https://www.tohostage.com/lesmiserables/ticket.html",
+    "title": "Les Misérables 2027–28 schedule – TOHO Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "TOHO gives months only; exact dates not yet published."
+ },
+ {
+  "id": "osaka-2028",
+  "city": {
+   "en": "Osaka",
+   "he": "אוסקה"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 34.6937,
+  "lng": 135.5023,
+  "venue": "Umeda Arts Theater, Main Hall",
+  "from": "2028-02",
+  "to": "2028-03",
+  "kind": "tour",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "With Tokyo, one of only two stops announced for two calendar months.",
+   "he": "יחד עם טוקיו, אחת משתי התחנות היחידות במסע שנפרשות על פני חודשיים."
+  },
+  "sources": [
+   {
+    "url": "https://www.tohostage.com/lesmiserables/ticket.html",
+    "title": "Les Misérables 2027–28 schedule – TOHO Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "TOHO gives months only; exact dates not yet published."
+ },
+ {
+  "id": "nagoya-2028",
+  "city": {
+   "en": "Nagoya, Aichi",
+   "he": "נגויה"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 35.171,
+  "lng": 136.91,
+  "venue": "Aichi Prefectural Art Theater, Main Hall",
+  "from": "2028-03",
+  "to": "2028-03",
+  "kind": "tour",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "One of seven Japanese cities on the anniversary tour.",
+   "he": "אחת משבע הערים היפניות במסע היובל."
+  },
+  "sources": [
+   {
+    "url": "https://www.tohostage.com/lesmiserables/ticket.html",
+    "title": "Les Misérables 2027–28 schedule – TOHO Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "TOHO gives months only; exact dates not yet published."
+ },
+ {
+  "id": "sapporo-2028",
+  "city": {
+   "en": "Sapporo",
+   "he": "סאפורו"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 43.0618,
+  "lng": 141.3545,
+  "venue": "Sapporo Cultural Arts Theater hitaru",
+  "from": "2028-04",
+  "to": "2028-04",
+  "kind": "tour",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The final and northernmost stop of the Japanese anniversary tour.",
+   "he": "התחנה האחרונה והצפונית ביותר במסע היובל היפני."
+  },
+  "sources": [
+   {
+    "url": "https://www.tohostage.com/lesmiserables/ticket.html",
+    "title": "Les Misérables 2027–28 schedule – TOHO Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "TOHO gives months only; exact dates not yet published."
+ },
+ {
+  "id": "yamagata-2028",
+  "city": {
+   "en": "Yamagata",
+   "he": "ימאגטה"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 38.2483,
+  "lng": 140.327,
+  "venue": "Yamagin Kenmin Hall",
+  "from": "2028-04",
+  "to": "2028-04",
+  "kind": "tour",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The tour’s only stop in the Tohoku region of northern Honshu.",
+   "he": "התחנה היחידה של המסע בחבל טוהוקו שבצפון הונשו."
+  },
+  "sources": [
+   {
+    "url": "https://www.tohostage.com/lesmiserables/ticket.html",
+    "title": "Les Misérables 2027–28 schedule – TOHO Stage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "TOHO gives months only; exact dates not yet published."
+ },
+ {
+  "id": "dortmund-2028",
+  "city": {
+   "en": "Dortmund",
+   "he": "דורטמונד"
+  },
+  "country": {
+   "en": "Germany",
+   "he": "גרמניה"
+  },
+  "cc": "DE",
+  "lat": 51.5111,
+  "lng": 7.461,
+  "venue": "Opernhaus Dortmund",
+  "from": "2028-09",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "German",
+   "he": "גרמנית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "The Hanover staging moves here a season later.",
+   "he": "ההפקה מהנובר עוברת לכאן עונה אחת אחר כך."
+  },
+  "sources": [
+   {
+    "url": "https://www.theaterdo.de/news-liste/detail/les-miserables-kommt-in-der-spielzeit-2829-ins-opernhaus-dortmund/",
+    "title": "Les Misérables kommt in der Spielzeit 28|29 – Theater Dortmund",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.musicalpuls.com/news/lles-miserables-kommt-2027-erstmals-nach-hannover/",
+    "title": "Les Misérables kommt 2027 erstmals nach Hannover – Musicalpuls",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Season 2028/29, September 2028; exact date not published."
+ },
+ {
+  "id": "paris-1980",
+  "city": {
+   "en": "Paris",
+   "he": "פריז"
+  },
+  "country": {
+   "en": "France",
+   "he": "צרפת"
+  },
+  "cc": "FR",
+  "lat": 48.8575,
+  "lng": 2.3469,
+  "venue": "Palais des Sports",
+  "from": "1980-09-24",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "French",
+   "he": "צרפתית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "It closed after 107 performances because the hall was booked for something else, not for lack of an audience.",
+   "he": "ההפקה ירדה אחרי 107 הצגות כי האולם הוזמן לאירוע אחר, לא בגלל מחסור בקהל."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.mtishows.com/show-history/1293",
+    "title": "Les Misérables: show history – Music Theatre International",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://gordoncox.substack.com/p/les-miserables-paris-theatre-du-chatelet",
+    "title": "Did Les Misérables just win over the French? – Gordon Cox",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Exact closing date not found: sources say about three (Cox) or four (Wikipedia) months."
+ },
+ {
+  "id": "zagreb-1982",
+  "city": {
+   "en": "Zagreb",
+   "he": "זאגרב"
+  },
+  "country": {
+   "en": "Croatia",
+   "he": "קרואטיה"
+  },
+  "cc": "HR",
+  "lat": 45.815,
+  "lng": 15.9819,
+  "venue": "Vatroslav Lisinski Concert Hall (Komedija Theatre)",
+  "from": "1982",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Croatian",
+   "he": "קרואטית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Zagreb staged the show in 1982, three years before London did.",
+   "he": "זאגרב העלתה את המחזמר ב־1982, שלוש שנים לפני לונדון."
+  },
+  "sources": [
+   {
+    "url": "https://www.tportal.hr/kultura/clanak/u-kazalistu-koemdija-odrzana-svecana-premijera-jednog-od-najpoznatijih-mjuzikla-na-svijetu-20241201",
+    "title": "Jadnici pokorili Zagreb – tportal",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://ljubljanafestival.si/en/event/les-miserables-musical/les-miserables-musical-komedija-theatre-zagreb-2/",
+    "title": "Les Misérables, Komedija Theatre – Ljubljana Festival",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Year only. tportal: at Lisinski Hall, first in Europe [after Paris]; Ljubljana Festival: about a year and a half after the Paris premiere. Language Croatian is inferred from the company."
+ },
+ {
+  "id": "washington-1986",
+  "city": {
+   "en": "Washington, D.C.",
+   "he": "וושינגטון"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 38.8957,
+  "lng": -77.0559,
+  "venue": "Kennedy Center Opera House",
+  "from": "1986-12-27",
+  "to": "1987-02-14",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Two sold-out performances were cancelled when the revolving stage broke down.",
+   "he": "שתי הצגות שאזלו בוטלו כשהבמה המסתובבת התקלקלה."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.mtishows.com/show-history/1293",
+    "title": "Les Misérables: show history – Music Theatre International",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Pre-Broadway run."
+ },
+ {
+  "id": "broadway-1987",
+  "city": {
+   "en": "New York",
+   "he": "ניו יורק"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 40.759,
+  "lng": -73.987,
+  "venue": "Broadway Theatre, later Imperial Theatre",
+  "from": "1987-03-12",
+  "to": "2003-05-18",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "It played 6,680 times and changed theatres midway, in October 1990.",
+   "he": "ההפקה הוצגה 6,680 פעמים והחליפה תיאטרון באמצע הדרך, באוקטובר 1990."
+  },
+  "sources": [
+   {
+    "url": "https://www.ibdb.com/broadway-production/les-miserables-4443",
+    "title": "Les Misérables (1987) – IBDB",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "IBDB: Broadway Theatre to 14 Oct 1990, Imperial from 17 Oct 1990 (Wikipedia says 10 Oct)."
+ },
+ {
+  "id": "tokyo-1987",
+  "city": {
+   "en": "Tokyo",
+   "he": "טוקיו"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 35.659,
+  "lng": 139.7036,
+  "venue": "Imperial Theatre",
+  "from": "1987-06-17",
+  "to": "1987-11-30",
+  "kind": "resident",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The Japanese version opened barely three months after Broadway.",
+   "he": "הגרסה היפנית נפתחה כשלושה חודשים בלבד אחרי ברודוויי."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Exact dates from SeatPlan only; TOHO confirms the Japanese premiere’s 40th anniversary in 2027."
+ },
+ {
+  "id": "tel-aviv-1987",
+  "city": {
+   "en": "Tel Aviv",
+   "he": "תל אביב"
+  },
+  "country": {
+   "en": "Israel",
+   "he": "ישראל"
+  },
+  "cc": "IL",
+  "lat": 32.073,
+  "lng": 34.779,
+  "venue": "Cameri Theatre",
+  "from": "1987-08-09",
+  "to": "1989-03-31",
+  "kind": "resident",
+  "language": {
+   "en": "Hebrew",
+   "he": "עברית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The 300th performance was broadcast live, and Dudu Fisher sang Valjean in Ehud Manor’s Hebrew.",
+   "he": "ההצגה ה־300 שודרה בשידור חי, ודודו פישר שר את ולז׳אן בתרגומו של אהוד מנור."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://archive.habima.co.il/Uploads/ShowPrograms/1158/479c1b3b.pdf",
+    "title": "תוכניית עלובי החיים – הבימה, 2016",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.mako.co.il/culture-books-and-theatre/Article-43181076ed40751006.htm",
+    "title": "עלובי החיים בישראל – mako",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://secondhandsongs.com/live-show/1154/all",
+    "title": "עלובי החיים (Cameri, 1987) – SecondHandSongs",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Start date disputed: SeatPlan 9 Aug 1987; a SecondHandSongs comment says 25 July 1987 (possibly previews). Both give 31 Mar 1989 as the end. mako: live on Reshet Gimel."
+ },
+ {
+  "id": "szeged-1987",
+  "city": {
+   "en": "Szeged",
+   "he": "סגד"
+  },
+  "country": {
+   "en": "Hungary",
+   "he": "הונגריה"
+  },
+  "cc": "HU",
+  "lat": 46.253,
+  "lng": 20.1414,
+  "venue": "Rock Theatre company",
+  "from": "1987-08-14",
+  "to": "1987-08-21",
+  "kind": "resident",
+  "language": {
+   "en": "Hungarian",
+   "he": "הונגרית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Hungary’s first production had a week in Szeged before settling in Budapest.",
+   "he": "ההפקה ההונגרית הראשונה הוצגה שבוע בסגד לפני שהתמקמה בבודפשט."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.ovrtur.com/production/2898198",
+    "title": "A Nyomorultak, Hungarian production (1987) – Ovrtur",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "SeatPlan only for the Szeged dates."
+ },
+ {
+  "id": "budapest-1987",
+  "city": {
+   "en": "Budapest",
+   "he": "בודפשט"
+  },
+  "country": {
+   "en": "Hungary",
+   "he": "הונגריה"
+  },
+  "cc": "HU",
+  "lat": 47.5127,
+  "lng": 19.051,
+  "venue": "Vígszínház",
+  "from": "1987-09-14",
+  "to": "1988-09-21",
+  "kind": "resident",
+  "language": {
+   "en": "Hungarian",
+   "he": "הונגרית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Budapest had its own Hungarian-language production two years after London, behind the Iron Curtain.",
+   "he": "לבודפשט הייתה הפקה בהונגרית כבר שנתיים אחרי לונדון, עוד מאחורי מסך הברזל."
+  },
+  "sources": [
+   {
+    "url": "https://www.ovrtur.com/production/2898198",
+    "title": "A Nyomorultak, Hungarian production (1987) – Ovrtur",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "sydney-1987",
+  "city": {
+   "en": "Sydney",
+   "he": "סידני"
+  },
+  "country": {
+   "en": "Australia",
+   "he": "אוסטרליה"
+  },
+  "cc": "AU",
+  "lat": -33.8568,
+  "lng": 151.2153,
+  "venue": "Theatre Royal",
+  "from": "1987-11-27",
+  "to": "1989",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Between 600 and 1,000 tickets a week went to New Zealanders, many of whom crossed the Tasman to see it.",
+   "he": "בין 600 ל־1,000 כרטיסים בשבוע נמכרו לניו זילנדים, ורבים מהם חצו את הים כדי לצפות בה."
+  },
+  "sources": [
+   {
+    "url": "https://www.debbiekruger.com/writer/variety/lesmiz.html",
+    "title": "Les Miserables, Sydney (Variety, 1987) – Debbie Kruger",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19881229.2.93.1",
+    "title": "The Press, 29 December 1988 – Papers Past",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.playbill.com/article/no-jolson-to-appear-down-under-many-are-miserables-com-72259",
+    "title": "Many are Miserables (Australia, 1997) – Playbill",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Playbill: 23 months in Sydney, then Melbourne from Dec 1989. Wikipedia and SeatPlan give 17 Aug 1991, apparently the end of the whole Australian tour."
+ },
+ {
+  "id": "us-tour-1987",
+  "city": {
+   "en": "Boston",
+   "he": "בוסטון"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 42.348,
+  "lng": -71.074,
+  "venue": "Shubert Theatre",
+  "from": "1987-12-12",
+  "to": "1991",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The first American touring company set out from Boston nine months after the Broadway opening.",
+   "he": "להקת הסיור האמריקאית הראשונה יצאה מבוסטון תשעה חודשים אחרי הבכורה בברודוויי."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Toured until late 1991."
+ },
+ {
+  "id": "reykjavik-1987",
+  "city": {
+   "en": "Reykjavík",
+   "he": "רייקיאוויק"
+  },
+  "country": {
+   "en": "Iceland",
+   "he": "איסלנד"
+  },
+  "cc": "IS",
+  "lat": 64.1466,
+  "lng": -21.9426,
+  "venue": "National Theatre of Iceland",
+  "from": "1987-12-26",
+  "to": "1988-06-05",
+  "kind": "resident",
+  "language": {
+   "en": "Icelandic",
+   "he": "איסלנדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Iceland, with a small population, had its own version in Icelandic before Norway, Austria or Sweden did.",
+   "he": "באיסלנד הקטנה עלתה גרסה באיסלנדית עוד לפני נורווגיה, אוסטריה ושוודיה."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source."
+ },
+ {
+  "id": "oslo-1988",
+  "city": {
+   "en": "Oslo",
+   "he": "אוסלו"
+  },
+  "country": {
+   "en": "Norway",
+   "he": "נורווגיה"
+  },
+  "cc": "NO",
+  "lat": 59.9149,
+  "lng": 10.75,
+  "venue": "Det Norske Teatret",
+  "from": "1988-03-17",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Norwegian (Nynorsk)",
+   "he": "נורווגית (נינורשק)"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Sung in Nynorsk, the less common written form of Norwegian; 198 performances, nearly all sold out.",
+   "he": "ההפקה הושרה בנינורשק, הנפוצה פחות מבין שתי צורות הכתב של הנורווגית. 198 הצגות, וכמעט כולן אזלו."
+  },
+  "sources": [
+   {
+    "url": "https://sceneweb.no/en/production/42490/Les_Mis%C3%A9rables",
+    "title": "Les Misérables, Det Norske Teatret 1988 – Sceneweb",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://snl.no/Les_Mis%C3%A9rables_-_musikal",
+    "title": "Les Misérables (musikal) – Store norske leksikon",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Closing date not found."
+ },
+ {
+  "id": "vienna-1988",
+  "city": {
+   "en": "Vienna",
+   "he": "וינה"
+  },
+  "country": {
+   "en": "Austria",
+   "he": "אוסטריה"
+  },
+  "cc": "AT",
+  "lat": 48.196,
+  "lng": 16.338,
+  "venue": "Raimund Theater",
+  "from": "1988-09-15",
+  "to": "1990-03-31",
+  "kind": "resident",
+  "language": {
+   "en": "German",
+   "he": "גרמנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The first production in German. Øystein Wiik, Norway’s first Valjean, went on to sing the role here.",
+   "he": "ההפקה הראשונה בגרמנית. אייסטיין וייק, ולז׳אן הראשון של נורווגיה, שר כאן את התפקיד אחרי אוסלו."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://snl.no/Les_Mis%C3%A9rables_-_musikal",
+    "title": "Les Misérables (musikal) – Store norske leksikon",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Dates from SeatPlan only."
+ },
+ {
+  "id": "toronto-1989",
+  "city": {
+   "en": "Toronto",
+   "he": "טורונטו"
+  },
+  "country": {
+   "en": "Canada",
+   "he": "קנדה"
+  },
+  "cc": "CA",
+  "lat": 43.647,
+  "lng": -79.387,
+  "venue": "Royal Alexandra Theatre",
+  "from": "1989-03-15",
+  "to": "1990",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The first Canadian production ran for 63 weeks, and the show later came back to Toronto again and again.",
+   "he": "ההפקה הקנדית הראשונה רצה 63 שבועות, והמחזמר חזר לטורונטו שוב ושוב."
+  },
+  "sources": [
+   {
+    "url": "https://playbill.com/article/les-mizs-25th-anniversary-version-will-get-canadian-production-in-summer-2012-casting-begins-com-183460",
+    "title": "25th anniversary version will get Canadian production – Playbill",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Playbill’s 63 weeks imply an end around late May 1990. SeatPlan (26 May 1992) and Wikipedia (5 Jul 1992) seem to include later returns."
+ },
+ {
+  "id": "gdynia-1989",
+  "city": {
+   "en": "Gdynia",
+   "he": "גדיניה"
+  },
+  "country": {
+   "en": "Poland",
+   "he": "פולין"
+  },
+  "cc": "PL",
+  "lat": 54.5189,
+  "lng": 18.5305,
+  "venue": "Teatr Muzyczny",
+  "from": "1989-06-30",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Polish",
+   "he": "פולנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "One of the premieres that earned Gdynia a name as Poland’s capital of musicals.",
+   "he": "אחת הבכורות שהקנו לגדיניה את השם בירת המחזמר של פולין."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.rp.pl/kultura/art11344831-uwierz-w-musical",
+    "title": "Uwierz w musical – Rzeczpospolita",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Day from SeatPlan; Rzeczpospolita confirms the year. Closing date not found."
+ },
+ {
+  "id": "stockholm-1990",
+  "city": {
+   "en": "Stockholm",
+   "he": "סטוקהולם"
+  },
+  "country": {
+   "en": "Sweden",
+   "he": "שוודיה"
+  },
+  "cc": "SE",
+  "lat": 59.3293,
+  "lng": 18.0686,
+  "venue": "Cirkus",
+  "from": "1990-10-12",
+  "to": "1991-12-14",
+  "kind": "resident",
+  "language": {
+   "en": "Swedish",
+   "he": "שוודית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The first Swedish production, more than a year at the Cirkus arena.",
+   "he": "ההפקה השוודית הראשונה, יותר משנה באולם סירקוס."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source."
+ },
+ {
+  "id": "paris-1991",
+  "city": {
+   "en": "Paris",
+   "he": "פריז"
+  },
+  "country": {
+   "en": "France",
+   "he": "צרפת"
+  },
+  "cc": "FR",
+  "lat": 48.8575,
+  "lng": 2.3469,
+  "venue": "Théâtre Mogador",
+  "from": "1991",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "French",
+   "he": "צרפתית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Expected to run for years as in London, it closed after about six months.",
+   "he": "קיוו שתרוץ שנים כמו בלונדון, אבל היא ירדה אחרי כחצי שנה."
+  },
+  "sources": [
+   {
+    "url": "https://gordoncox.substack.com/p/les-miserables-paris-theatre-du-chatelet",
+    "title": "Did Les Misérables just win over the French? – Gordon Cox",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Exact dates not found; closed around six months after opening."
+ },
+ {
+  "id": "amsterdam-1991",
+  "city": {
+   "en": "Amsterdam",
+   "he": "אמסטרדם"
+  },
+  "country": {
+   "en": "Netherlands",
+   "he": "הולנד"
+  },
+  "cc": "NL",
+  "lat": 52.362,
+  "lng": 4.904,
+  "venue": "Koninklijk Theater Carré",
+  "from": "1991-02-28",
+  "to": "1991-10-20",
+  "kind": "resident",
+  "language": {
+   "en": "Dutch",
+   "he": "הולנדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The first Dutch version later moved to Scheveningen, by the sea.",
+   "he": "הגרסה ההולנדית הראשונה עברה אחר כך לסכוונינגן שעל חוף הים."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Scheveningen until 8 Mar 1992. Single source for dates."
+ },
+ {
+  "id": "odense-1991",
+  "city": {
+   "en": "Odense",
+   "he": "אודנסה"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 55.4038,
+  "lng": 10.4024,
+  "venue": "Odense Teater",
+  "from": "1991-04-20",
+  "to": "1991-06-22",
+  "kind": "resident",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Denmark’s premiere took place in Odense, not in the capital.",
+   "he": "הבכורה הדנית נערכה באודנסה, ולא בבירה."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lex.dk/Les_Mis%C3%A9rables",
+    "title": "Les Misérables – Lex.dk",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "manchester-1992",
+  "city": {
+   "en": "Manchester",
+   "he": "מנצ׳סטר"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 53.477,
+  "lng": -2.242,
+  "venue": "Palace Theatre",
+  "from": "1992-04-14",
+  "to": null,
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Start of the first UK tour, which went on to Dublin and Edinburgh.",
+   "he": "נקודת הפתיחה של הסיור הבריטי הראשון, שהמשיך לדבלין ולאדינבורו."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.londontheatre.co.uk/theatre-news/news/a-timeline-of-les-miserable-in-the-west-end-and-beyond",
+    "title": "A timeline of Les Misérables – London Theatre",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "prague-1992",
+  "city": {
+   "en": "Prague",
+   "he": "פראג"
+  },
+  "country": {
+   "en": "Czech Republic",
+   "he": "צ׳כיה"
+  },
+  "cc": "CZ",
+  "lat": 50.0755,
+  "lng": 14.4378,
+  "venue": "Divadlo na Vinohradech",
+  "from": "1992-06-25",
+  "to": "1992-09-13",
+  "kind": "resident",
+  "language": {
+   "en": "Czech",
+   "he": "צ׳כית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "After this one summer, Prague waited eleven years for the show to return.",
+   "he": "אחרי הקיץ הזה חיכתה פראג אחת־עשרה שנה עד שהמחזמר חזר."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.novinky.cz/clanek/kultura-bidnici-se-vraceji-po-jedenacti-letech-254120",
+    "title": "Bídníci se vracejí po jedenácti letech – Novinky",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Dates from SeatPlan; Novinky confirms venue and year."
+ },
+ {
+  "id": "madrid-1992",
+  "city": {
+   "en": "Madrid",
+   "he": "מדריד"
+  },
+  "country": {
+   "en": "Spain",
+   "he": "ספרד"
+  },
+  "cc": "ES",
+  "lat": 40.412,
+  "lng": -3.7038,
+  "venue": "Teatro Nuevo Apolo",
+  "from": "1992-09-16",
+  "to": "1994-05-29",
+  "kind": "resident",
+  "language": {
+   "en": "Spanish",
+   "he": "ספרדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Spain’s first production ran in the same theatre where the show plays again today.",
+   "he": "ההפקה הספרדית הראשונה הוצגה באותו תיאטרון שבו המחזמר משוחק שוב היום."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.masescena.es/otras-disciplinas/los-miserables-el-musical-del-verano/",
+    "title": "Los Miserables, el musical del verano – Masescena",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Day-level dates from SeatPlan; 1992 at the Apolo confirmed by Masescena."
+ },
+ {
+  "id": "copenhagen-1992",
+  "city": {
+   "en": "Copenhagen",
+   "he": "קופנהגן"
+  },
+  "country": {
+   "en": "Denmark",
+   "he": "דנמרק"
+  },
+  "cc": "DK",
+  "lat": 55.69,
+  "lng": 12.58,
+  "venue": "Østre Gasværk Teater",
+  "from": "1992-12-27",
+  "to": "1993-12-31",
+  "kind": "resident",
+  "language": {
+   "en": "Danish",
+   "he": "דנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The capital got it a year and a half after Odense, and kept it for a year.",
+   "he": "הבירה קיבלה את המחזמר שנה וחצי אחרי אודנסה, והוא נשאר בה שנה."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lex.dk/Les_Mis%C3%A9rables",
+    "title": "Les Misérables – Lex.dk",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Dates from SeatPlan; Lex confirms venue and 1992."
+ },
+ {
+  "id": "dublin-1993",
+  "city": {
+   "en": "Dublin",
+   "he": "דבלין"
+  },
+  "country": {
+   "en": "Ireland",
+   "he": "אירלנד"
+  },
+  "cc": "IE",
+  "lat": 53.3475,
+  "lng": -6.2285,
+  "venue": "Point Theatre",
+  "from": "1993-06-30",
+  "to": "1993-09",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Ireland first saw it as a stop on the UK tour, eight years after London.",
+   "he": "אירלנד ראתה את המחזמר לראשונה כתחנה בסיור הבריטי, שמונה שנים אחרי לונדון."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "manila-1993",
+  "city": {
+   "en": "Manila",
+   "he": "מנילה"
+  },
+  "country": {
+   "en": "Philippines",
+   "he": "הפיליפינים"
+  },
+  "cc": "PH",
+  "lat": 14.59,
+  "lng": 121.06,
+  "venue": "Meralco Theatre",
+  "from": "1993-10-07",
+  "to": "1993-10-31",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The first Philippine run lasted less than a month.",
+   "he": "העונה הפיליפינית הראשונה נמשכה פחות מחודש."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source; language assumed English."
+ },
+ {
+  "id": "singapore-1994",
+  "city": {
+   "en": "Singapore",
+   "he": "סינגפור"
+  },
+  "country": {
+   "en": "Singapore",
+   "he": "סינגפור"
+  },
+  "cc": "SG",
+  "lat": 1.3,
+  "lng": 103.86,
+  "venue": "Kallang Theatre",
+  "from": "1994-02-03",
+  "to": "1994-04-17",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The third American touring company flew over especially for this visit.",
+   "he": "להקת הסיור האמריקאית השלישית הגיעה במיוחד לביקור הזה."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source; SeatPlan names Kallang as the place."
+ },
+ {
+  "id": "london-concert-1995",
+  "city": {
+   "en": "London",
+   "he": "לונדון"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 51.5116,
+  "lng": -0.1329,
+  "venue": "Royal Albert Hall",
+  "from": "1995-10-08",
+  "to": "1995-10-08",
+  "kind": "concert",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "For the encore, Valjeans from around the world each sang a passage in their own language.",
+   "he": "בהדרן שרו ולז׳אנים מרחבי העולם, כל אחד קטע בשפתו."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.novinky.cz/clanek/kultura-bidnici-se-vraceji-po-jedenacti-letech-254120",
+    "title": "Bídníci se vracejí po jedenácti letech – Novinky",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "10th anniversary concert."
+ },
+ {
+  "id": "cape-town-1996",
+  "city": {
+   "en": "Cape Town",
+   "he": "קייפטאון"
+  },
+  "country": {
+   "en": "South Africa",
+   "he": "דרום אפריקה"
+  },
+  "cc": "ZA",
+  "lat": -33.92,
+  "lng": 18.43,
+  "venue": "Nico Theatre",
+  "from": "1996",
+  "to": "1996-09-22",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "English lyricist Herbert Kretzmer was born in South Africa; in 1996 the show reached his homeland.",
+   "he": "הרברט קרצמר, מחבר המילים באנגלית, נולד בדרום אפריקה. ב־1996 הגיע המחזמר למולדתו."
+  },
+  "sources": [
+   {
+    "url": "https://mg.co.za/article/1996-08-23-lose-the-war-win-the-girl/",
+    "title": "Lose the war, win the girl – Mail & Guardian, 1996",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://esat.sun.ac.za/index.php/Les_Mis",
+    "title": "Les Misérables – ESAT, Stellenbosch University",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Opening day not found; review dated 23 Aug 1996."
+ },
+ {
+  "id": "hong-kong-1996",
+  "city": {
+   "en": "Hong Kong",
+   "he": "הונג קונג"
+  },
+  "country": {
+   "en": "Hong Kong (China)",
+   "he": "הונג קונג (סין)"
+  },
+  "cc": "HK",
+  "lat": 22.294,
+  "lng": 114.17,
+  "venue": "Hong Kong Cultural Centre, Grand Theatre",
+  "from": "1996",
+  "to": null,
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A brand-new company was assembled for Asia and gave its first shows in Singapore on the way here.",
+   "he": "להקה חדשה הוקמה במיוחד לאסיה, והציגה תחילה בסינגפור בדרך לכאן."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.scmp.com/article/151249/staging-revolution",
+    "title": "Staging a revolution – South China Morning Post, 1996",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Exact dates not found."
+ },
+ {
+  "id": "duisburg-1996",
+  "city": {
+   "en": "Duisburg",
+   "he": "דויסבורג"
+  },
+  "country": {
+   "en": "Germany",
+   "he": "גרמניה"
+  },
+  "cc": "DE",
+  "lat": 51.4344,
+  "lng": 6.7623,
+  "venue": "Theater am Marientor",
+  "from": "1996-01-26",
+  "to": "1999-11-28",
+  "kind": "resident",
+  "language": null,
+  "status": "past",
+  "hook": {
+   "en": "The theatre itself was built for this show and opened with it.",
+   "he": "התיאטרון עצמו נבנה בשביל המחזמר הזה ונפתח איתו."
+  },
+  "sources": [
+   {
+    "url": "https://www.duisburg.de/microsites/visit_duisburg/discover_the_city/city_of_culture/theater-am-marientor",
+    "title": "Theater am Marientor – City of Duisburg",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Day-level dates from SeatPlan. SeatPlan says it was sung in English, which is doubtful; language left empty."
+ },
+ {
+  "id": "bermuda-1998",
+  "city": {
+   "en": "Hamilton",
+   "he": "המילטון"
+  },
+  "country": {
+   "en": "Bermuda",
+   "he": "ברמודה"
+  },
+  "cc": "BM",
+  "lat": 32.2948,
+  "lng": -64.7814,
+  "venue": "City Hall",
+  "from": "1998",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A two-week run on an Atlantic island.",
+   "he": "שבועיים של הצגות באי באוקיינוס האטלנטי."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source; year only."
+ },
+ {
+  "id": "valletta-1998",
+  "city": {
+   "en": "Valletta",
+   "he": "ולטה"
+  },
+  "country": {
+   "en": "Malta",
+   "he": "מלטה"
+  },
+  "cc": "MT",
+  "lat": 35.8989,
+  "lng": 14.5146,
+  "venue": "Mediterranean Conference Centre",
+  "from": "1998",
+  "to": null,
+  "kind": "concert",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Malta heard it first in a concert version, in English.",
+   "he": "מלטה שמעה אותו לראשונה בגרסת קונצרט, באנגלית."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Year only."
+ },
+ {
+  "id": "antwerp-1998",
+  "city": {
+   "en": "Antwerp",
+   "he": "אנטוורפן"
+  },
+  "country": {
+   "en": "Belgium",
+   "he": "בלגיה"
+  },
+  "cc": "BE",
+  "lat": 51.2194,
+  "lng": 4.4025,
+  "venue": "Music Hall",
+  "from": "1998-05-24",
+  "to": "1999-04-25",
+  "kind": "resident",
+  "language": {
+   "en": "French and Flemish",
+   "he": "צרפתית ופלמית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Belgium played it in both French and Flemish, directed by a member of the original London cast.",
+   "he": "בבלגיה הוצג המחזמר גם בצרפתית וגם בפלמית, בבימוי חבר בלהקה המקורית מלונדון."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source."
+ },
+ {
+  "id": "tel-aviv-1999",
+  "city": {
+   "en": "Tel Aviv",
+   "he": "תל אביב"
+  },
+  "country": {
+   "en": "Israel",
+   "he": "ישראל"
+  },
+  "cc": "IL",
+  "lat": 32.073,
+  "lng": 34.779,
+  "venue": "Tel Aviv Performing Arts Center",
+  "from": "1999",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Hebrew",
+   "he": "עברית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Dudu Fisher returned as Valjean; assistant director Moshe Kepten directed the next Hebrew production in 2016.",
+   "he": "דודו פישר חזר לתפקיד ולז׳אן; עוזר הבמאי, משה קפטן, ביים את ההפקה העברית הבאה ב־2016."
+  },
+  "sources": [
+   {
+    "url": "https://archive.habima.co.il/Uploads/ShowPrograms/1158/479c1b3b.pdf",
+    "title": "תוכניית עלובי החיים – הבימה, 2016",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "mako places the 1999 production at Habima; Habima’s own programme says the Mishkan, used here. Exact dates not found."
+ },
+ {
+  "id": "helsinki-1999",
+  "city": {
+   "en": "Helsinki",
+   "he": "הלסינקי"
+  },
+  "country": {
+   "en": "Finland",
+   "he": "פינלנד"
+  },
+  "cc": "FI",
+  "lat": 60.1699,
+  "lng": 24.9384,
+  "venue": "Helsinki City Theatre",
+  "from": "1999-02-25",
+  "to": "1999-05-29",
+  "kind": "resident",
+  "language": {
+   "en": "Finnish",
+   "he": "פינית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Finland’s first production ran for three months at the City Theatre.",
+   "he": "ההפקה הפינית הראשונה הוצגה שלושה חודשים בתיאטרון העירוני."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source; language assumed Finnish."
+ },
+ {
+  "id": "mauritius-1999",
+  "city": {
+   "en": "Mahébourg",
+   "he": "מהבורג"
+  },
+  "country": {
+   "en": "Mauritius",
+   "he": "מאוריציוס"
+  },
+  "cc": "MU",
+  "lat": -20.408,
+  "lng": 57.7,
+  "venue": "Municipal Theatre",
+  "from": "1999-06-12",
+  "to": "1999-06-28",
+  "kind": "resident",
+  "language": null,
+  "status": "past",
+  "hook": {
+   "en": "The barricades reached this Indian Ocean island for two weeks in 1999.",
+   "he": "המתרסים הגיעו לשבועיים אל האי הזה באוקיינוס ההודי, ב־1999."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source; language not stated."
+ },
+ {
+  "id": "buenos-aires-2000",
+  "city": {
+   "en": "Buenos Aires",
+   "he": "בואנוס איירס"
+  },
+  "country": {
+   "en": "Argentina",
+   "he": "ארגנטינה"
+  },
+  "cc": "AR",
+  "lat": -34.6037,
+  "lng": -58.3816,
+  "venue": "Teatro Opera",
+  "from": "2000-03-22",
+  "to": "2000-10-15",
+  "kind": "resident",
+  "language": {
+   "en": "Spanish",
+   "he": "ספרדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The first South American production, with Elena Roger as Fantine.",
+   "he": "ההפקה הראשונה בדרום אמריקה, עם אלנה רוז׳ר בתפקיד פנטין."
+  },
+  "sources": [
+   {
+    "url": "https://playbill.com/article/les-miz-has-argentine-premiere-in-buenos-aires-march-14-com-87782",
+    "title": "Les Miz has Argentine premiere – Playbill, 2000",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "First performance 14 Mar 2000, official opening 22 Mar (Playbill). Closing from SeatPlan."
+ },
+ {
+  "id": "sao-paulo-2001",
+  "city": {
+   "en": "São Paulo",
+   "he": "סאו פאולו"
+  },
+  "country": {
+   "en": "Brazil",
+   "he": "ברזיל"
+  },
+  "cc": "BR",
+  "lat": -23.5505,
+  "lng": -46.6333,
+  "venue": "Teatro Abril",
+  "from": "2001-04",
+  "to": "2001-12",
+  "kind": "resident",
+  "language": {
+   "en": "Portuguese",
+   "he": "פורטוגזית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "When it closed, its lighting rig was shipped to China for the Shanghai premiere.",
+   "he": "כשההפקה ירדה נשלחה מערכת התאורה שלה לסין, לקראת הבכורה בשאנגחאי."
+  },
+  "sources": [
+   {
+    "url": "https://www.hercampus.com/?p=434567",
+    "title": "Les Misérables em São Paulo – Her Campus",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://playbill.com/article/cosette-in-china-shanghai-welcomes-les-miserables-june-22-july-7-com-106655",
+    "title": "Cosette in China – Playbill, 2002",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Playbill calls it a year-long run; Her Campus gives April to December 2001."
+ },
+ {
+  "id": "tallinn-2001",
+  "city": {
+   "en": "Tallinn",
+   "he": "טאלין"
+  },
+  "country": {
+   "en": "Estonia",
+   "he": "אסטוניה"
+  },
+  "cc": "EE",
+  "lat": 59.437,
+  "lng": 24.7536,
+  "venue": "Linnahall (City Hall)",
+  "from": "2001-11-01",
+  "to": "2001-11-25",
+  "kind": "resident",
+  "language": {
+   "en": "Estonian",
+   "he": "אסטונית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Estonia’s premiere, sixteen years before Tartu took up the show.",
+   "he": "הבכורה באסטוניה, שש־עשרה שנה לפני שטארטו העלתה את המחזמר."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source; SeatPlan writes City Hall Theatre."
+ },
+ {
+  "id": "shanghai-2002",
+  "city": {
+   "en": "Shanghai",
+   "he": "שאנגחאי"
+  },
+  "country": {
+   "en": "China",
+   "he": "סין"
+  },
+  "cc": "CN",
+  "lat": 31.2304,
+  "lng": 121.4737,
+  "venue": "Shanghai Grand Theatre",
+  "from": "2002-06-22",
+  "to": "2002-07-07",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "According to the producer, the first full production of a West End or Broadway musical in China.",
+   "he": "לפי המפיק, זו הייתה ההפקה המלאה הראשונה בסין של מחזמר מהווסט אנד או מברודוויי."
+  },
+  "sources": [
+   {
+    "url": "https://playbill.com/article/cosette-in-china-shanghai-welcomes-les-miserables-june-22-july-7-com-106655",
+    "title": "Cosette in China – Playbill, 2002",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "English with Chinese subtitles; Colm Wilkinson as guest Valjean."
+ },
+ {
+  "id": "seoul-2002",
+  "city": {
+   "en": "Seoul",
+   "he": "סיאול"
+  },
+  "country": {
+   "en": "South Korea",
+   "he": "דרום קוריאה"
+  },
+  "cc": "KR",
+  "lat": 37.5665,
+  "lng": 126.978,
+  "venue": "Sejong Center",
+  "from": "2002-07-12",
+  "to": "2002-08-04",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Straight from Shanghai, in English with Korean subtitles.",
+   "he": "היישר משאנגחאי, באנגלית עם כתוביות בקוריאנית."
+  },
+  "sources": [
+   {
+    "url": "https://playbill.com/article/cosette-in-china-shanghai-welcomes-les-miserables-june-22-july-7-com-106655",
+    "title": "Cosette in China – Playbill, 2002",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.etoday.co.kr/news/view/621597",
+    "title": "레미제라블 11월 한국 초연 – eToday",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "An earlier tour also played Korea in 1996."
+ },
+ {
+  "id": "mexico-city-2002",
+  "city": {
+   "en": "Mexico City",
+   "he": "מקסיקו סיטי"
+  },
+  "country": {
+   "en": "Mexico",
+   "he": "מקסיקו"
+  },
+  "cc": "MX",
+  "lat": 19.4326,
+  "lng": -99.1332,
+  "venue": "Centro Cultural Telmex",
+  "from": "2002-11-14",
+  "to": "2004-08-30",
+  "kind": "resident",
+  "language": {
+   "en": "Spanish",
+   "he": "ספרדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "711 performances, seen by about 850,000 people.",
+   "he": "711 הצגות וכ־850,000 צופים."
+  },
+  "sources": [
+   {
+    "url": "https://www.jornada.com.mx/2002/11/16/06an1esp.php?printver=1",
+    "title": "Los Miserables – La Jornada, 16 Nov 2002",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://vanguardia.com.mx/articulo/los-miserables-bajan-el-telon",
+    "title": "Los Miserables bajan el telón – Vanguardia",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "prague-2003",
+  "city": {
+   "en": "Prague",
+   "he": "פראג"
+  },
+  "country": {
+   "en": "Czech Republic",
+   "he": "צ׳כיה"
+  },
+  "cc": "CZ",
+  "lat": 50.0755,
+  "lng": 14.4378,
+  "venue": "GOJA Music Hall",
+  "from": "2003-09-16",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Czech",
+   "he": "צ׳כית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A hall once called the Pyramid, on the city’s exhibition grounds, became its Prague home.",
+   "he": "אולם שנקרא פעם הפירמידה, במתחם הירידים, הפך לבית של המחזמר בפראג."
+  },
+  "sources": [
+   {
+    "url": "https://www.novinky.cz/clanek/kultura-bidnici-se-vraceji-po-jedenacti-letech-254120",
+    "title": "Bídníci se vracejí po jedenácti letech – Novinky",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Closing date not found. Later Prague seasons 2012 and 2024 per Musicalzentrale."
+ },
+ {
+  "id": "berlin-2003",
+  "city": {
+   "en": "Berlin",
+   "he": "ברלין"
+  },
+  "country": {
+   "en": "Germany",
+   "he": "גרמניה"
+  },
+  "cc": "DE",
+  "lat": 52.506,
+  "lng": 13.329,
+  "venue": "Theater des Westens",
+  "from": "2003-09-26",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "German",
+   "he": "גרמנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Opening night began more than an hour late after a cable failure stopped the revolving stage.",
+   "he": "הבכורה התחילה באיחור של יותר משעה, אחרי שתקלה בכבל שיתקה את הבמה המסתובבת."
+  },
+  "sources": [
+   {
+    "url": "https://www.tagesspiegel.de/berlin/misere-vor-der-premiere-1047775.html",
+    "title": "Misere vor der Premiere – Der Tagesspiegel, 2003",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Closing date not found."
+ },
+ {
+  "id": "broadway-2006",
+  "city": {
+   "en": "New York",
+   "he": "ניו יורק"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 40.759,
+  "lng": -73.987,
+  "venue": "Broadhurst Theatre",
+  "from": "2006-11-09",
+  "to": "2008-01-06",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Back on Broadway only three and a half years after the original run ended.",
+   "he": "חזרה לברודוויי רק שלוש שנים וחצי אחרי תום ההפקה המקורית."
+  },
+  "sources": [
+   {
+    "url": "https://www.ibdb.com/broadway-production/413358",
+    "title": "Les Misérables (2006) – IBDB",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.ibdb.com/broadway-production/les-miserables-4443",
+    "title": "Les Misérables (1987) – IBDB",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "463 performances."
+ },
+ {
+  "id": "belgrade-2007",
+  "city": {
+   "en": "Belgrade (Zemun)",
+   "he": "בלגרד"
+  },
+  "country": {
+   "en": "Serbia",
+   "he": "סרביה"
+  },
+  "cc": "RS",
+  "lat": 44.843,
+  "lng": 20.411,
+  "venue": "Opera and Theatre Madlenianum",
+  "from": "2007-10-18",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Serbian",
+   "he": "סרבית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Serbia’s first staging puts more than 100 performers on stage.",
+   "he": "ההעלאה הראשונה בסרביה מביאה לבמה יותר ממאה משתתפים."
+  },
+  "sources": [
+   {
+    "url": "https://operatheatremadlenianum.com/100-izvodenje-mjuzikla-jadnici",
+    "title": "100. izvođenje mjuzikla Jadnici – Madlenianum",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.danas.rs/kultura/opera-i-teatar-madlenianum-obelezila-100-izvodjenje-mjuzikla-jadnici/",
+    "title": "Madlenianum: 100th performance of Jadnici – Danas",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Revived 2014, 100th performance June 2022. SeatPlan calls it still in repertory, but the theatre’s repertoire page (30 Nov 2026 to 22 Jan 2027, first page) lists no date, so status is past."
+ },
+ {
+  "id": "brno-2009",
+  "city": {
+   "en": "Brno",
+   "he": "ברנו"
+  },
+  "country": {
+   "en": "Czech Republic",
+   "he": "צ׳כיה"
+  },
+  "cc": "CZ",
+  "lat": 49.1951,
+  "lng": 16.6068,
+  "venue": "Městské divadlo Brno, Hudební scéna",
+  "from": "2009-02-13",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Czech",
+   "he": "צ׳כית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "More than 130 performances over five years, and a national theatre award for its Valjean.",
+   "he": "יותר מ־130 הצגות בחמש שנים, ופרס תיאטרון ארצי לוולז׳אן שלה."
+  },
+  "sources": [
+   {
+    "url": "https://www.mdb.cz/cs/inscenace/les-miserables-bidnici-2",
+    "title": "Les Misérables (Bídníci) – Městské divadlo Brno",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.novinky.cz/clanek/kultura-divadlo-legendarni-muzikalovy-velehit-bidnici-se-vraci-na-brnenska-prkna-40558845",
+    "title": "Bídníci se vrací na brněnská prkna – Novinky",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "cardiff-2009",
+  "city": {
+   "en": "Cardiff",
+   "he": "קרדיף"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 51.465,
+  "lng": -3.163,
+  "venue": "Wales Millennium Centre",
+  "from": "2009-12-12",
+  "to": "2010-10-02",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The 25th-anniversary tour that began here ended at the Barbican, where the English version was born.",
+   "he": "סיור יובל ה־25 שהתחיל כאן הסתיים בברביקן, המקום שבו נולדה הגרסה האנגלית."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.londontheatre.co.uk/theatre-news/news/a-timeline-of-les-miserable-in-the-west-end-and-beyond",
+    "title": "A timeline of Les Misérables – London Theatre",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "paris-2010",
+  "city": {
+   "en": "Paris",
+   "he": "פריז"
+  },
+  "country": {
+   "en": "France",
+   "he": "צרפת"
+  },
+  "cc": "FR",
+  "lat": 48.8575,
+  "lng": 2.3469,
+  "venue": "Théâtre du Châtelet",
+  "from": "2010",
+  "to": "2010",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Paris got it in English, during the football World Cup.",
+   "he": "פריז קיבלה אותו באנגלית, בזמן המונדיאל."
+  },
+  "sources": [
+   {
+    "url": "https://gordoncox.substack.com/p/les-miserables-paris-theatre-du-chatelet",
+    "title": "Did Les Misérables just win over the French? – Gordon Cox",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Year only."
+ },
+ {
+  "id": "warsaw-2010",
+  "city": {
+   "en": "Warsaw",
+   "he": "ורשה"
+  },
+  "country": {
+   "en": "Poland",
+   "he": "פולין"
+  },
+  "cc": "PL",
+  "lat": 52.225,
+  "lng": 21.004,
+  "venue": "Teatr Muzyczny ROMA",
+  "from": "2010-09-25",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Polish",
+   "he": "פולנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "More than 800 people came to the auditions.",
+   "he": "יותר מ־800 איש הגיעו לאודישנים."
+  },
+  "sources": [
+   {
+    "url": "https://www.teatrroma.pl/en/spektaklarch/les-miserables-2/",
+    "title": "Les Misérables – Teatr Muzyczny ROMA",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Closing date not found."
+ },
+ {
+  "id": "london-concert-2010",
+  "city": {
+   "en": "London",
+   "he": "לונדון"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 51.5116,
+  "lng": -0.1329,
+  "venue": "The O2",
+  "from": "2010-10-03",
+  "to": "2010-10-03",
+  "kind": "concert",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The 25th birthday was held in an arena, the day after the anniversary tour closed at the Barbican.",
+   "he": "יום ההולדת ה־25 נחגג בארנה, יום אחרי שסיור היובל הסתיים בברביקן."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "yongin-2012",
+  "city": {
+   "en": "Yongin",
+   "he": "יונגין"
+  },
+  "country": {
+   "en": "South Korea",
+   "he": "דרום קוריאה"
+  },
+  "cc": "KR",
+  "lat": 37.322,
+  "lng": 127.097,
+  "venue": "Poeun Art Hall",
+  "from": "2012-11-03",
+  "to": "2012-11-25",
+  "kind": "resident",
+  "language": {
+   "en": "Korean",
+   "he": "קוריאנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "First stop of the first Korean-language production; its leads came through ten rounds of auditions.",
+   "he": "התחנה הראשונה של ההפקה הראשונה בקוריאנית. השחקנים הראשיים עברו עשרה סבבי אודישנים."
+  },
+  "sources": [
+   {
+    "url": "https://www.themusical.co.kr/Musical/Detail?num=1892",
+    "title": "레 미제라블 (Yongin, 2012) – The Musical",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.etoday.co.kr/news/view/621597",
+    "title": "레미제라블 11월 한국 초연 – eToday",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "toronto-2013",
+  "city": {
+   "en": "Toronto",
+   "he": "טורונטו"
+  },
+  "country": {
+   "en": "Canada",
+   "he": "קנדה"
+  },
+  "cc": "CA",
+  "lat": 43.647,
+  "lng": -79.387,
+  "venue": "Princess of Wales Theatre",
+  "from": "2013-09-27",
+  "to": "2014-02-02",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "In January 2014 Colm Wilkinson, the first English-language Valjean, joined Ramin Karimloo in a charity performance.",
+   "he": "בינואר 2014 הצטרף קולם וילקינסון, ולז׳אן הראשון באנגלית, לראמין קרימלו במופע התרמה."
+  },
+  "sources": [
+   {
+    "url": "https://api.mirvish.com/learn/show-archives/les-miserables-2013",
+    "title": "Les Misérables (2013) – Mirvish show archives",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Mirvish dates the duet 13 Jan 2014; Wikipedia says 11 Jan 2014, as does the site’s app.js."
+ },
+ {
+  "id": "broadway-2014",
+  "city": {
+   "en": "New York",
+   "he": "ניו יורק"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 40.759,
+  "lng": -73.987,
+  "venue": "Imperial Theatre",
+  "from": "2014-03-23",
+  "to": "2016-09-04",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The second revival came home to the Imperial, where the original had closed in 2003, and played 1,024 times.",
+   "he": "החידוש השני חזר לאימפריאל, שבו ירדה ההפקה המקורית ב־2003, והוצג 1,024 פעמים."
+  },
+  "sources": [
+   {
+    "url": "https://www.ibdb.com/broadway-production/les-miserables-494837",
+    "title": "Les Misérables (2014) – IBDB",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.ibdb.com/broadway-production/les-miserables-4443",
+    "title": "Les Misérables (1987) – IBDB",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Previews from 1 Mar 2014."
+ },
+ {
+  "id": "melbourne-2014",
+  "city": {
+   "en": "Melbourne",
+   "he": "מלבורן"
+  },
+  "country": {
+   "en": "Australia",
+   "he": "אוסטרליה"
+  },
+  "cc": "AU",
+  "lat": -37.811,
+  "lng": 144.97,
+  "venue": "Her Majesty’s Theatre",
+  "from": "2014-07-04",
+  "to": null,
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "This company went on from Australia to Manila, Singapore and Dubai.",
+   "he": "מאוסטרליה המשיכה ההפקה למנילה, לסינגפור ולדובאי."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://oldsite.michaelcassel.com/shows/international/les-miserables",
+    "title": "Les Misérables international tour – Michael Cassel Group",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "panama-2014",
+  "city": {
+   "en": "Panama City",
+   "he": "פנמה סיטי"
+  },
+  "country": {
+   "en": "Panama",
+   "he": "פנמה"
+  },
+  "cc": "PA",
+  "lat": 8.952,
+  "lng": -79.534,
+  "venue": "Teatro Nacional",
+  "from": "2014-09-15",
+  "to": "2014-09-21",
+  "kind": "resident",
+  "language": {
+   "en": "Spanish",
+   "he": "ספרדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "One week, about 40 actors and a 20-piece orchestra, with Panamanian turns of phrase added.",
+   "he": "שבוע אחד, כ־40 שחקנים ותזמורת של 20 נגנים, עם ביטויים פנמיים ששולבו בטקסט."
+  },
+  "sources": [
+   {
+    "url": "https://www.telemetro.com/cultura/2014/09/15/produccion-alto-calibre-miserables/1698034.html",
+    "title": "Una producción de alto calibre: Los Miserables – Telemetro",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "cardiff-2015",
+  "city": {
+   "en": "Cardiff",
+   "he": "קרדיף"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 51.465,
+  "lng": -3.163,
+  "venue": "Wales Millennium Centre",
+  "from": "2015-10",
+  "to": "2015-10",
+  "kind": "school-landmark",
+  "language": {
+   "en": "Welsh",
+   "he": "ולשית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "130 young people from all over Wales performed the School Edition in Welsh.",
+   "he": "130 צעירים מכל רחבי ויילס העלו את הגרסה לבתי ספר בוולשית."
+  },
+  "sources": [
+   {
+    "url": "https://asiw.co.uk/reviews/les-miserables-school-edition-wales-millennium-centre",
+    "title": "Les Misérables School Edition, Wales Millennium Centre – Art Scene in Wales",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Review dated 1 Nov 2015; exact dates not found. Produced by the Urdd."
+ },
+ {
+  "id": "manila-2016",
+  "city": {
+   "en": "Manila",
+   "he": "מנילה"
+  },
+  "country": {
+   "en": "Philippines",
+   "he": "הפיליפינים"
+  },
+  "cc": "PH",
+  "lat": 14.59,
+  "lng": 121.06,
+  "venue": "The Theatre at Solaire",
+  "from": "2016-03-11",
+  "to": "2016-04-24",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The Asian tour opened here with Rachelle Ann Go, a Filipina star, as Fantine.",
+   "he": "הסיור האסייתי נפתח כאן עם הכוכבת הפיליפינית רייצ׳ל אן גו בתפקיד פנטין."
+  },
+  "sources": [
+   {
+    "url": "https://www.broadwayworld.com/article/LES-MISERABLES-Asian-Tour-Extends-Anew-in-Manila-Show-Runs-from-311-424-20160305",
+    "title": "Asian tour extends anew in Manila – BroadwayWorld, 2016",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://oldsite.michaelcassel.com/shows/international/les-miserables",
+    "title": "Les Misérables international tour – Michael Cassel Group",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "singapore-2016",
+  "city": {
+   "en": "Singapore",
+   "he": "סינגפור"
+  },
+  "country": {
+   "en": "Singapore",
+   "he": "סינגפור"
+  },
+  "cc": "SG",
+  "lat": 1.3,
+  "lng": 103.86,
+  "venue": "Esplanade Theatre",
+  "from": "2016-05",
+  "to": null,
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The second stop of the tour that had started in Manila.",
+   "he": "התחנה השנייה של הסיור שהתחיל במנילה."
+  },
+  "sources": [
+   {
+    "url": "https://oldsite.michaelcassel.com/shows/international/les-miserables",
+    "title": "Les Misérables international tour – Michael Cassel Group",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.broadwayworld.com/article/LES-MISERABLES-Asian-Tour-Extends-Anew-in-Manila-Show-Runs-from-311-424-20160305",
+    "title": "Asian tour extends anew in Manila – BroadwayWorld, 2016",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Exact dates not found."
+ },
+ {
+  "id": "tel-aviv-2016",
+  "city": {
+   "en": "Tel Aviv",
+   "he": "תל אביב"
+  },
+  "country": {
+   "en": "Israel",
+   "he": "ישראל"
+  },
+  "cc": "IL",
+  "lat": 32.073,
+  "lng": 34.779,
+  "venue": "Habima National Theatre, Rovina Hall",
+  "from": "2016-09-19",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Hebrew",
+   "he": "עברית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Singers Amir Dadon, Miri Mesika and Harel Skaat were cast alongside stage actors.",
+   "he": "הזמרים אמיר דדון, מירי מסיקה והראל סקעת שובצו לצד שחקני תיאטרון."
+  },
+  "sources": [
+   {
+    "url": "https://archive.habima.co.il/Uploads/ShowPrograms/1158/479c1b3b.pdf",
+    "title": "תוכניית עלובי החיים – הבימה, 2016",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.mako.co.il/culture-books-and-theatre/Article-43181076ed40751006.htm",
+    "title": "עלובי החיים בישראל – mako",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Closing date not found."
+ },
+ {
+  "id": "dubai-2016",
+  "city": {
+   "en": "Dubai",
+   "he": "דובאי"
+  },
+  "country": {
+   "en": "United Arab Emirates",
+   "he": "איחוד האמירויות"
+  },
+  "cc": "AE",
+  "lat": 25.196,
+  "lng": 55.272,
+  "venue": "Dubai Opera",
+  "from": "2016-11-15",
+  "to": null,
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A tour that had set out from Manila in March reached the Gulf in November.",
+   "he": "הסיור שיצא ממנילה במרץ הגיע למפרץ בנובמבר."
+  },
+  "sources": [
+   {
+    "url": "https://oldsite.michaelcassel.com/shows/international/les-miserables",
+    "title": "Les Misérables international tour – Michael Cassel Group",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "The producer’s page calls it the Middle East premiere, which overlooks Tel Aviv 1987."
+ },
+ {
+  "id": "sao-paulo-2017",
+  "city": {
+   "en": "São Paulo",
+   "he": "סאו פאולו"
+  },
+  "country": {
+   "en": "Brazil",
+   "he": "ברזיל"
+  },
+  "cc": "BR",
+  "lat": -23.5505,
+  "lng": -46.6333,
+  "venue": "Teatro Renault",
+  "from": "2017-03-10",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Portuguese",
+   "he": "פורטוגזית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A girl who played little Cosette in 2001 came back as Éponine.",
+   "he": "ילדה ששיחקה את קוזט הקטנה ב־2001 חזרה בתפקיד אפונין."
+  },
+  "sources": [
+   {
+    "url": "https://www.hercampus.com/?p=434567",
+    "title": "Les Misérables em São Paulo – Her Campus",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Scheduled to 30 Jul 2017, actual end not confirmed."
+ },
+ {
+  "id": "lodz-2017",
+  "city": {
+   "en": "Łódź",
+   "he": "לודז׳"
+  },
+  "country": {
+   "en": "Poland",
+   "he": "פולין"
+  },
+  "cc": "PL",
+  "lat": 51.777,
+  "lng": 19.459,
+  "venue": "Teatr Muzyczny",
+  "from": "2017-10-14",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Polish",
+   "he": "פולנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Announced as the biggest show in the theatre’s history; nearly 400 people auditioned.",
+   "he": "הוכרזה כהפקה הגדולה בתולדות התיאטרון; כמעט 400 איש ניגשו לאודישנים."
+  },
+  "sources": [
+   {
+    "url": "https://dzieje.pl/node/76062",
+    "title": "Les Misérables w Teatrze Muzycznym w Łodzi – dzieje.pl",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Date from the June 2017 announcement."
+ },
+ {
+  "id": "tartu-2017",
+  "city": {
+   "en": "Tartu",
+   "he": "טארטו"
+  },
+  "country": {
+   "en": "Estonia",
+   "he": "אסטוניה"
+  },
+  "cc": "EE",
+  "lat": 58.3776,
+  "lng": 26.729,
+  "venue": "Vanemuine Theatre",
+  "from": "2017-11-25",
+  "to": "2025-12-19",
+  "kind": "resident",
+  "language": {
+   "en": "Estonian",
+   "he": "אסטונית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A production in a university city that stayed in the repertoire for eight years.",
+   "he": "הפקה בעיר אוניברסיטה שנשארה ברפרטואר שמונה שנים."
+  },
+  "sources": [
+   {
+    "url": "https://vanemuine.ee/en/repertoire/les-miserables-huljatud",
+    "title": "Les Misérables (Hüljatud) – Vanemuine",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://vanemuine.ee/uudista/huljatud-viimased-kaks-etendust/",
+    "title": "Hüljatud: viimased kaks etendust – Vanemuine",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mexico-city-2018",
+  "city": {
+   "en": "Mexico City",
+   "he": "מקסיקו סיטי"
+  },
+  "country": {
+   "en": "Mexico",
+   "he": "מקסיקו"
+  },
+  "cc": "MX",
+  "lat": 19.4326,
+  "lng": -99.1332,
+  "venue": "Teatro Telcel",
+  "from": "2018-03-22",
+  "to": "2019-04-28",
+  "kind": "resident",
+  "language": {
+   "en": "Spanish",
+   "he": "ספרדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Forty performers from five countries, picked from about 3,000 hopefuls.",
+   "he": "ארבעים מבצעים מחמש מדינות, שנבחרו מבין כ־3,000 מועמדים."
+  },
+  "sources": [
+   {
+    "url": "https://www.jornada.com.mx/2018/01/24/espectaculos/a08n1esp",
+    "title": "En escena, 40 actores de cinco países – La Jornada, 2018",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://vanguardia.com.mx/articulo/los-miserables-bajan-el-telon",
+    "title": "Los Miserables bajan el telón – Vanguardia",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "More than 300 performances."
+ },
+ {
+  "id": "leicester-2018",
+  "city": {
+   "en": "Leicester",
+   "he": "לסטר"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 52.635,
+  "lng": -1.125,
+  "venue": "Curve",
+  "from": "2018-11-03",
+  "to": null,
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Starting point of the UK and Ireland tour, which resumed in Glasgow after the pandemic break.",
+   "he": "נקודת הפתיחה של הסיור בבריטניה ובאירלנד, שהתחדש בגלזגו אחרי הפסקת הקורונה."
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)",
+    "title": "Les Misérables (musical) – Wikipedia",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.londontheatre.co.uk/theatre-news/news/a-timeline-of-les-miserable-in-the-west-end-and-beyond",
+    "title": "A timeline of Les Misérables – London Theatre",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "caracas-2019",
+  "city": {
+   "en": "Caracas",
+   "he": "קראקס"
+  },
+  "country": {
+   "en": "Venezuela",
+   "he": "ונצואלה"
+  },
+  "cc": "VE",
+  "lat": 10.499,
+  "lng": -66.898,
+  "venue": "Teatro Teresa Carreño",
+  "from": "2019-10-31",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Spanish",
+   "he": "ספרדית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A nationwide blackout pushed the opening back five months, and 33 air conditioners had to be rented to cool the hall.",
+   "he": "הפסקת חשמל ארצית דחתה את הבכורה בחמישה חודשים, ו־33 מזגנים נשכרו כדי לקרר את האולם."
+  },
+  "sources": [
+   {
+    "url": "https://www.lapatilla.com/2023/04/07/how-les-miserables-landed-in-caracas/",
+    "title": "How Les Misérables landed in Caracas – La Patilla",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Rights for ten performances; returned March to April 2023. Language not stated outright, Venezuelan production."
+ },
+ {
+  "id": "auckland-2019",
+  "city": {
+   "en": "Auckland",
+   "he": "אוקלנד"
+  },
+  "country": {
+   "en": "New Zealand",
+   "he": "ניו זילנד"
+  },
+  "cc": "NZ",
+  "lat": -36.8509,
+  "lng": 174.7645,
+  "venue": "The Civic",
+  "from": "2019-11-06",
+  "to": "2019-11-30",
+  "kind": "resident",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Staged for the 100th birthday of Auckland Music Theatre.",
+   "he": "ההפקה עלתה לרגל מלאת מאה שנה לתיאטרון המחזמר של אוקלנד."
+  },
+  "sources": [
+   {
+    "url": "https://www.aucklandlive.co.nz/show/les-miserables",
+    "title": "Les Misérables – Auckland Live",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "sofia-2019",
+  "city": {
+   "en": "Sofia",
+   "he": "סופיה"
+  },
+  "country": {
+   "en": "Bulgaria",
+   "he": "בולגריה"
+  },
+  "cc": "BG",
+  "lat": 42.696,
+  "lng": 23.333,
+  "venue": "Sofia Opera",
+  "from": "2019-12-06",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Bulgarian",
+   "he": "בולגרית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Rights were granted back in 1987, but money for the microphones took another three decades.",
+   "he": "הזכויות ניתנו עוד ב־1987, אבל הכסף למיקרופונים נמצא רק שלושה עשורים אחר כך."
+  },
+  "sources": [
+   {
+    "url": "https://old-news.bnr.bg/en/post/101200790/les-miserables-with-long-awaited-bulgarian-premiere-at-the-sofia-opera?page_1_3=8",
+    "title": "Les Misérables with long-awaited Bulgarian premiere – BNR",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.operasofia.bg/en/repertoire/906",
+    "title": "Les Misérables – Sofia Opera and Ballet",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Also played outdoors by the Alexander Nevsky Cathedral, last found 24 Jul to 2 Aug 2025. January and February 2027 calendars list no performance."
+ },
+ {
+  "id": "zurich-2020",
+  "city": {
+   "en": "Zurich",
+   "he": "ציריך"
+  },
+  "country": {
+   "en": "Switzerland",
+   "he": "שווייץ"
+  },
+  "cc": "CH",
+  "lat": 47.411,
+  "lng": 8.552,
+  "venue": "Theater 11",
+  "from": "2020",
+  "to": null,
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The last night here was the tour’s 500th performance.",
+   "he": "ערב הסיום כאן היה ההצגה ה־500 של הסיור."
+  },
+  "sources": [
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Single source; year only."
+ },
+ {
+  "id": "us-tour-2022",
+  "city": {
+   "en": "Cleveland",
+   "he": "קליבלנד"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 41.501,
+  "lng": -81.681,
+  "venue": "KeyBank State Theatre",
+  "from": "2022-10-07",
+  "to": "2026-06-28",
+  "kind": "tour",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A North American tour of almost four years that began in Cleveland and ended in Boston.",
+   "he": "סיור של כמעט ארבע שנים בצפון אמריקה, שהתחיל בקליבלנד והסתיים בבוסטון."
+  },
+  "sources": [
+   {
+    "url": "https://www.ibdb.com/broadway-production/534535",
+    "title": "Les Misérables national tour 2022–2026 – IBDB",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "cairo-2023",
+  "city": {
+   "en": "Sheikh Zayed City (Greater Cairo)",
+   "he": "שייח׳ זאיד (קהיר רבתי)"
+  },
+  "country": {
+   "en": "Egypt",
+   "he": "מצרים"
+  },
+  "cc": "EG",
+  "lat": 30.048,
+  "lng": 30.976,
+  "venue": "Theatro Arkan",
+  "from": "2023-08-30",
+  "to": "2023-09-02",
+  "kind": "resident",
+  "language": {
+   "en": "Egyptian Arabic",
+   "he": "ערבית מצרית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "This version in Egyptian Arabic grew out of a 45-minute student project from 2013.",
+   "he": "הגרסה הזו בערבית מצרית צמחה מפרויקט סטודנטים של 45 דקות, מ־2013."
+  },
+  "sources": [
+   {
+    "url": "https://english.ahram.org.eg/News/507865.aspx",
+    "title": "Les Misérables in Egyptian Arabic – Ahram Online",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Company: Fabrica."
+ },
+ {
+  "id": "seoul-2023",
+  "city": {
+   "en": "Seoul",
+   "he": "סיאול"
+  },
+  "country": {
+   "en": "South Korea",
+   "he": "דרום קוריאה"
+  },
+  "cc": "KR",
+  "lat": 37.5665,
+  "lng": 126.978,
+  "venue": "Blue Square",
+  "from": "2023-11-30",
+  "to": "2024-03-10",
+  "kind": "resident",
+  "language": {
+   "en": "Korean",
+   "he": "קוריאנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Busan had it first; Seoul came second, then Daegu.",
+   "he": "בוסאן קיבלה אותו ראשונה, אחריה סיאול ואז דאגו."
+  },
+  "sources": [
+   {
+    "url": "https://www.newdaily.co.kr/site/data/html/2023/08/08/2023080800025.amp.html",
+    "title": "레미제라블 2023 – NewDaily",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Dates from the August 2023 announcement."
+ },
+ {
+  "id": "belfast-2024",
+  "city": {
+   "en": "Belfast",
+   "he": "בלפסט"
+  },
+  "country": {
+   "en": "United Kingdom",
+   "he": "בריטניה"
+  },
+  "cc": "GB",
+  "lat": 54.603,
+  "lng": -5.915,
+  "venue": "SSE Arena",
+  "from": "2024-09-19",
+  "to": "2024-09-28",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The arena version began its two-year journey here.",
+   "he": "כאן התחיל מסע של שנתיים של גרסת הארנה."
+  },
+  "sources": [
+   {
+    "url": "https://www.westendtheatre.com/316459/news/les-miserables-the-arena-concert-spectacular-announces-more-dates-including-royal-albert-hall-radio-city-music-hall/",
+    "title": "Arena Concert Spectacular announces more dates – WestEndTheatre.com",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://playbill.com/article/dates-set-for-les-miserables-arena-spectacular-world-tour",
+    "title": "Dates set for Arena Spectacular World Tour – Playbill",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.whatsonstage.com/news/les-miserables-arena-tour-cast-dates-and-performers-for-european-shows-confirmed_1626115/",
+    "title": "Arena tour cast and dates – WhatsOnStage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "luxembourg-2024",
+  "city": {
+   "en": "Esch-sur-Alzette",
+   "he": "אש־סור־אלזט"
+  },
+  "country": {
+   "en": "Luxembourg",
+   "he": "לוקסמבורג"
+  },
+  "cc": "LU",
+  "lat": 49.501,
+  "lng": 5.949,
+  "venue": "Rockhal",
+  "from": "2024-10-25",
+  "to": "2024-10-27",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Three days in one of Europe’s smallest countries, between Aberdeen and Geneva.",
+   "he": "שלושה ימים באחת המדינות הקטנות באירופה, בין אברדין לז׳נבה."
+  },
+  "sources": [
+   {
+    "url": "https://www.whatsonstage.com/news/les-miserables-arena-tour-cast-dates-and-performers-for-european-shows-confirmed_1626115/",
+    "title": "Arena tour cast and dates – WhatsOnStage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "geneva-2024",
+  "city": {
+   "en": "Geneva",
+   "he": "ז׳נבה"
+  },
+  "country": {
+   "en": "Switzerland",
+   "he": "שווייץ"
+  },
+  "cc": "CH",
+  "lat": 46.2044,
+  "lng": 6.1432,
+  "venue": "Arena tour stop",
+  "from": "2024-10-30",
+  "to": "2024-11-03",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The arena tour’s first Swiss stop; Zurich followed before Christmas.",
+   "he": "התחנה השווייצרית הראשונה של סיור הארנות; ציריך באה אחריה, לפני חג המולד."
+  },
+  "sources": [
+   {
+    "url": "https://www.whatsonstage.com/news/les-miserables-arena-tour-cast-dates-and-performers-for-european-shows-confirmed_1626115/",
+    "title": "Arena tour cast and dates – WhatsOnStage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Venue not named in the source."
+ },
+ {
+  "id": "trieste-2024",
+  "city": {
+   "en": "Trieste",
+   "he": "טרייסטה"
+  },
+  "country": {
+   "en": "Italy",
+   "he": "איטליה"
+  },
+  "cc": "IT",
+  "lat": 45.65,
+  "lng": 13.783,
+  "venue": "Politeama Rossetti",
+  "from": "2024-11-07",
+  "to": "2024-11-11",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Italy first saw the show here, before Milan.",
+   "he": "כאן ראתה איטליה את המחזמר לראשונה, לפני מילאנו."
+  },
+  "sources": [
+   {
+    "url": "https://www.whatsonstage.com/news/les-miserables-arena-tour-cast-dates-and-performers-for-european-shows-confirmed_1626115/",
+    "title": "Arena tour cast and dates – WhatsOnStage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "milan-2024",
+  "city": {
+   "en": "Milan",
+   "he": "מילאנו"
+  },
+  "country": {
+   "en": "Italy",
+   "he": "איטליה"
+  },
+  "cc": "IT",
+  "lat": 45.464,
+  "lng": 9.19,
+  "venue": "Arena tour stop",
+  "from": "2024-11-14",
+  "to": "2024-11-24",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The longest single stop of the autumn 2024 leg on the Continent.",
+   "he": "התחנה הארוכה ביותר בסתיו 2024 ביבשת אירופה."
+  },
+  "sources": [
+   {
+    "url": "https://www.whatsonstage.com/news/les-miserables-arena-tour-cast-dates-and-performers-for-european-shows-confirmed_1626115/",
+    "title": "Arena tour cast and dates – WhatsOnStage",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Venue not named in the sources."
+ },
+ {
+  "id": "paris-chatelet-2024",
+  "city": {
+   "en": "Paris",
+   "he": "פריז"
+  },
+  "country": {
+   "en": "France",
+   "he": "צרפת"
+  },
+  "cc": "FR",
+  "lat": 48.8575,
+  "lng": 2.3469,
+  "venue": "Théâtre du Châtelet",
+  "from": "2024-11-20",
+  "to": "2025-01-02",
+  "kind": "resident",
+  "language": {
+   "en": "French",
+   "he": "צרפתית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Alain Boublil rewrote about a fifth of his own text for the first new French staging in decades.",
+   "he": "אלן בובליל כתב מחדש כחמישית מן הטקסט שלו, להפקה הצרפתית החדשה הראשונה מזה עשרות שנים."
+  },
+  "sources": [
+   {
+    "url": "https://www.chatelet.com/app/uploads/2024/11/Programme-Les-Miserables-web.pdf",
+    "title": "Les Misérables: programme 2024 – Théâtre du Châtelet",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://gordoncox.substack.com/p/les-miserables-paris-theatre-du-chatelet",
+    "title": "Did Les Misérables just win over the French? – Gordon Cox",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "52 performances. WhatsOnStage gave 22 Nov to 31 Dec; the theatre’s programme is used."
+ },
+ {
+  "id": "zagreb-2024",
+  "city": {
+   "en": "Zagreb",
+   "he": "זאגרב"
+  },
+  "country": {
+   "en": "Croatia",
+   "he": "קרואטיה"
+  },
+  "cc": "HR",
+  "lat": 45.815,
+  "lng": 15.9819,
+  "venue": "Komedija Theatre",
+  "from": "2024-11-30",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Croatian",
+   "he": "קרואטית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Dražen Bratulić both translated the show and sang Valjean.",
+   "he": "דראז׳ן ברטוליץ׳ גם תרגם את המחזמר לקרואטית וגם שר את ולז׳אן."
+  },
+  "sources": [
+   {
+    "url": "https://www.tportal.hr/kultura/clanak/u-kazalistu-koemdija-odrzana-svecana-premijera-jednog-od-najpoznatijih-mjuzikla-na-svijetu-20241201",
+    "title": "Jadnici pokorili Zagreb – tportal",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "May still be in repertory: the theatre lists the title but showed no dates, so status is past until a date is found."
+ },
+ {
+  "id": "tokyo-2024",
+  "city": {
+   "en": "Tokyo",
+   "he": "טוקיו"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 35.659,
+  "lng": 139.7036,
+  "venue": "Imperial Theatre",
+  "from": "2024-12-16",
+  "to": "2025-02-07",
+  "kind": "resident",
+  "language": {
+   "en": "Japanese",
+   "he": "יפנית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The show that opened at the Imperial in 1987 was chosen for the theatre’s closing season.",
+   "he": "המחזמר שעלה באימפריאל ב־1987 נבחר לעונת הסיום של התיאטרון."
+  },
+  "sources": [
+   {
+    "url": "https://l-tike.com/play/lesmiserables/",
+    "title": "レ・ミゼラブル 帝劇クロージング公演 – Lawson Ticket",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.tohostage.com/lesmiserables/index.html",
+    "title": "Les Misérables – TOHO Stage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Previews from 16 Dec, regular run from 20 Dec 2024. Tour followed to 16 Jun 2025."
+ },
+ {
+  "id": "gothenburg-2025",
+  "city": {
+   "en": "Gothenburg",
+   "he": "גטבורג"
+  },
+  "country": {
+   "en": "Sweden",
+   "he": "שוודיה"
+  },
+  "cc": "SE",
+  "lat": 57.7,
+  "lng": 11.987,
+  "venue": "Scandinavium",
+  "from": "2025-01-16",
+  "to": "2025-01-19",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "First of three Swedish cities in three weeks, before Stockholm and Malmö.",
+   "he": "הראשונה מבין שלוש ערים שוודיות בשלושה שבועות, לפני סטוקהולם ומאלמה."
+  },
+  "sources": [
+   {
+    "url": "https://www.whatsonstage.com/news/les-miserables-arena-tour-cast-dates-and-performers-for-european-shows-confirmed_1626115/",
+    "title": "Arena tour cast and dates – WhatsOnStage",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "abu-dhabi-2025",
+  "city": {
+   "en": "Abu Dhabi",
+   "he": "אבו דאבי"
+  },
+  "country": {
+   "en": "United Arab Emirates",
+   "he": "איחוד האמירויות"
+  },
+  "cc": "AE",
+  "lat": 24.49,
+  "lng": 54.607,
+  "venue": "Etihad Arena",
+  "from": "2025-04-10",
+  "to": "2025-04-20",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Twelve performances, with giant screens in place of moving scenery.",
+   "he": "שתים־עשרה הופעות, עם מסכי ענק במקום תפאורה נעה."
+  },
+  "sources": [
+   {
+    "url": "https://www.thenationalnews.com/arts-culture/2025/04/10/les-miserables-the-arena-spectacular-abu-dhabi-interview",
+    "title": "Les Misérables in Abu Dhabi – The National",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "sydney-2025",
+  "city": {
+   "en": "Sydney",
+   "he": "סידני"
+  },
+  "country": {
+   "en": "Australia",
+   "he": "אוסטרליה"
+  },
+  "cc": "AU",
+  "lat": -33.8568,
+  "lng": 151.2153,
+  "venue": "ICC Sydney Theatre",
+  "from": "2025-04-30",
+  "to": "2025-05-11",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Fifteen performances, two years before the full staging’s date at the Opera House.",
+   "he": "חמש־עשרה הופעות, שנתיים לפני שההפקה המלאה אמורה לעלות בבית האופרה."
+  },
+  "sources": [
+   {
+    "url": "https://www.broadwayworld.com/article/LES-MISRABLES-THE-ARENA-SPECTACULAR-Arrives-in-Australia-in-Three-Weeks-20250411",
+    "title": "Arena Spectacular arrives in Australia – BroadwayWorld",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "taipei-2025",
+  "city": {
+   "en": "Taipei",
+   "he": "טאיפיי"
+  },
+  "country": {
+   "en": "Taiwan",
+   "he": "טאיוואן"
+  },
+  "cc": "TW",
+  "lat": 25.036,
+  "lng": 121.518,
+  "venue": "National Theater",
+  "from": "2025-06-12",
+  "to": "2025-07-06",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Taiwan’s first visit from the show; 52 performances were announced across Taipei and Kaohsiung.",
+   "he": "הביקור הראשון של המחזמר בטאיוואן; הוכרזו 52 הופעות בטאיפיי ובקאושיונג יחד."
+  },
+  "sources": [
+   {
+    "url": "https://cpok.tw/57420",
+    "title": "悲慘世界 台灣演出 2025 – cpok",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://seatplan.com/london/news/les-miserables-around-the-world/",
+    "title": "Les Misérables Around the World – SeatPlan",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "SeatPlan counts 57 performances."
+ },
+ {
+  "id": "kaohsiung-2025",
+  "city": {
+   "en": "Kaohsiung",
+   "he": "קאושיונג"
+  },
+  "country": {
+   "en": "Taiwan",
+   "he": "טאיוואן"
+  },
+  "cc": "TW",
+  "lat": 22.623,
+  "lng": 120.342,
+  "venue": "National Kaohsiung Center for the Arts (Weiwuying)",
+  "from": "2025-07-10",
+  "to": "2025-07-27",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "More than two weeks in the south of Taiwan, right after Taipei.",
+   "he": "יותר משבועיים בדרום טאיוואן, מיד אחרי טאיפיי."
+  },
+  "sources": [
+   {
+    "url": "https://cpok.tw/57420",
+    "title": "悲慘世界 台灣演出 2025 – cpok",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "tokyo-2025",
+  "city": {
+   "en": "Tokyo",
+   "he": "טוקיו"
+  },
+  "country": {
+   "en": "Japan",
+   "he": "יפן"
+  },
+  "cc": "JP",
+  "lat": 35.659,
+  "lng": 139.7036,
+  "venue": "Tokyu Theatre Orb",
+  "from": "2025-08-07",
+  "to": "2025-08-30",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The British concert version came only weeks after the Japanese production ended its own tour.",
+   "he": "גרסת הקונצרט הבריטית הגיעה שבועות ספורים אחרי שההפקה היפנית סיימה את הסיור שלה."
+  },
+  "sources": [
+   {
+    "url": "https://natalie.mu/stage/play/1726",
+    "title": "レ・ミゼラブル ワールドツアースペクタキュラー – Stage Natalie",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://lp.p.pia.jp/article/news/420910/index.html",
+    "title": "レ・ミゼラブル 日本初演40周年 – Ticket Pia",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Then Osaka, Fukuoka and Aichi in September; Kanagawa and Nagano were cancelled."
+ },
+ {
+  "id": "ljubljana-2025",
+  "city": {
+   "en": "Ljubljana",
+   "he": "לובליאנה"
+  },
+  "country": {
+   "en": "Slovenia",
+   "he": "סלובניה"
+  },
+  "cc": "SI",
+  "lat": 46.047,
+  "lng": 14.503,
+  "venue": "Križanke",
+  "from": "2025-09-05",
+  "to": "2025-09-05",
+  "kind": "tour",
+  "language": {
+   "en": "Croatian",
+   "he": "קרואטית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The Zagreb production crossed the border for a night at the Ljubljana Festival.",
+   "he": "ההפקה מזאגרב חצתה את הגבול לערב אחד בפסטיבל לובליאנה."
+  },
+  "sources": [
+   {
+    "url": "https://ljubljanafestival.si/en/event/les-miserables-musical/les-miserables-musical-komedija-theatre-zagreb-2/",
+    "title": "Les Misérables, Komedija Theatre – Ljubljana Festival",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Announced date; the page mentions one performance."
+ },
+ {
+  "id": "shanghai-2025",
+  "city": {
+   "en": "Shanghai",
+   "he": "שאנגחאי"
+  },
+  "country": {
+   "en": "China",
+   "he": "סין"
+  },
+  "cc": "CN",
+  "lat": 31.2304,
+  "lng": 121.4737,
+  "venue": "Shanghai Grand Theatre",
+  "from": "2025-11-04",
+  "to": "2025-12-28",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "65 performances and more than 110,000 people, in the same theatre that hosted the 2002 premiere.",
+   "he": "65 הופעות ויותר מ־110,000 צופים, באותו תיאטרון שאירח את הבכורה ב־2002."
+  },
+  "sources": [
+   {
+    "url": "https://www.citynewsservice.cn/articles/shanghaidaily/news/65-shows-110000-viewers-les-mis%C3%A9rables-breaks-its-own-record-in-shanghai-ekdqqzwm",
+    "title": "65 shows, 110,000 viewers – Shanghai Daily / City News Service",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://www.westendtheatre.com/316459/news/les-miserables-the-arena-concert-spectacular-announces-more-dates-including-royal-albert-hall-radio-city-music-hall/",
+    "title": "Arena Concert Spectacular announces more dates – WestEndTheatre.com",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Shanghai Daily says it closed on a Saturday night, which would be 27 Dec 2025."
+ },
+ {
+  "id": "manila-2026",
+  "city": {
+   "en": "Manila",
+   "he": "מנילה"
+  },
+  "country": {
+   "en": "Philippines",
+   "he": "הפיליפינים"
+  },
+  "cc": "PH",
+  "lat": 14.59,
+  "lng": 121.06,
+  "venue": "The Theatre at Solaire",
+  "from": "2026-01-20",
+  "to": "2026-03-01",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Lea Salonga, once Éponine and Fantine, played Madame Thénardier at home.",
+   "he": "לאה סלונגה, שהייתה בעבר אפונין ופנטין, שיחקה בבית את מאדאם תנרדייה."
+  },
+  "sources": [
+   {
+    "url": "https://www.gmanetwork.com/news/lifestyle/artandculture/968571/les-mis-rables-world-tour-coming-to-ph-in-january-2026-lea-salonga-more-filipino-artists-join-pro/story",
+    "title": "World tour coming to the Philippines – GMA News",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "singapore-2026",
+  "city": {
+   "en": "Singapore",
+   "he": "סינגפור"
+  },
+  "country": {
+   "en": "Singapore",
+   "he": "סינגפור"
+  },
+  "cc": "SG",
+  "lat": 1.3,
+  "lng": 103.86,
+  "venue": "Sands Theatre, Marina Bay Sands",
+  "from": "2026-03-24",
+  "to": "2026-04-19",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "A four-week run with more than 65 singers and musicians.",
+   "he": "ארבעה שבועות עם יותר מ־65 זמרים ונגנים."
+  },
+  "sources": [
+   {
+    "url": "https://www.broadwayworld.com/article/LES-MISERABLES-THE-ARENA-SPECTACULAR-Comes-to-the-Sands-Theatre-Marina-Bay-Sands-20260217",
+    "title": "Arena Spectacular at Marina Bay Sands – BroadwayWorld",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "dublin-2026",
+  "city": {
+   "en": "Dublin",
+   "he": "דבלין"
+  },
+  "country": {
+   "en": "Ireland",
+   "he": "אירלנד"
+  },
+  "cc": "IE",
+  "lat": 53.3475,
+  "lng": -6.2285,
+  "venue": "3Arena",
+  "from": "2026-05-29",
+  "to": "2026-06-06",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "First stop of the arena tour’s last summer, before Birmingham, London and New York.",
+   "he": "התחנה הראשונה בקיץ האחרון של סיור הארנות, לפני ברמינגהם, לונדון וניו יורק."
+  },
+  "sources": [
+   {
+    "url": "https://www.westendtheatre.com/316459/news/les-miserables-the-arena-concert-spectacular-announces-more-dates-including-royal-albert-hall-radio-city-music-hall/",
+    "title": "Arena Concert Spectacular announces more dates – WestEndTheatre.com",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "Dates from the October 2025 announcement."
+ },
+ {
+  "id": "montreal-2026",
+  "city": {
+   "en": "Montreal",
+   "he": "מונטריאול"
+  },
+  "country": {
+   "en": "Canada",
+   "he": "קנדה"
+  },
+  "cc": "CA",
+  "lat": 45.508,
+  "lng": -73.567,
+  "venue": "Théâtre Saint-Denis",
+  "from": "2026-06-20",
+  "to": "2026-07-19",
+  "kind": "resident",
+  "language": {
+   "en": "French",
+   "he": "צרפתית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "The new Paris staging crossed the ocean with a local cast and a Montreal-born Valjean.",
+   "he": "ההפקה הפריזאית החדשה חצתה את האוקיינוס עם צוות מקומי וולז׳אן יליד מונטריאול."
+  },
+  "sources": [
+   {
+    "url": "https://babillartmontreal.com/les-miserables-voici-la-distribution-qui-sera-sur-scene-au-quebec-cet-ete/",
+    "title": "Les Misérables au Québec cet été – Babillart Montréal",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "new-york-arena-2026",
+  "city": {
+   "en": "New York",
+   "he": "ניו יורק"
+  },
+  "country": {
+   "en": "United States",
+   "he": "ארצות הברית"
+  },
+  "cc": "US",
+  "lat": 40.759,
+  "lng": -73.987,
+  "venue": "Radio City Music Hall",
+  "from": "2026-07-23",
+  "to": "2026-08-09",
+  "kind": "arena",
+  "language": {
+   "en": "English",
+   "he": "אנגלית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "Finale of the arena tour: 22 performances, 117,000 tickets, buyers from all 50 states.",
+   "he": "סיום סיור הארנות: 22 הופעות, 117,000 כרטיסים וקהל מכל 50 המדינות."
+  },
+  "sources": [
+   {
+    "url": "https://london.lesmis.com/latest-news/les-miserables-the-arena-concert-spectacular-concludes-historic-global-tour-at-radio-city-music-hall/",
+    "title": "Arena Concert Spectacular concludes global tour – official",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://playbill.com/article/les-miserables-the-arena-concert-spectacular-begins-radio-city-music-hall-engagement-july-23",
+    "title": "Arena Concert begins Radio City engagement – Playbill",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "quebec-city-2026",
+  "city": {
+   "en": "Quebec City",
+   "he": "קוויבק סיטי"
+  },
+  "country": {
+   "en": "Canada",
+   "he": "קנדה"
+  },
+  "cc": "CA",
+  "lat": 46.807,
+  "lng": -71.223,
+  "venue": "Grand Théâtre de Québec",
+  "from": "2026-08-07",
+  "to": "2026-08-22",
+  "kind": "resident",
+  "language": {
+   "en": "French",
+   "he": "צרפתית"
+  },
+  "status": "past",
+  "hook": {
+   "en": "After Montreal the company moved here, and six more performances were added.",
+   "he": "אחרי מונטריאול עברה ההפקה לכאן, ונוספו לה שש הצגות."
+  },
+  "sources": [
+   {
+    "url": "https://babillartmontreal.com/les-miserables-voici-la-distribution-qui-sera-sur-scene-au-quebec-cet-ete/",
+    "title": "Les Misérables au Québec cet été – Babillart Montréal",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "haifa-2027",
+  "city": {
+   "en": "Haifa",
+   "he": "חיפה"
+  },
+  "country": {
+   "en": "Israel",
+   "he": "ישראל"
+  },
+  "cc": "IL",
+  "lat": 32.794,
+  "lng": 34.99,
+  "venue": "Haifa Theatre",
+  "venue_he": "תיאטרון חיפה",
+  "from": "2027",
+  "to": null,
+  "kind": "resident",
+  "language": {
+   "en": "Hebrew",
+   "he": "עברית"
+  },
+  "status": "coming",
+  "hook": {
+   "en": "A new Hebrew production, forty years after the first one. Moshe Kepten, who staged it at Habima in 2016, directs again. No dates announced yet.",
+   "he": "הפקה עברית חדשה, ארבעים שנה אחרי הראשונה. משה קפטן, שביים את עלובי החיים בהבימה ב־2016, מביים שוב. עוד לא פורסמו מועדים."
+  },
+  "sources": [
+   {
+    "url": "https://www.ynet.co.il/entertainment/article/hyevehorfl",
+    "title": "העונה החדשה של תיאטרון חיפה – ynet",
+    "read": "2026-12-31"
+   },
+   {
+    "url": "https://haipo.co.il/item/671462",
+    "title": "פעם בחיים, בפעם השנייה – חי פה",
+    "read": "2026-12-31"
+   }
+  ],
+  "note": "No dates in the theatre's calendar when checked on 28 Dec 2026."
+ }
+]

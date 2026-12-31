@@ -1,28 +1,29 @@
-# Original character portraits
+# The puppet cast
 
-The ten SVG illustrations in `dist/assets/portraits/` were drawn for LesMisNotes on 23 October 2026. They are original editorial interpretations of fictional characters, not photographs, actor likenesses, reproductions of historical illustrations, or portraits authenticated by Victor Hugo. No third-party visual source was traced or copied.
+The ten figures in `dist/assets/cast/` and the props in `dist/assets/set/` were modelled and lit for LesMisNotes on 31 December 2026, with Blender's Python module. They are original designs: stylised puppets of Hugo's fictional characters. None is based on a performer, a production photograph, a poster, the musical's logo or a historical illustration, and nothing was traced or copied. They replace the flat SVG portraits of October 2026, which remain in the repository's history.
 
-## Visual system
+## The set
 
-All illustrations have a 320 × 320 viewBox. Navy, warm paper, muted slate and red accents connect them to the site's existing original theatrical/Paris illustration. Clothing, hair, age cues and restrained expressions distinguish the people without depicting later plot outcomes. The Thénardiers share a paired illustration. Gavroche is represented as a child; Cosette is represented as a young adult.
+- Valjean: white hair and beard, green coat, a silver candlestick.
+- Javert: top hat, caped navy coat, cane.
+- Bishop Myriel: purple cassock, red skullcap, the other candlestick.
+- Fantine: fair curls, rose dress, a sealed letter.
+- Cosette: auburn hair, pale dress, a rose.
+- Marius: dark hair, blue coat, a book.
+- Éponine: long dark hair with a red band, a lantern.
+- The Thénardiers: a pair on one base.
+- Enjolras: fair hair, navy waistcoat, cockade and red flag.
+- Gavroche: a child's proportions and a cap.
+- Props: onion soup, scales with a loaf and shackles, a question mark in stage bulbs, and a pop-up book of Paris with a barricade.
 
-- `valjean.svg`: mature face, grey hair and beard, blue coat.
-- `javert.svg`: dark formal hat, sideburns, upright collar, stern expression.
-- `bishop.svg`: elderly face, pale hair and beard, clerical stole and small cross.
-- `fantine.svg`: brown curls, slate dress and cream collar.
-- `cosette.svg`: long chestnut hair, ribbon and blue dress.
-- `marius.svg`: dark tousled hair, blue coat and red cravat.
-- `eponine.svg`: plain cap, brown coat and red scarf.
-- `thenardiers.svg`: two innkeepers, in separate silhouettes.
-- `enjolras.svg`: fair hair, red coat and white collar.
-- `gavroche.svg`: child's proportions, broad cap, braces and scarf.
+Props in the figures' hands come from the opening of the story and do not disclose later events.
 
-The existing `dist/assets/characters/` social-sharing covers remain unchanged. These portrait assets must not replace historical photographs or be described as source evidence.
+## Files
 
-## Accessibility and implementation
+- `<id>-face.webp`: 400 x 400, for small round places. The colour behind it comes from CSS (`CAST_COLORS` in `app.js`).
+- `<id>.webp` and `<id>-s.webp`: the whole figure, transparent. All figures share one vertical crop, so their relative heights hold when they stand together. Sizes are listed in `CAST_SIZE` and checked by a test.
+- `turn/<id>.webp`: 28 frames of 300 x 400 in a 7 x 4 sheet, fetched only when a visitor turns the puppet.
 
-When a portrait sits beside the person's visible name or inside a link whose text already identifies the person, embed it with `alt=""` to avoid redundant screen-reader announcements. If used alone to identify a person, provide a localized character name as the alt text. Preserve visible text labels in relationship diagrams; imagery and color must not be the sole cues. Use native image dimensions to prevent layout shifts and lazy loading below the fold.
+## Accessibility
 
-## Verification
-
-All ten files were parsed as XML and rendered with Inkscape into a contact sheet for direct visual review. The set contains no external resources, scripts, embedded fonts or raster imagery. Existing source/copyright attribution elsewhere on the site is unaffected. These are illustrations, not claims that the characters' appearance or costume matches every detail of the novel or a particular adaptation.
+Figures sit beside a visible name, so they carry `alt=""`. The turning puppet is a slider that answers to the arrow keys. Movement stops when the visitor asks for reduced motion. Colour is never the only cue.

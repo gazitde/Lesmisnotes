@@ -19,12 +19,14 @@ Noto Sans Hebrew (regular and bold), © Google, is locally bundled under SIL OFL
 
 ## Character sharing cards
 
-`dist/assets/characters/` reuses the site’s original red-flag/Paris vector illustration with character names and a guide label. These are typographic guide covers, not portraits, performer photographs or depictions authenticated by Hugo. The editable SVG sources and `scripts/generate-character-cards.cjs` accompany the PNG exports; the optional authoring script uses an independently installed Inkscape CLI and adds no application or build dependency.
+`dist/assets/characters/` holds one sharing cover for each character: the site’s own puppet, the name in both languages and the site’s logo. They are not performer photographs or depictions authenticated by Hugo. The text layer of each cover is kept beside it as an SVG.
 
 ## Victor Hugo: two further drawings
 
 `dist/assets/hugo-ma-destinee.jpg` is the museum-provided 585×397 full-frame JPEG of Hugo’s original 1857 drawing, inventory 927, rather than a later engraving after it. `dist/assets/hugo-eddystone.jpg` is the museum-provided 520×975 full-frame JPEG of his 1866 Eddystone Lighthouse drawing, inventory 181. Both carry CC0 1.0 credits and exact collection links. `docs/hugo-art-gallery-licenses.json` records sources, dimensions, checksums and visual review. The three thumbnail files are proportional reductions without cropping. The existing castle drawing is unchanged. The general connection between Hugo’s art and the production is sourced to the designers; no claim is made that these particular drawings appeared in the projections.
 
-## Original character portraits (23 October 2026)
+## The puppet cast and the globe (31 December 2026)
 
-`dist/assets/portraits/` contains ten new, locally authored vector interpretations of fictional characters. They are not performer likenesses, historical images or illustrations attributed to Hugo. See `CHARACTER_PORTRAITS.md` for provenance. The existing named social-sharing covers remain separate and unchanged.
+`dist/assets/cast/` and `dist/assets/set/` hold original 3D figures and props made for this site. They are not performer likenesses, production photographs or historical images. See `CHARACTER_PORTRAITS.md`. The covers in `dist/assets/share/` and `dist/assets/characters/` are staged with the same figures by `scripts/build-share-cinema.cjs`.
+
+The globe in `dist/world.js` draws its land from Natural Earth data, which is in the public domain. The productions in `docs/world-productions.json` are facts, each with the pages it was checked against; `scripts/build-world.mjs` turns them into `dist/world-data.js`.

@@ -12,7 +12,7 @@ for(const language of ['he','en'])for(const route of ['home','musical-journey','
  assert.equal((html.match(/href="\/editorial\.css\?/g)||[]).length,1,'Final stylesheet occurs once');
  assert.ok(html.indexOf('/editorial.css?')>html.indexOf('/journey-pages.css?'),'Presentation layer follows previous CSS');
  if(route==='home'){
-  assert.ok(html.includes('src="/assets/paris-frontispiece.svg" width="600" height="660"'),'Hero intrinsic size prevents layout shift');
+  assert.ok(html.includes('src="/assets/set/book.webp" width="1100" height="786"'),'Hero intrinsic size prevents layout shift');
   for(const target of ['musical-journey','novel-journey','places','recipes','quiz','ideas'])assert.ok(html.includes(`href="/${language}/${target}/"`),'Existing destinations retained');
  }
 }

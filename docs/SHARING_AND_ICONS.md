@@ -3,7 +3,7 @@
 ## Source of truth
 
 - `config/metadata.json` holds the original bilingual page titles/descriptions and the short bilingual `shareCard` headings. Existing source-specific character and anniversary cards remain distinct.
-- `scripts/build-share-assets.mjs` composes the 27 major-page covers from the site's original Paris/book frontispieces and character portraits, in the current paper/navy/burgundy visual system. No third-party imagery, raster editing, remote generation service or new dependency is used. These illustrations are editorial, not historical evidence.
+- `scripts/build-share-cinema.cjs` stages every cover in Chromium with the site's own puppets, props and globe: the page covers, one cover per character, and one JPG per city in `dist/assets/share/world/`. The text layer of each page cover is kept beside it as an SVG. `shareCard.artwork` in the metadata names a prop or a list of characters.
 - PNG covers are 1200 × 630 pixels. Both languages are visible on each cover so the same stable URL works for either localized page. Every cover retains the LesMisNotes brand and an identifiable page subject, without revealing plot outcomes.
 - `scripts/build-config.mjs` converts authoring headings into local image metadata, validates the PNG header and dimensions, and excludes authoring-only fields from the browser bundle. Deprecated `tribute` and `humor` routes share their canonical listening cover.
 - Anonymous chapter-bounded character views retain the generic home cover. Their images never disclose a character name or reading position. Existing specialized character PNG URLs are intentionally preserved.
@@ -18,9 +18,11 @@ The flag silhouette remains recognizable and now uses the editorial palette. The
 
 Production builds do not require an image tool. Assets are committed, self-hosted and need no external request.
 
-To intentionally regenerate assets, install the official Inkscape CLI and run:
+To intentionally regenerate the covers, with a local Chromium and Python with Pillow, or the icons, with the official Inkscape CLI, run:
 
 ```sh
+npm run build
+node scripts/build-share-cinema.cjs
 node scripts/build-share-assets.mjs
 npm run build
 node --test test/sharing-metadata.test.cjs

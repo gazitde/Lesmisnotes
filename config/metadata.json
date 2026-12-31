@@ -20,7 +20,13 @@
             "עולם שלם לגלות."
           ]
         },
-        "artwork": "paris"
+        "artwork": [
+          "valjean",
+          "javert",
+          "fantine",
+          "cosette",
+          "enjolras"
+        ]
       }
     },
     "before": {
@@ -42,7 +48,7 @@
             "לפני שהמסך עולה."
           ]
         },
-        "artwork": "paris"
+        "artwork": "gavroche"
       }
     },
     "after": {
@@ -64,7 +70,7 @@
             "אחרי הצליל האחרון."
           ]
         },
-        "artwork": "paris"
+        "artwork": "valjean"
       }
     },
     "hugo": {
@@ -133,7 +139,12 @@
             "אל הבמה."
           ]
         },
-        "artwork": "paris"
+        "artwork": [
+          "javert",
+          "fantine",
+          "valjean",
+          "enjolras"
+        ]
       }
     },
     "story": {
@@ -156,7 +167,10 @@
             "בקצב שלכם."
           ]
         },
-        "artwork": "paris"
+        "artwork": [
+          "valjean",
+          "javert"
+        ]
       }
     },
     "characters": {
@@ -179,7 +193,13 @@
             "הדמויות."
           ]
         },
-        "artwork": "portraits"
+        "artwork": [
+          "bishop",
+          "valjean",
+          "javert",
+          "eponine",
+          "gavroche"
+        ]
       }
     },
     "map": {
@@ -202,7 +222,7 @@
             "ברחבי צרפת."
           ]
         },
-        "artwork": "paris"
+        "artwork": "book"
       }
     },
     "history": {
@@ -225,7 +245,7 @@
             "ההיסטוריה האמיתית."
           ]
         },
-        "artwork": "paris"
+        "artwork": "enjolras"
       }
     },
     "ideas": {
@@ -248,7 +268,7 @@
             "בחירה לעשות."
           ]
         },
-        "artwork": "book"
+        "artwork": "scales"
       }
     },
     "quiz": {
@@ -271,7 +291,7 @@
             "מכירים את הסיפור?"
           ]
         },
-        "artwork": "book"
+        "artwork": "quiz"
       }
     },
     "listening": {
@@ -294,7 +314,11 @@
             "כל כך הרבה קולות."
           ]
         },
-        "artwork": "paris"
+        "artwork": [
+          "eponine",
+          "fantine",
+          "valjean"
+        ]
       }
     },
     "compare": {
@@ -340,7 +364,7 @@
             "אל המסך."
           ]
         },
-        "artwork": "paris"
+        "artwork": "javert"
       }
     },
     "tribute": {
@@ -397,7 +421,10 @@
             "למסע שלכם."
           ]
         },
-        "artwork": "book"
+        "artwork": [
+          "gavroche",
+          "bishop"
+        ]
       }
     },
     "sitemap": {
@@ -443,7 +470,7 @@
             "הבחירות שלכם."
           ]
         },
-        "artwork": "book"
+        "artwork": "bishop"
       }
     },
     "terms": {
@@ -466,7 +493,7 @@
             "לשימוש באתר."
           ]
         },
-        "artwork": "book"
+        "artwork": "javert"
       }
     },
     "humor": {
@@ -500,7 +527,7 @@
             "מסע ספרותי."
           ]
         },
-        "artwork": "paris"
+        "artwork": "book"
       }
     },
     "recipes": {
@@ -523,7 +550,7 @@
             "אצל טנארדייה."
           ]
         },
-        "artwork": "book"
+        "artwork": "soup"
       }
     },
     "contact": {
@@ -546,7 +573,7 @@
             "בואו נדבר."
           ]
         },
-        "artwork": "book"
+        "artwork": "gavroche"
       }
     },
     "israel": {
@@ -569,7 +596,11 @@
             "בעברית."
           ]
         },
-        "artwork": "paris"
+        "artwork": [
+          "cosette",
+          "valjean",
+          "eponine"
+        ]
       }
     },
     "watch": {
@@ -592,7 +623,28 @@
             "אל הבמה."
           ]
         },
-        "artwork": "paris"
+        "artwork": [
+          "fantine",
+          "javert",
+          "enjolras"
+        ]
+      }
+    },
+    "world": {
+      "title": {
+        "he": "עלובי החיים בעולם: גלובוס של ההפקות, איפה מוצג עכשיו ואיפה הוצג",
+        "en": "Les Misérables around the world: a globe of productions, now and since 1980"
+      },
+      "description": {
+        "he": "לונדון, מדריד, אוסלו, פריז, חיפה 2027 ועוד עשרות ערים: סובבו את הגלובוס, בדקו איפה המחזמר מוצג עכשיו, וסמנו איפה ראיתם אותו.",
+        "en": "London, Madrid, Oslo, Paris, Sydney 2027 and dozens more cities: turn the globe, see where the musical is playing now, and mark where you have seen it."
+      },
+      "socialImage": {
+        "path": "/assets/share/world.png",
+        "alt": {
+          "he": "גלובוס בלילה ועליו אורות בערים שבהן הוצג עלובי החיים",
+          "en": "A globe at night with lights over the cities that have staged Les Misérables"
+        }
       }
     },
     "special-events": {
@@ -607,8 +659,8 @@
       "socialImage": {
         "path": "/assets/special-events-card.png",
         "alt": {
-          "en": "LesMisNotes: anniversary timeline from 1995 to 2026",
-          "he": "LesMisNotes: ציר מופעי יום השנה מ־1995 עד 2026"
+          "he": "בובות מקוריות של ז׳אבר, ולז׳אן, הבישוף, אנז׳ולרא ופנטין על במה",
+          "en": "Original puppets of Javert, Valjean, the bishop, Enjolras and Fantine on a stage"
         }
       }
     },
@@ -655,7 +707,11 @@
             "משיר לשיר."
           ]
         },
-        "artwork": "paris"
+        "artwork": [
+          "cosette",
+          "marius",
+          "eponine"
+        ]
       }
     },
     "reading-2027": {
@@ -701,7 +757,7 @@
             "Three voices"
           ]
         },
-        "artwork": "paris"
+        "artwork": "eponine"
       }
     },
     "one-day-more": {
@@ -724,7 +780,13 @@
             "Follow one voice"
           ]
         },
-        "artwork": "portraits"
+        "artwork": [
+          "fantine",
+          "valjean",
+          "eponine",
+          "marius",
+          "cosette"
+        ]
       }
     }
   }

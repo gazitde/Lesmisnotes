@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 const site = JSON.parse(fs.readFileSync('config/site.json','utf8'));
 const originInput = (process.env.SITE_ORIGIN ?? site.origin ?? '').trim();
 const wantsPublic = process.env.PUBLIC_SITE === undefined ? site.indexable === true : process.env.PUBLIC_SITE === 'true';
@@ -15,7 +16,7 @@ const metadata = {...JSON.parse(fs.readFileSync('config/metadata.json','utf8')),
 // details or reading progress are encoded into image names or public metadata.
 for (const [route, page] of Object.entries(metadata.pages)) {
   if (page.shareCard) {
-    const card=page.shareCard, illustration=card.artwork==='book'?{en:'an open book',he:'ספר פתוח'}:card.artwork==='portraits'?{en:'original character portraits',he:'דיוקנאות מקוריים של דמויות'}:{en:'an original Paris illustration',he:'איור מקורי של פריז'};
+    const card=page.shareCard, props={book:{en:'a pop-up book of Paris and a barricade',he:'ספר שממנו קמים פריז ומתרס'},soup:{en:'a bowl of onion soup',he:'קערת מרק'},scales:{en:'scales holding a loaf and shackles',he:'מאזניים ועליהם כיכר לחם ואזיקים'},quiz:{en:'a question mark in stage lights',he:'סימן שאלה באורות במה'}},illustration=props[card.artwork]||{en:'original puppets of the characters',he:'בובות מקוריות של הדמויות'};
     page.socialImage={path:route==='home'?'/assets/social-card.png':`/assets/share/${route}.png`,width:1200,height:630,type:'image/png',alt:{en:`LesMisNotes cover: ${card.heading.en.join(' ')} With ${illustration.en}.`,he:`שער LesMisNotes: ${card.heading.he.join(' ')} עם ${illustration.he}.`}};
     delete page.shareCard;
   }
@@ -39,6 +40,8 @@ for (const [route, page] of Object.entries(metadata.pages)) {
   Object.assign(image,{width,height,type:'image/png'});
   for(const lang of ['he','en']) if(!image.alt?.[lang]?.trim()) throw Error('Missing localized image description: '+route+'/'+lang);
 }
+// City names only, so that the site search can reach every page of the globe.
+if(fs.existsSync('dist/world-data.js')){const c={window:{}};vm.runInNewContext(fs.readFileSync('dist/world-data.js','utf8'),c);metadata.worldCities=c.window.WORLD_STAGES.cities.map(x=>[x.s,x.n.he+', '+x.c.he,x.n.en+', '+x.c.en,[...new Set(x.p.map(p=>p.f.slice(0,4)))].join(', ')])}
 fs.writeFileSync('dist/character-profiles-data.js','window.CHARACTER_PROFILES = '+JSON.stringify(profiles)+';\nwindow.EXTRA_CONTENT = window.EXTRA_CONTENT || {}; window.EXTRA_CONTENT.characterProfiles = window.CHARACTER_PROFILES;\n');
 fs.writeFileSync('dist/seo.js', 'window.SITE_METADATA = '+JSON.stringify(metadata)+';\n'+fs.readFileSync('scripts/seo-runtime.js','utf8'));
 export default metadata;

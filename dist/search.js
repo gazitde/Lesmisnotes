@@ -156,6 +156,7 @@
   function hrefFor(doc, lang) {
     if (doc.kind === 'characterdetail') return `/${lang}/characters/?focus=${encodeURIComponent('character:'+doc.key)}`;
     if (doc.kind === 'character' && doc.route === 'character-'+doc.key) return `/${lang}/character-${encodeURIComponent(doc.key)}/`;
+    if (doc.kind === 'city') return `/${lang}/world/${encodeURIComponent(doc.key)}/`;
     if (doc.kind === 'place') return `/${lang}/places/?place=${encodeURIComponent(doc.key)}`;
     if (doc.kind === 'performance') return `/${lang}/listening/?clip=${encodeURIComponent(doc.key)}`;
     const destination=['part','book','chapter'].includes(doc.kind)?'novel-journey':doc.kind==='song'&&!((root.EXTRA_CONTENT?.musical||root.RESEARCH?.musical)?.spotlight?.songs||[]).some(s=>s.id===doc.key)?'musical-journey':doc.route;
@@ -231,6 +232,7 @@
       add('performance', item.id, 'listening', 'songs', item.title,
         pair(item.shortLabel, item.label, item.language, allowed ? pair(item.context, item.editorialParagraphs, item.question, group?.hook, group?.question, reading?.title, reading?.scene, reading?.structure, reading?.watchFor,songReading(songId,'listening'),coachReading(songId)) : ''), [group?.title, ...(item.songIds || [])], !allowed);
     }
+    for (const [slug, he, en, years] of input.metadata?.worldCities || []) add('city', slug, 'world', 'places', { he, en }, { he: 'הפקות של עלובי החיים בעיר: ' + years, en: 'Productions of Les Misérables in the city: ' + years });
     for (const p of input.places?.places || []) add('place', p.id, 'places', 'places', p.name, pair(p.shortIntro, p.region, p.statusLabel, p.history, p.mapNote, spoilers ? p.novel : ''), [p.id]);
     for (const p of R.map?.places || []) add('atlas', p.id, 'map', 'places', p.name, pair(p.region, spoilers || p.context?.spoilerLevel === 0 ? p.context?.sentences : '', spoilers ? pair(p.storyRole, p.journey?.event, p.journey?.remember) : ''), [p.id]);
     for (const s of R.history?.timeline || []) if (spoilers || s.spoilerLevel < 2) add('history', s.id, 'history', 'history', pair(s.date, s.title), pair(s.body, s.importance, s.storyConnection, s.context?.title, s.context?.body));

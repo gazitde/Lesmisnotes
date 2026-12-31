@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require('playwright');
+const base=process.env.SEARCH_TEST_URL||'http://127.0.0.1:8873';let checks=0;const ok=(v,m)=>{assert(v,m);checks++};
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+ const open=async(o={})=>{const c=await b.newContext({viewport:{width:1280,height:900},...o});await c.route('**/*',r=>/^(data|blob)|127\.0\.0\.1|localhost/.test(r.request().url())?r.continue():r.abort());const p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));return [c,p]};
+ const ink=p=>p.evaluate(()=>{const c=document.querySelector('.world-globe canvas,.home-world canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=400)if(d[i])n++;return n});
+ for(const lang of ['he','en'])for(const [width,height] of [[1440,900],[820,1100],[390,844],[320,640]]){
+  const [c,p]=await open({viewport:{width,height}});await p.goto(`${base}/${lang}/world/`);await p.waitForTimeout(350);
+  ok(await ink(p)>50,'The globe is drawn '+width);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),`No sideways scroll ${lang}/${width}`);
+  ok(await p.locator('.world-now li').count()>=1,'Now playing list');ok(await p.locator('.world-travel li').count()>10,'What can be seen');ok(await p.locator('.world-countries section').count()>=45,'Directory');
+  const small=await p.evaluate(()=>[...document.querySelectorAll('.world-page button,.world-page select,.world-now a,.world-travel a,.world-steps a')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).length);ok(small===0,`Touch targets ${lang}/${width}: ${small}`);
+  ok(!p.errors.length,p.errors.join());await c.close()}
+ {const [c,p]=await open();await p.goto(base+'/en/world/');await p.click('.world-travel a[data-world-city="haifa"]');await p.waitForTimeout(300);
+  ok(new URL(p.url()).pathname==='/en/world/haifa/','City address');ok(/Haifa/.test(await p.title()),'City title');ok(await p.evaluate(()=>document.activeElement.id==='world-city'),'Focus moves to the city');
+  ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/en/world/haifa/'),'City canonical');
+  await p.goBack();await p.waitForTimeout(200);ok(new URL(p.url()).pathname==='/en/world/','Back returns to the globe');ok(await p.locator('.world-intro').count()===1,'Intro restored');
+  await p.goto(base+'/en/world/london/');await p.click('.world-seen');ok(await p.locator('.world-seen[aria-pressed=true]').count()===1,'Marked');ok(/London/.test(await p.locator('#my-map').innerText()),'My map lists it');
+  await p.goto(base+'/en/world/?seen=london,tokyo,nowhere');ok(/shared/i.test(await p.locator('#my-map h2').innerText()),'A shared map says so');ok(!/nowhere/.test(await p.locator('#my-map').innerText()),'Unknown places are ignored');
+  await p.goto(base+'/en/world/');await p.locator('[data-world-year]').fill('1987');await p.waitForTimeout(200);ok(/1987/.test(await p.locator('.world-tally').innerText()),'Year tally');
+  await p.click('[data-world-play]');await p.waitForTimeout(400);ok(await p.locator('[data-world-play][aria-pressed=true]').count()===1,'Plays');await p.click('[data-world-play]');ok(await p.locator('[data-world-play][aria-pressed=false]').count()===1,'Stops');
+  await p.locator('.world-globe canvas').focus();await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');await p.waitForTimeout(300);ok(/\/en\/world\/[a-z-]+\/$/.test(new URL(p.url()).pathname),'Keyboard can choose a city');
+  const before=new URL(p.url()).pathname.split('/')[3];await p.click('.header .lang-btn');await p.waitForTimeout(300);ok(new URL(p.url()).pathname===`/he/world/${before}/`,'Language keeps the city');ok(!p.errors.length,p.errors.join());await c.close()}
+ {const [c,p]=await open({javaScriptEnabled:false});await p.goto(base+'/he/world/paris/');const text=await p.locator('body').innerText();ok(/1980/.test(text)&&/פריז/.test(text),'Readable without scripts');ok(await p.locator('.world-countries a').count()>=99,'Every city linked without scripts');await c.close()}
+ {const [c,p]=await open({reducedMotion:'reduce'});await p.goto(base+'/en/world/');await p.waitForTimeout(300);const shot=()=>p.evaluate(()=>document.querySelector('.world-globe canvas').toDataURL());const a=await shot();await p.waitForTimeout(2600);ok(a===await shot(),'Still globe when motion is reduced');await c.close()}
+ for(const lang of ['he','en']){const [c,p]=await open();await p.goto(`${base}/${lang}/home/`);ok(await p.evaluate(()=>!window.WorldStage),'Home does not load the globe up front');await p.locator('.home-world').scrollIntoViewIfNeeded();await p.waitForFunction(()=>window.WorldStage&&!document.querySelector('.home-world-now').hidden);await p.waitForTimeout(300);ok(await ink(p)>50,'Home globe drawn');ok(await p.locator('.home-world-now a').count()>=1,'Home lists what is on');
+  await p.goto(`${base}/${lang}/character-valjean/`);const e=p.locator('.profile-emblem');ok(await e.getAttribute('role')==='slider','Turning puppet is a slider');await e.focus();await p.waitForSelector('.puppet-canvas');await p.keyboard.press('ArrowRight');ok(await e.getAttribute('aria-valuenow')!=='0','Arrow turns the puppet');ok(!p.errors.length,p.errors.join());await c.close()}
+ await b.close();console.log(`World and puppets: ${checks} checks passed.`)})().catch(e=>{console.error(e);process.exit(1)});
