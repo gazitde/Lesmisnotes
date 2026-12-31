@@ -472,3 +472,7 @@ main { overflow-x: clip; }
 /* Dialogs */
 dialog.modal { border: 0 !important; border-radius: 24px !important; background: #fffaf0 !important; box-shadow: 0 50px 110px -30px #000c !important; } dialog.modal .eyebrow { display: none; } dialog.modal button { border-radius: 99px !important; min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { .sitemap-groups li a { transition: none; } .sitemap-groups li a:hover { transform: none; } }
+
+/* Home: doors to the background pages */
+.home-notes { padding-block: 64px 60px; } .home-notes > h2 { margin: 0 0 24px; font: 800 clamp(1.9rem, 3.4vw, 3rem)/1.1 LesMisSerif, Georgia, serif !important; } .home-notes .related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .home-notes .related-grid > a { background: var(--night); } .home-notes .related-grid h3 { font-size: 1.35rem !important; }
+@media (max-width: 1100px) { .home-notes .related-grid { grid-template-columns: 1fr 1fr !important; } }

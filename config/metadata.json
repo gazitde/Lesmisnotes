@@ -230,6 +230,112 @@
         ]
       }
     },
+    "paris-1980": {
+      "title": {
+        "he": "עלובי החיים 1980: המחזמר הצרפתי המקורי לפני לונדון",
+        "en": "Les Misérables 1980: the original French musical before London"
+      },
+      "description": {
+        "he": "האלבום והמופע הצרפתיים מ־1980, שיר מול שיר: מי שר קודם את On My Own, אילו שירים נכתבו ללונדון ומה נעלם בדרך.",
+        "en": "The 1980 French album and Paris show, song by song: who first sang the tune of On My Own, which songs were written for London and what was dropped."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "Paris, 1980.",
+            "Before London."
+          ],
+          "he": [
+            "פריז, 1980.",
+            "לפני לונדון."
+          ]
+        },
+        "artwork": [
+          "fantine",
+          "eponine"
+        ]
+      }
+    },
+    "prices": {
+      "title": {
+        "he": "כמה זה עלה? הכסף בעלובי החיים: פרנק, סו וימי עבודה",
+        "en": "What things cost in Les Misérables: francs, sous and days of work"
+      },
+      "description": {
+        "he": "כמה עלו לחם, חדר, אקדח ונדוניה ברומן של ויקטור הוגו, וכמה ימים היה צריך לעבוד בשביל כל אחד. מחירים עם קישור לפרק.",
+        "en": "What bread, a room, a pistol and a dowry cost in Victor Hugo’s novel, and how many days’ work each one took. Every price links to its chapter."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "What did it cost?",
+            "In days of work."
+          ],
+          "he": [
+            "כמה זה עלה?",
+            "בימי עבודה."
+          ]
+        },
+        "artwork": [
+          "thenardiers",
+          "valjean"
+        ]
+      }
+    },
+    "names": {
+      "title": {
+        "he": "איך אומרים ז׳אן ולז׳אן? שמות, אנשים אמיתיים ואגדות בעלובי החיים",
+        "en": "How to pronounce Les Misérables names, real people and legends"
+      },
+      "description": {
+        "he": "איך מבטאים ולז׳אן, ז׳אבר ואנז׳ולרא, מה השמות אומרים, מי היה אדם אמיתי, ואילו סיפורים על עלובי החיים לא נכונים.",
+        "en": "How to pronounce Valjean, Javert and Enjolras, what the names mean, who was a real person, and which famous stories about Les Misérables aren’t true."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "How do you say",
+            "Jean Valjean?"
+          ],
+          "he": [
+            "איך אומרים",
+            "ז׳אן ולז׳אן?"
+          ]
+        },
+        "artwork": [
+          "valjean",
+          "javert",
+          "cosette"
+        ]
+      }
+    },
+    "timeline": {
+      "title": {
+        "he": "ציר זמן של עלובי החיים: העלילה, ההיסטוריה של צרפת וחיי הוגו",
+        "en": "Les Misérables timeline: the plot, French history and Hugo’s life"
+      },
+      "description": {
+        "he": "מ־1795 עד 1862: מה קורה ברומן, מה קרה באותה שנה בצרפת ומה עבר על ויקטור הוגו, זה לצד זה. בלי ספוילרים עד שתבחרו.",
+        "en": "From 1795 to 1862: what happens in the novel, in France and in Victor Hugo’s life, side by side. Plot turns stay hidden until you choose."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "1795 to 1862.",
+            "Plot and real life."
+          ],
+          "he": [
+            "1795 עד 1862.",
+            "העלילה והמציאות."
+          ]
+        },
+        "artwork": [
+          "valjean",
+          "marius",
+          "enjolras"
+        ]
+      }
+    },
     "map": {
       "title": {
         "he": "מפת המסע של עלובי החיים: צרפת ופריז",
