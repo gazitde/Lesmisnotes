@@ -1,7 +1,6 @@
-Copyright 2010, 2012–2020 Google Inc.; 2015–2020 Google LLC.
-Noto Sans Hebrew. SIL Open Font License 1.1.
-Source: https://github.com/notofonts/hebrew
-Distributed here as WOFF containers, without glyph changes.
+Heebo and Frank Ruhl Libre are distributed here as unmodified WOFF2 subsets.
+Heebo: Copyright 2014 The Heebo Project Authors (https://github.com/OdedEzer/heebo). SIL Open Font License 1.1.
+Frank Ruhl Libre: Copyright 2015 The Frank Ruhl Libre Project Authors (https://github.com/fontef/frankruhllibre). SIL Open Font License 1.1.
 
 PREAMBLE
 

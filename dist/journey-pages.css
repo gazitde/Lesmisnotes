@@ -237,7 +237,7 @@ html[lang=he] .dual-home .hero h1{font-size:clamp(3rem,5.1vw,5rem);line-height:1
 .dual-home .audience-shared{margin-top:30px}
 /* Each dedicated journey has its own visual register. Keep tools outside art. */
 .musical-journey-page .musical-journey-header{position:relative;margin-top:24px;padding:24px clamp(24px,4vw,48px) 38px;border:1px solid #30415b;background:#111f36;color:#fbf5e9;overflow:hidden}
-.musical-journey-page .musical-journey-header:after{content:'♫';position:absolute;inset-inline-end:4%;bottom:-28px;font-family:Georgia,serif;font-size:230px;line-height:1;color:#ddba8030;pointer-events:none}
+.musical-journey-page .musical-journey-header:after{content:'♫';position:absolute;inset-inline-end:4%;bottom:-28px;font-family:LesMisSerif,Georgia,serif;font-size:230px;line-height:1;color:#ddba8030;pointer-events:none}
 .musical-journey-page .musical-journey-header>.eyebrow{color:#efb8a2;margin-top:24px}
 .musical-journey-page .musical-journey-header>h1{font-size:clamp(2.4rem,4.8vw,4.1rem);color:#fbf5e9;max-width:22ch;position:relative;z-index:1}
 .musical-journey-page .musical-journey-header>p{color:#dbe0e8;max-width:67ch;position:relative;z-index:1}

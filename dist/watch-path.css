@@ -1,7 +1,7 @@
 /* Scoped to the existing opted-in song journey. No fixed-height source panels. */
 .watch-path-intro,.watch-path-stop{color:var(--ink,#101f43);text-align:start;min-width:0}
 .watch-path-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 30px;align-items:center;padding:22px 0;margin:24px 0;border-block:1px solid var(--line,#d7e0f0)}
-.watch-path-intro h3{font:700 1.15rem/1.4 Arial,"Noto Sans Hebrew",sans-serif;letter-spacing:0;margin:0 0 9px;color:var(--navy,#00265e)}
+.watch-path-intro h3{font:700 1.15rem/1.4 LesMisHebrew,Arial,"Noto Sans Hebrew",sans-serif;letter-spacing:0;margin:0 0 9px;color:var(--navy,#00265e)}
 .watch-path-intro p{font-size:1rem;line-height:1.75;max-width:76ch;margin:0;color:var(--muted,#4d5c76)}
 .watch-path-modes{display:flex;gap:6px;align-self:start;padding:5px;background:#f4efe3;border:1px solid #c5d3e9}
 .watch-path-modes button{min-height:48px;padding:10px 13px;border:1px solid transparent;background:transparent;color:var(--navy,#00265e);text-align:start;line-height:1.45}
@@ -11,7 +11,7 @@
 .watch-path-modes button:hover:not([aria-pressed=true]){background:#dce7f8}
 .watch-path-modes button:focus-visible,.watch-path-stop a:focus-visible{outline:3px solid var(--red,#d91e36);outline-offset:3px}
 .watch-path-stop{margin:24px 0 28px;padding-top:22px;border-top:3px solid var(--navy,#00265e)}
-.watch-path-stop .watch-path-stop-label{font:700 .83rem/1.5 Arial,"Noto Sans Hebrew",sans-serif;letter-spacing:.025em;margin:0 0 13px;color:var(--navy,#00265e)}
+.watch-path-stop .watch-path-stop-label{font:700 .83rem/1.5 LesMisHebrew,Arial,"Noto Sans Hebrew",sans-serif;letter-spacing:.025em;margin:0 0 13px;color:var(--navy,#00265e)}
 .watch-path-clips{display:grid;gap:12px;min-width:0}
 .watch-path-clip{min-width:0;border:1px solid var(--line,#d7e0f0);background:#fbf8f0;padding:18px 20px}
 .watch-path-clip--embedded{padding:0;border:0;background:transparent}
@@ -31,7 +31,7 @@
 .watch-path-shared{border-inline-start:3px solid #96afd7;padding-inline-start:11px;color:var(--navy,#00265e)}
 .watch-path-ending{font-weight:700;color:var(--navy,#00265e)}
 .watch-path-stop>.watch-path-note:last-child{margin:14px 0 0}
-.watch-path-part{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid #b6c6e0;color:var(--navy,#00265e);font:1.1rem Georgia,serif}
+.watch-path-part{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid #b6c6e0;color:var(--navy,#00265e);font:1.1rem LesMisSerif,Georgia,serif}
 .watch-path-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Optional host layout modifier: retain scene copy, replace the tall decorative flag. */
 .show-slide.show-slide--watch{display:block;min-height:0}

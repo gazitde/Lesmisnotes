@@ -10,10 +10,10 @@ html[dir=rtl] .world-hero { background: radial-gradient(120% 90% at 65% 20%, #17
 .world-zoom { position: absolute; bottom: 18px; inset-inline-start: 22px; display: grid; gap: 8px; }
 .world-zoom button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #ffffff40; background: #0c1822cc; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .world-zoom button:hover { background: #23465c; }
-.world-year { position: absolute; top: 22px; inset-inline: 0; margin: 0; text-align: center; font: 700 clamp(3rem, 7vw, 6rem)/1 Georgia, serif; color: #fff; opacity: 0; transition: opacity .4s; pointer-events: none; text-shadow: 0 4px 30px #000; }
+.world-year { position: absolute; top: 22px; inset-inline: 0; margin: 0; text-align: center; font: 700 clamp(3rem, 7vw, 6rem)/1 LesMisSerif,Georgia, serif; color: #fff; opacity: 0; transition: opacity .4s; pointer-events: none; text-shadow: 0 4px 30px #000; }
 .world-year.on { opacity: .92; }
 .world-panel { padding: 34px 30px 26px; max-height: min(74vh, 720px); overflow-y: auto; scrollbar-color: #45647a transparent; background: linear-gradient(to left, #ffffff0a, #ffffff03); }
-.world-page h1, .world-page h2 { font-family: Georgia, serif; letter-spacing: -.02em; }
+.world-page h1, .world-page h2 { font-family: LesMisSerif,Georgia, serif; letter-spacing: -.02em; }
 html[lang=he] .world-page h1, html[lang=he] .world-page h2, html[lang=he] .world-year { font-family: LesMisHebrew, Arial, sans-serif; }
 .world-panel h1, .world-panel h2 { margin: 0 0 14px; color: #fff; font-size: clamp(1.9rem, 2.9vw, 2.8rem); line-height: 1.15; }
 .world-panel h1 small, .world-panel h2 small { display: block; margin-top: 4px; font-size: .45em; font-weight: 400; letter-spacing: 0; color: #b9cad6; }
@@ -255,7 +255,7 @@ html[dir=rtl] .character-profile-top { background: radial-gradient(520px 420px a
 .which-head h1 { margin: 0; color: #ffd9ae; font-size: clamp(1.3rem, 2vw, 1.7rem); letter-spacing: -.01em; } .which-head p { margin: 0; color: #c3d2dc; }
 .which-question { max-width: 860px; margin: clamp(18px, 4vh, 46px) auto 0; text-align: center; }
 .which-count { margin: 0 0 6px; color: #ffd9ae; font-weight: 700; }
-.which-page h2 { margin: 0 0 24px; color: #fff; font: 700 clamp(1.7rem, 3.6vw, 2.9rem)/1.2 Georgia, serif; letter-spacing: -.02em; }
+.which-page h2 { margin: 0 0 24px; color: #fff; font: 700 clamp(1.7rem, 3.6vw, 2.9rem)/1.2 LesMisSerif,Georgia, serif; letter-spacing: -.02em; }
 html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMisHebrew, Arial, sans-serif; } .which-page h2:focus { outline: 0; }
 .which-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .which-answers button { min-height: 62px; padding: 12px 20px; border: 1px solid #ffffff45; border-radius: 18px; background: #0c1822b8; color: #fff; font: inherit; font-size: 1.08rem; line-height: 1.4; cursor: pointer; transition: transform .15s, background .15s; }
@@ -293,7 +293,7 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 .scene-stage .cast-figure { animation: step-in .5s cubic-bezier(.2, .9, .3, 1.15) both; }
 .scene-stage.group-6 .cast-figure, .scene-stage.group-7 .cast-figure { height: 82%; margin-inline: -14px; }
 .cast-score { min-width: 0; overflow: hidden; margin-top: 44px; padding: 30px 30px 22px; border-radius: 22px; background: var(--night); color: var(--cream); }
-.cast-score h2 { margin: 0 0 6px; color: #fff; font-family: Georgia, serif; font-size: clamp(1.6rem, 2.4vw, 2.2rem); } html[lang=he] .cast-score h2 { font-family: LesMisHebrew, Arial, sans-serif; }
+.cast-score h2 { margin: 0 0 6px; color: #fff; font-family: LesMisSerif,Georgia, serif; font-size: clamp(1.6rem, 2.4vw, 2.2rem); } html[lang=he] .cast-score h2 { font-family: LesMisHebrew, Arial, sans-serif; }
 .cast-score > p { margin: 0 0 18px; color: #d5e0e8; line-height: 1.65; } .cast-score .cast-score-note { margin: 12px 0 0; font-size: .9rem; color: #a9bcc9; }
 .cast-score-scroll { position: relative; overflow-x: auto; scrollbar-color: #45647a transparent; } .cast-score-scroll:focus-visible { outline: 3px solid #ffd9ae; }
 .cast-score table { border-collapse: collapse; width: 100%; } .cast-score td, .cast-score th { padding: 0; text-align: center; }

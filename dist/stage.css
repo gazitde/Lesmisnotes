@@ -11,7 +11,7 @@
 
 /* ---- Home: the musical plays on the first screen ---- */
 .home-page { padding-block: 22px 30px; }
-.home-page h2 { font-family: Georgia, serif; color: var(--editorial-ink); letter-spacing: -.02em; line-height: 1.25; }
+.home-page h2 { font-family: LesMisSerif,Georgia, serif; color: var(--editorial-ink); letter-spacing: -.02em; line-height: 1.25; }
 html[lang=he] .home-page h2 { font-family: LesMisHebrew, Arial, sans-serif; }
 .home-musical-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
 .home-musical-head h1 { margin: 0; font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1.1; letter-spacing: -.03em; color: var(--editorial-ink); }
@@ -83,7 +83,7 @@ html[lang=he] .stage-songs b { text-align: right; }
 .journey-songbook ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 34px; }
 .journey-songbook li { break-inside: avoid; }
 .journey-songbook li a { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 48px; padding: 7px 4px; border-bottom: 1px solid var(--editorial-rule); color: var(--editorial-ink); text-decoration: none; line-height: 1.4; }
-.journey-songbook li span { color: #955c49; font-family: Georgia, serif; font-variant-numeric: tabular-nums; }
+.journey-songbook li span { color: #955c49; font-family: LesMisSerif,Georgia, serif; font-variant-numeric: tabular-nums; }
 .journey-songbook li b { font-weight: 600; }
 .journey-songbook li a:hover { background: #ede7da; }
 .journey-songbook li a:hover b { text-decoration: underline; text-underline-offset: 4px; }

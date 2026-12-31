@@ -17,9 +17,9 @@ function setup(lang='en'){
 }
 for(const lang of ['en','he']){
  test(`menu opening focuses a usable group, prioritizing the current section (${lang})`,()=>{
-  const h=setup(lang);h.ctx.setNavigationOpen(true);assert.equal(h.focus(),'learn');assert.equal(h.toggle.attrs['aria-expanded'],'true');assert.equal(h.toggle.textContent,'×');
+  const h=setup(lang);h.ctx.setNavigationOpen(true);assert.equal(h.focus(),'learn');assert.equal(h.toggle.attrs['aria-expanded'],'true');assert.equal(h.toggle.attrs['aria-label'],lang==='he'?'סגירת תפריט':'Close menu');
   h.groups[1].attrs['aria-current']='location';h.ctx.setNavigationOpen(true);assert.equal(h.focus(),'watch');
-  h.ctx.setNavigationOpen(false);assert.equal(h.focus(),'toggle');assert.equal(h.toggle.attrs['aria-expanded'],'false');assert.equal(h.toggle.textContent,'☰');
+  h.ctx.setNavigationOpen(false);assert.equal(h.focus(),'toggle');assert.equal(h.toggle.attrs['aria-expanded'],'false');assert.equal(h.toggle.attrs['aria-label'],lang==='he'?'פתיחת תפריט':'Open menu');
   assert.equal(h.toggle.attrs['aria-label'],lang==='he'?'פתיחת תפריט':'Open menu');
  });
  test(`submenu links are immediately reachable and close returns to the correct group (${lang})`,()=>{
