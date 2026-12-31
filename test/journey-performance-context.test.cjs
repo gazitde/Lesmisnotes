@@ -10,7 +10,7 @@ function boot(lang='en',spoiler=false){
  c.galleryHref=(id,category,locale)=>'/'+locale+'/listening/?clip='+id+'&category='+category;
  c.external=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
  c.bookmarkControl=()=>'';c.top=()=>'';c.selectedReading=()=>null;c.musicFormPrimer=()=>'';c.sourceDisclosure=()=>'';c.banner=()=>'<p>spoilers on</p>';
- c.OPENINGS={};c.openingSize=()=>'mid';c.openingScene=()=>'';c.showJourney=()=>c.musicalJourneyHebrewPick('one-day-more')+['bring-him-home','dreamed-dream','empty-chairs'].map(id=>c.musicalJourneyPerformanceComparison(id)).join('');
+ c.route='musical-journey';c.OPENINGS={};c.openingSize=()=>'mid';c.openingScene=()=>'';c.showJourney=()=>c.musicalJourneyHebrewPick('one-day-more')+['bring-him-home','dreamed-dream','empty-chairs'].map(id=>c.musicalJourneyPerformanceComparison(id)).join('');
  c.readingHref=(kind,key)=>'/'+c.lang+'/musical-journey/?focus='+kind+':'+key;for(const name of ['journeySongbook','journeyFirstScene','safeMusicalPreview','hebrewRadioPerformance','musicalJourneyHebrewPick','musicalJourneyPerformanceComparison','musicalJourneyOrientation','musicalJourneyOpening','musicalJourneyPage'])vm.runInContext(functionSource(name),c);
  return c;
 }
