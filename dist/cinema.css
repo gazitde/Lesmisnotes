@@ -331,3 +331,28 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
   .watch-now { grid-template-columns: minmax(0, 1fr); padding: 24px 18px; } .watch-now ul { columns: 1; } .track-emblem:has(.figure-group) { height: 112px; }
 }
 @media (prefers-reduced-motion: reduce) { .scene-stage .cast-figure { animation: none; } .reflection-scales img { transition: none; } }
+
+/* The reading map: France and Paris at night, every stop a lit window. */
+.atlas-layout { overflow: clip; border: 0; border-radius: 22px; }
+.atlas-map-heading { background: #0c1822; } .atlas-map-heading::after { display: none; } .atlas-map-heading span { color: var(--candle, #ffd9a0); }
+.atlas-canvas, .atlas-canvas.atlas-paris { background: radial-gradient(90% 90% at 52% 50%, #1b3a50, #0a141d 78%); border: 0; }
+.atlas-canvas svg #atlas-water path { stroke: #2a4a60; }
+.atlas-canvas svg .atlas-land { fill: #24465a; stroke: #7fb0cf; stroke-width: 2; filter: drop-shadow(0 0 16px #5fa3cc66); }
+.atlas-terrain { stroke: #35607a; } .atlas-mountains { stroke: #6f93a8; } .atlas-small-river { stroke: #3f7ea3; } .atlas-harbour { stroke: #9cc3da; }
+.atlas-canvas svg text, .atlas-canvas svg .atlas-water-label, .atlas-canvas svg .atlas-neighbor-label { fill: #a9c4d5; stroke: #0a141dcc; }
+.atlas-canvas svg .atlas-area-title { fill: #cfe2ee; } .atlas-inset { fill: #16303f; stroke: #6f93a8; } .atlas-compass path { stroke: #cfe2ee; }
+.atlas-canvas svg rect[fill="#f7f9ff"] { fill: transparent; }
+.atlas-canvas svg #atlas-blocks rect { fill: #1d3b4d; stroke: #2f566c; } .atlas-canvas svg ellipse { stroke: #4f7a93; }
+.atlas-seine-bank { stroke: #10202c; } .atlas-seine { stroke: #3f86b0; } .atlas-bridge { stroke: #ffd9a0; } .atlas-streets { stroke: #33586d; }
+.atlas-canvas svg rect[fill="#d9e9df"] { fill: #1f5344; stroke: #3d7d69; } .atlas-canvas svg rect[fill="#d9e9df"] + path { stroke: #2f6b58; } .atlas-trees { fill: #5fae92; }
+.atlas-reading-line { stroke: #ffd9a0; opacity: .45; } .atlas-reading-line.active { stroke: #ff7b86; animation: atlas-thread 1.6s linear infinite; }
+@keyframes atlas-thread { to { stroke-dashoffset: -28; } }
+.place-node span { color: #1c1206; background: radial-gradient(circle at 50% 38%, #fff3d6, #ffc870); box-shadow: 0 0 0 3px #0a141d, 0 0 22px 5px #ffbf6388; font-weight: 700; }
+.place-node.active span { color: #fff; background: var(--red); box-shadow: 0 0 0 4px #fff, 0 0 30px 10px #ff5a6a99; }
+.place-node strong { color: #fff; background: #0c1822e6; border-color: #49687b; } .place-node.active strong { color: #172b3b; background: #fff4e0; border-color: #fff4e0; }
+.place-historicalConnection span { outline-color: #ffd9a0; }
+.map-stamp { color: #cfe2ee; background: #0c1822d9; border-color: #49687b; } .atlas-reading-key { color: #cfe2ee; background: #0c1822; border-top-color: #2f4a5b; } .atlas-reading-key i { border-top-color: #ff7b86; }
+.place-tabs button { border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) { .atlas-reading-line.active { animation: none; } }
+.atlas-key .key-real, .atlas-key .key-fiction { background: #ffc870; box-shadow: 0 0 0 2px #0c1822; } .atlas-key .key-history { border-color: #0c1822; background: #ffc870; }
+@media (max-width: 680px) { .atlas-france .place-node strong { white-space: nowrap; } }
