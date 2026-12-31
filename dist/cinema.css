@@ -356,3 +356,12 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 @media (prefers-reduced-motion: reduce) { .atlas-reading-line.active { animation: none; } }
 .atlas-key .key-real, .atlas-key .key-fiction { background: #ffc870; box-shadow: 0 0 0 2px #0c1822; } .atlas-key .key-history { border-color: #0c1822; background: #ffc870; }
 @media (max-width: 680px) { .atlas-france .place-node strong { white-space: nowrap; } }
+
+/* Dishes, letters and small group portraits. */
+.recipe-dish-art { display: grid; place-items: center; padding: 20px; border-radius: 22px; background: radial-gradient(circle at 50% 45%, #8d5236, #3b1c12 80%); }
+.recipe-dish-art .inn-food-art { width: 100%; max-width: 340px; height: auto; filter: drop-shadow(0 16px 18px #0007); }
+.contact-postmark { float: inline-end; width: 96px; height: 96px; margin: 0; margin-inline-start: 18px; border: 0; border-radius: 50%; background: url(/assets/cast/gavroche-face.webp) center / 100% no-repeat, radial-gradient(circle at 50% 35%, #7f9a5f, #33452b); transform: none; }
+.moments-header .figure-group { flex: 0 0 170px; height: 170px; } .people-heading .figure-group { flex: 0 0 200px; height: 190px; }
+.map-invitation-art img { width: 100%; height: auto; }
+@media (max-width: 680px) { .moments-header { display: block; } .moments-header .figure-group, .people-heading .figure-group { flex-basis: 120px; height: 130px; } .recipe-dish-art { padding: 14px; margin-bottom: 18px; } }
+@media (max-width: 680px) { .explore-menu#explore-menu { max-height: calc(100dvh - 290px); min-height: 260px; } .explore-menu#explore-menu a { padding-block: 9px; } }
