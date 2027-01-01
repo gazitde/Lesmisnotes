@@ -43,7 +43,7 @@ for(const language of ['he','en']){
   for(const reader of ['p1-b1-c1','p5-b9-c6','bogus'])assert.equal(P.page({id:'valjean',lang:language,search:'?reader='+reader,spoiler:true}).includes('character-discovery'),false);
   api.navigate('characters');assert.ok(api.charactersPage().includes('class="character-discovery"'));
   for(const item of D.items){api.navigateReader(`/${language}/novel-journey/?focus=chapter%3A${item.chapterId}`);assert.equal(new URLSearchParams(ctx.location.search).get('focus'),'chapter:'+item.chapterId);assert.equal(ctx.document.getElementById('app').innerHTML.includes('class="character-discovery"'),false);}
-  assert.equal(JSON.stringify(api.consent()),before);assert.equal(session.get('barricade-spoilers'),undefined);assert.equal(disk.size,0);
+  assert.equal(JSON.stringify(api.consent()),before);assert.equal(session.get('barricade-spoilers'),undefined);assert.deepEqual([...disk.keys()].filter(k=>!['barricade-lang','barricade-last-reading'].includes(k)),[]);
  });
  test(`recording labels preserve primary titles and explicit scope (${language})`,()=>{
   const {ctx,api}=boot(language),musical=ctx.EXTRA_CONTENT.musical,aliases=musical.recordingTitleAliases;

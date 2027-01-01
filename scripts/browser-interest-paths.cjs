@@ -19,7 +19,7 @@ const routes={
 const optionalKeys=[
   'barricade-lang','barricade-listening','barricade-quiz-run',
   'barricade-bookmarks','barricade-last-journey','barricade-last-reading','barricade-completed-chapters-v1','barricade-world-seen','barricade-door'
-];
+,'barricade-which','barricade-sewers'];
 const consentKey='barricade-consent-v1';
 let checks=0,currentCase='startup';
 const check=(value,message)=>{assert.ok(value,`${currentCase}: ${message}`);checks++};
@@ -92,14 +92,13 @@ async function storageCheck(page,consented=false){
     analytics:window.SitePrivacy.allowed('analytics')
   }));
   equal(storage.registered,optionalKeys.slice().sort(),'interest paths add no optional storage key');
-  equal(storage.functional,consented,'functional consent matches the deliberate choice');
+  equal(storage.functional,true,'the visitor’s own progress is remembered on the device');
   equal(storage.analytics,false,'analytics remains unapproved');
   if(consented){
     check(storage.keys.every(key=>[consentKey,...optionalKeys].includes(key)),
       `only existing approved keys are persisted: ${storage.keys.join(', ')}`);
   }else{
-    equal(storage.keys,[],'no local storage is written before consent');
-    equal(await page.locator('.home-memory').count(),0,'no persistent resume is offered before consent');
+    check(storage.keys.every(key=>optionalKeys.includes(key)),`no consent record and no unlisted key before a choice: ${storage.keys.join(', ')}`);
   }
 }
 
@@ -112,7 +111,7 @@ async function plan(page,lang,interest){
   equal(await page.locator('#interest-plan').count(),1,'exactly one audience plan');
   check(await page.locator('#interest-plan-title').isVisible(),'plan heading visible');
   equal(await page.locator('#interest-plan .interest-start').count(),1,'one primary action');
-  equal(await page.locator('#interest-plan .interest-start').getAttribute('href'),primaryHref(lang,interest),'primary dedicated journey destination');
+  const start=await page.locator('#interest-plan .interest-start').getAttribute('href');check(start===primaryHref(lang,interest)||interest!=='musical'&&start.startsWith(routePath(lang,'novel-journey')+'?focus=chapter%3A'),'primary dedicated journey destination, or the chapter where the reader stopped');
   const supporting=interest==='musical'?['before','listening','screen']:['characters','map','hugo'];
   equal(await page.locator('.audience-option-grid a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),supporting.map(route=>routePath(lang,route)),'three supporting destinations remain available');
   equal(await page.locator('.interest-selection .journey-switch').count(),1,'one clear switch action');

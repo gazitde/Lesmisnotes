@@ -148,7 +148,7 @@ for(const language of ['he','en']){
   api.navigateReader(`/${language}/novel-journey/?focus=chapter%3Ap2-b7-c1`);
   assert.equal(api.readerNavigationChapters(catalog.find(c=>c.id==='p2-b7-c1')).length,365,'Explicit essay chapter remains readable in canonical sequence');
   api.moveSlide({dataset:{slideSurface:'chapter',chapterId:'p2-b7-c1'}},'next');assert.equal(api.selectedReading().key,'p2-b7-c2');
-  assert.equal(api.spoiler(),false);assert.equal(session.get('barricade-spoilers'),undefined);assert.equal(disk.size,0,'Mode preference is URL-only');
+  assert.equal(api.spoiler(),false);assert.equal(session.get('barricade-spoilers'),undefined);assert.deepEqual([...disk.keys()].filter(k=>!['barricade-lang','barricade-last-reading'].includes(k)),[],'Mode preference is URL-only');
  });
 
 }

@@ -103,7 +103,7 @@ for(const lang of ['he','en'])for(const legacyMedia of [false,true]){
  st.ctx.document.getElementById('privacy-functional').checked=true;
  st.ctx.document.getElementById('privacy-analytics').checked=false;
  tap(st,{action:'privacy-save'});assert.equal(st.ctx.SitePrivacy.choice().media,legacyMedia);assert.equal(st.ctx.SitePrivacy.allowed('functional'),true);directChecks+=2;
- tap(st,{action:'privacy-reject'});assert.equal(st.ctx.SitePrivacy.choice().media,legacyMedia);assert.equal(st.ctx.SitePrivacy.allowed('functional'),false);directChecks+=2;
+ tap(st,{action:'privacy-reject'});assert.equal(st.ctx.SitePrivacy.allowed('functional'),true);tap(st,{action:'privacy-reject-all'});assert.equal(st.ctx.SitePrivacy.choice().media,legacyMedia);assert.equal(st.ctx.SitePrivacy.allowed('functional'),false);directChecks+=3;
  tap(st,{galleryClose:''});assert.ok(!st.app.innerHTML.includes('<iframe'));directChecks++;
  const hidden=R.gallery.items.find(x=>x.spoilerLevel===2&&x.embeddable);
  tap(st,{galleryClip:hidden.id});assert.ok(!st.app.innerHTML.includes('<iframe'));

@@ -72,7 +72,7 @@ const equal=(actual,expected,message)=>{assert.deepEqual(actual,expected,message
   // User text must be absent from every command, not merely event payloads.
   let serialized=await page.evaluate(()=>JSON.stringify(window.dataLayer));ok(!/reader|confidential|private-message|q=|focus=|\?place=|\?clip=/i.test(serialized),'No query, fragment or private search text in GA commands');
   await go('quiz');await page.locator('[data-action="quiz-start"]').click();
-  for(let i=0;i<5;i++){await page.locator('[data-quiz-option="0"]').click();await page.locator('[data-action="quiz-submit"]').click();await page.locator('[data-action="quiz-next"]').click()}
+  for(let i=0;i<5;i++){await page.locator('[data-quiz-option="0"]').click();await page.locator('[data-action="quiz-next"]').click()}
   equal(await count('quiz_step'),5,'Only submitted quiz steps');equal(await count('quiz_complete'),1,'Quiz completion exactly once');
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}}));await page.locator('.quiz-result [data-share="copy"]').click();await page.waitForTimeout(20);equal(await count('share'),1,'Confirmed clipboard share');
   await go('listening');await page.locator('[data-gallery-link]').first().click();ok(await count('video_open')>0,'Video detail open tracked');equal(await count('video_play'),0,'Opening video is not playback');

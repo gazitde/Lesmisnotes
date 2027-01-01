@@ -60,8 +60,8 @@
     function countText() { return words(`${completed.size} מתוך ${ordered.length} פרקי הרומן המלא סומנו כנקראו`, `${completed.size} of ${ordered.length} chapters in the full novel marked read`); }
     function storageText() {
       return functional
-        ? words('הסימונים נשמרים במכשיר הזה באישור זכירת העדפות, אם הדפדפן מאפשר שמירה.', 'Marks are saved on this device with remembering permission, if browser storage is available.')
-        : words('ללא אישור זכירה, הסימונים נעלמים ברענון או בסגירת העמוד.', 'Without remembering permission, marks disappear on reload or close.');
+        ? words('הסימונים נשמרים במכשיר הזה בלבד, אם הדפדפן מאפשר שמירה.', 'Marks are saved on this device only, if browser storage is available.')
+        : words('כשהזכירה כבויה, הסימונים נעלמים ברענון או בסגירת העמוד.', 'While remembering is off, marks disappear on reload or close.');
     }
     function progressHTML() {
       syncPrivacy();

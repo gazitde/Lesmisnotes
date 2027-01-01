@@ -16,6 +16,7 @@ function boot(language){
 }
 for(const language of ['he','en'])test(`real app reader, language, history and privacy transitions preserve explicit semantics (${language})`,()=>{
  const {ctx,api,app,disk,session,listeners}=boot(language),tracker=api.chapterCompletion,first='p1-b1-c1',second='p1-b1-c2';
+ assert.equal(ctx.SitePrivacy.allowed('functional'),true,'Remembering is on from the start');assert.equal(ctx.SitePrivacy.allowed('analytics'),false,'Measuring never is');api.applyPrivacy({functional:false,analytics:false,media:false});
  assert.equal(tracker.snapshot().total,365);assert.equal(tracker.snapshot().count,0);assert.match(app.innerHTML,/data-completion-progress max="365" value="0"/);
  api.navigateReader(api.readingHref('chapter',first));assert.equal(tracker.snapshot().count,0);assert.match(app.innerHTML,new RegExp('data-completion-mark="'+first+'"'));
  tracker.mark(first);tracker.mark(first);api.render();assert.equal(tracker.snapshot().count,1);assert.match(app.innerHTML,/data-completion-progress max="365" value="1"/);assert.match(app.innerHTML,new RegExp('data-completion-undo="'+first+'">'));
@@ -71,7 +72,8 @@ test('ordinary rejection still applies in-memory privacy cleanup when consent pe
  api.applyPrivacy({functional:true,analytics:false,media:false});
  api.chapterCompletion.mark('p1-b1-c1');api.render();
  ctx.localStorage.setItem=()=>{throw Error('Storage unavailable')};
- api.privacyAction('privacy-reject');
+ api.privacyAction('privacy-reject');assert.equal(ctx.SitePrivacy.allowed('functional'),true,'Saying no to analytics keeps the visitor’s own marks');assert.equal(ctx.SitePrivacy.allowed('analytics'),false);assert.equal(api.chapterCompletion.snapshot().count,1);
+ api.privacyAction('privacy-reject-all');
  assert.equal(ctx.SitePrivacy.allowed('functional'),false);
  assert.equal(api.chapterCompletion.snapshot().count,0);
  assert.match(app.innerHTML,/data-completion-progress max="365" value="0"/);
@@ -109,7 +111,7 @@ for(const language of ['he','en'])test(`exact English source heading enriches on
 });
 
 for(const language of ['he','en'])test(`Hebrew reading links are discoverable, accurately scoped and do not replace exact English chapters (${language})`,()=>{
- const {api,app,disk,session}=boot(language);
+ const {api,app,disk,session}=boot(language);api.applyPrivacy({functional:false,analytics:false,media:false});
  const volumes=['https://benyehuda.org/read/43076','https://benyehuda.org/read/43194'];
  for(const href of [`/${language}/novel-journey/`,api.readingHref('chapter','p1-b1-c1')]){
   api.navigateReader(href);

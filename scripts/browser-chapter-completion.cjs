@@ -19,7 +19,7 @@ const KEY='barricade-completed-chapters-v1',one='p1-b1-c1',two='p1-b1-c2',three=
  for(const lang of ['he','en'])for(const width of [1365,390,320]){
   const c=await context(width),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(`${base}/${lang}/novel-journey/?focus=chapter%3A${one}`);await ready(p);
-  await p.locator('[data-action="privacy-reject"]').first().click();await ready(p);
+  await p.locator('.privacy-banner [data-action="privacy-open"]').click();await p.locator('[data-action="privacy-reject-all"]').click();await ready(p);
   same(await count(p),0,'Opening a chapter marks nothing');same(await p.locator('[data-completion-progress]').getAttribute('max'),'365','Accessible native progress has the complete denominator');
   same(await p.locator('#chapter-completion-storage').count(),1,'One consent/storage disclosure, not one for each chapter');
   same(await p.locator('.chapter-progress-storage button[data-action="privacy-open"]').getAttribute('type'),'button','Saving settings are discoverable without an automatic prompt');
@@ -40,7 +40,7 @@ const KEY='barricade-completed-chapters-v1',one='p1-b1-c1',two='p1-b1-c2',three=
   await p.reload();await ready(p);same(await count(p),0,'Reload discards unconsented session-only completion');same(await saved(p),null,'Reload has no completion persistence');same(errors,[],'No runtime errors in completion and navigation');await c.close();
  }
  for(const lang of ['he','en']){
-  const c=await context(390),p=await c.newPage();await p.goto(`${base}/${lang}/novel-journey/?focus=chapter%3A${one}`);await ready(p);await p.locator('[data-action="privacy-reject"]').first().click();
+  const c=await context(390),p=await c.newPage();await p.goto(`${base}/${lang}/novel-journey/?focus=chapter%3A${one}`);await ready(p);await p.locator('.privacy-banner [data-action="privacy-open"]').click();await p.locator('[data-action="privacy-reject-all"]').click();
   await selectCompletionChapter(p,one);await mark(p,one).click();await choose(p,true);same(JSON.parse(await saved(p)),{version:1,completed:[one]},'Grant persists explicit in-memory choice');
   await selectCompletionChapter(p,two);const readingBefore=await p.evaluate(()=>localStorage.getItem('barricade-last-reading'));await mark(p,two).click();same(await p.evaluate(()=>localStorage.getItem('barricade-last-reading')),readingBefore,'Marking stays separate from remembered reading position');
   await p.reload();await ready(p);same(await count(p),2,'Reload restores opted-in marks');await selectCompletionChapter(p,one);check(await undo(p,one).isVisible(),'First restored control shows undo');await selectCompletionChapter(p,two);check(await undo(p,two).isVisible(),'Second restored control shows undo');
@@ -54,7 +54,7 @@ const KEY='barricade-completed-chapters-v1',one='p1-b1-c1',two='p1-b1-c2',three=
  for(const lang of ['he','en']) {
   const c=await context(390),p=await c.newPage();
   await p.goto(`${base}/${lang}/novel-journey/?focus=chapter%3A${one}`);await ready(p);
-  await p.locator('[data-action="privacy-reject"]').first().click();await ready(p);
+  await p.locator('.privacy-banner [data-action="privacy-open"]').click();await p.locator('[data-action="privacy-reject-all"]').click();await ready(p);
   check(await p.locator('[data-completion-temporary]').isVisible(),'Temporary-only warning is visible beside the mark action');
   check(!await p.locator('[data-completion-remember]').isVisible(),'No remembering prompt before completion');
   await mark(p,one).click();

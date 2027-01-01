@@ -51,7 +51,7 @@ for (const language of ['en', 'he']) {
     }
     assert.equal(api.spoiler(), false);
     assert.equal(h.session.get('barricade-spoilers'), undefined);
-    assert.equal(h.disk.get('barricade-last-reading'), undefined);
+    assert.equal(JSON.parse(h.disk.get('barricade-last-reading')).kind,'chapter');
     assert.ok(!h.app.innerHTML.includes('data-novel-event'), 'Swiping cannot unlock the full recap');
   });
 

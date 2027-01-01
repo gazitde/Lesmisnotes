@@ -11,7 +11,7 @@ for(const lang of ['he','en'])for(const width of [1280,390,320]){
  check((await root.textContent()).includes(lang==='he'?'מקוצר':'abridged'),'Abridgment caveat is visible');
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Root fits viewport');
  if(width===390)await root.screenshot({path:path.join(dir,'hebrew-edition-root-'+lang+'.png')});
- await page.goto(base+'/'+lang+'/novel-journey/?focus=chapter%3Ap1-b1-c1');await page.locator('[data-reader-ready="true"]').waitFor();
+ await page.evaluate(()=>SitePrivacy.choose({functional:false,analytics:false,media:false}));await page.goto(base+'/'+lang+'/novel-journey/?focus=chapter%3Ap1-b1-c1');await page.locator('[data-reader-ready="true"]').waitFor();
  const card=page.locator('#reader-chapter-p1-b1-c1'),choice=card.locator('.reader-hebrew-compact');check(await choice.count()===1,'One compact choice in focused chapter');check(!(await choice.evaluate(e=>e.open)),'Chapter edition choice starts folded');
  await choice.locator('summary').focus();await page.keyboard.press('Enter');check(await choice.evaluate(e=>e.open),'Keyboard opens edition choice');
  check(await choice.locator('a[href="https://benyehuda.org/read/43076"]').isVisible(),'Hebrew link visible in chapter');check(await card.locator('.reading-book-source a[href$="#link2HCH0001"]').count()===1,'Exact English source remains');

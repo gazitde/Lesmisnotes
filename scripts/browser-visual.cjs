@@ -90,7 +90,7 @@ const dir=path.join(process.env.SEARCH_ARTIFACT_DIR||'test-results','visual');
     check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),`Quiz question fits ${lang} ${width}`);
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(dir,`${lang}-quiz-question-${width}.png`),fullPage:true});
-    for(let i=0;i<5;i++){await page.locator('[data-quiz-option]').first().click();await page.locator('[data-action="quiz-submit"]').click();await page.locator('[data-action="quiz-next"]').click();}
+    for(let i=0;i<5;i++){await page.locator('[data-quiz-option]').first().click();await page.locator('[data-action="quiz-next"]').click();}
     check(await page.locator('.result-main').count()>0,`Quiz result visible ${lang} ${width}`);
     check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),`Quiz result fits ${lang} ${width}`);
     await page.evaluate(()=>window.scrollTo(0,0));

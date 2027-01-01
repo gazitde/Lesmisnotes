@@ -22,7 +22,7 @@ const dir=path.join(process.env.SEARCH_ARTIFACT_DIR||'test-results','density');
    check(!data.utilityOutside,`${lang}/${route}/${width} no empty save row`);
    check(data.text.every(n=>n>=16),`${lang}/${route}/${width} body text remains readable`,data.text);
    if(data.section){check(data.section.paddingTop<=36,`${lang}/${route}/${width} bounded first section gap`,data.section);}
-   const save=p.locator('.page-top .bookmark-control');
+   await p.evaluate(()=>window.SitePrivacy.choose({functional:false,analytics:false,media:false}));const save=p.locator('.page-top .bookmark-control');
    if(await save.count()){const b=await save.boundingBox();check(b.width>=44&&b.height>=44,`${lang}/${route}/${width} usable bookmark target`,b);check((await save.getAttribute('aria-pressed'))!==null,`${lang}/${route}/${width} bookmark retains state semantics`);}
    if(route==='screen'){
     check(data.branches.length===3,`${lang}/${width} all three adaptation formats retained`);
@@ -46,7 +46,7 @@ const dir=path.join(process.env.SEARCH_ARTIFACT_DIR||'test-results','density');
   }
   // The moved save button still opens preferences on demand and returns focus.
   await p.goto(`${base}/${lang}/screen/`);const save=p.locator('.page-top .bookmark-control');await save.focus();await p.keyboard.press('Enter');
-  check(await p.locator('#privacy-dialog').isVisible(),`${lang}/${width} save without consent opens preferences`);
+  check(await p.locator('#privacy-dialog').isVisible(),`${lang}/${width} save with remembering turned off opens preferences`);
   await p.keyboard.press('Escape');check(await save.evaluate(e=>e===document.activeElement),`${lang}/${width} dismissed preferences restore save focus`);
   await c.close();
  }

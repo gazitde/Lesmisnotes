@@ -91,7 +91,7 @@ test('privacy upgrade: valid v2 remembering/language/bookmarks survive while ana
   assert.equal(h.c.SitePrivacy.get('barricade-lang'),'he');assert.equal(h.c.SitePrivacy.get('barricade-bookmarks'),'["map","novel"]');
   assert.equal(h.disk.get(h.c.SitePrivacy.key),JSON.stringify(prior),'Migration does not persist a new grant or extend expiry');
   h.A.consent();assert.equal(h.scripts.length,0);
-  h.advance(181*86400000);h.c.SitePrivacy.refresh();assert.equal(h.c.SitePrivacy.choice(),null);assert.equal(h.c.SitePrivacy.allowed('functional'),false);
+  h.advance(181*86400000);h.c.SitePrivacy.refresh();assert.equal(h.c.SitePrivacy.choice(),null);assert.equal(h.c.SitePrivacy.allowed('functional'),true);assert.equal(h.c.SitePrivacy.allowed('analytics'),false);
 });
 
 test('labelled links count only a fixed event after opt-in, once per document, without exposing the original URL',()=>{

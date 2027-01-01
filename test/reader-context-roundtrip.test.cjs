@@ -26,7 +26,7 @@ function boot(lang,initialPath=`/${lang}/novel/`){
  }
  return {ctx,api,app,disk,listeners,click,changeLanguage,focuses,scrolls};
 }
-for(const lang of ['en','he'])for(const mode of ['main','all'])test(`chapter map round trip preserves ${mode} route, spoiler boundary and visit-only marks (${lang})`,()=>{
+for(const lang of ['en','he'])for(const mode of ['main','all'])test(`chapter map round trip preserves ${mode} route, spoiler boundary and marks (${lang})`,()=>{
  const {ctx,api,app,disk,listeners,click,changeLanguage}=boot(lang),chapter='p2-b3-c11',other=lang==='en'?'he':'en';
  const start=`/${lang}/novel/?focus=chapter%3A${chapter}${mode==='all'?'&essays=all':''}`;
  api.navigateReader(start);api.setSpoilers(true);api.chapterCompletion.mark(chapter);
@@ -45,7 +45,7 @@ for(const lang of ['en','he'])for(const mode of ['main','all'])test(`chapter map
  click(app.innerHTML.match(/class="btn secondary" href="([^"]+)" data-insight-link/)[1],'data-insight-link');
  assert.equal(api.selectedReading().key,chapter);assert.equal(api.selectedReading().essays,mode);
  assert.equal(api.chapterCompletion.snapshot().count,1);assert.equal(api.spoiler(),true);
- assert.equal(disk.has('barricade-completed-chapters-v1'),false);assert.equal(disk.has('barricade-consent-v1'),false);
+ assert.equal(disk.has('barricade-completed-chapters-v1'),true);assert.equal(disk.has('barricade-consent-v1'),false);
  ctx.history.replaceState(null,'',start);listeners.popstate();assert.equal(api.selectedReading().essays,mode);assert.equal(api.chapterCompletion.snapshot().count,1);
 });
 for(const lang of ['en','he'])for(const mode of ['main','all'])test(`chapter profile and its language switch preserve explicit ${mode} mode (${lang})`,()=>{

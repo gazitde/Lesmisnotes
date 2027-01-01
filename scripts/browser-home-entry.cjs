@@ -10,7 +10,7 @@ for(const lang of ['he','en'])for(const width of [1365,390,320]){
  await page.locator('.privacy-banner').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'privacy-three-choices-'+lang+'-'+width+'.png'),fullPage:false});
  // Existing saved journeys remain compatible even though their chooser is gone.
  await page.evaluate(()=>localStorage.setItem('barricade-last-journey',JSON.stringify({id:'first',route:'story',updatedAt:1})));
- await page.reload();check(await page.locator('.home-memory').count()===0,'Existing progress is ignored before functional consent '+lang+width);
+ await page.reload();check(await page.locator('.home-memory').count()===1,'Progress kept on the device is offered without asking first '+lang+width);
  await page.locator('.privacy-banner [data-action="privacy-open"]').click();await page.locator('#privacy-functional').check();await page.locator('#privacy-analytics').uncheck();await page.locator('[data-action="privacy-save"]').click();await page.reload();
  check(await page.locator('.home-memory').count()===1,'Opted-in reader gets resume '+lang+width);check(await page.locator('.home-memory').evaluate(e=>e.getBoundingClientRect().top<document.querySelector('.home-stage').getBoundingClientRect().top),'Resume is before the long home page '+lang+width);check(await page.locator('.home-memory [data-resume-journey="first"]').getAttribute('href')==='/'+lang+'/story/','Resume points to actual saved stop '+lang+width);
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Returning home fits viewport '+lang+width);
