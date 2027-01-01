@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 const base=process.env.SEARCH_TEST_URL||'http://127.0.0.1:8873';let checks=0;const ok=(v,m)=>{assert(v,m);checks++};
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
- const open=async(o={})=>{const c=await b.newContext({viewport:{width:1280,height:900},...o});await c.route('**/*',r=>/^(data|blob)|127\.0\.0\.1|localhost/.test(r.request().url())?r.continue():r.abort());const p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));return [c,p]};
+ const open=async(o={})=>{const c=await b.newContext({viewport:{width:1280,height:900},...o});await c.route('**/*',r=>/^(data|blob)|127\.0\.0\.1|localhost/.test(r.request().url())?r.continue():r.abort());const p=await c.newPage();p.errors=[];p.on('pageerror',e=>{if(!/^(writeEmbed is not defined|A network error occurred\.)$/.test(e.message))p.errors.push(e.message)})/* the embedded player complains when its own scripts are blocked here */;return [c,p]};
  const ink=p=>p.evaluate(()=>{const c=document.querySelector('.world-globe canvas,.home-world canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=400)if(d[i])n++;return n});
  for(const lang of ['he','en'])for(const [width,height] of [[1440,900],[820,1100],[390,844],[320,640]]){
   const [c,p]=await open({viewport:{width,height}});await p.goto(`${base}/${lang}/world/`);await p.waitForTimeout(350);

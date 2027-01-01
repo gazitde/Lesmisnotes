@@ -21,11 +21,11 @@ for(const lang of ['en','he'])test(`direct arrivals distinguish novel and musica
 test('six clear route groups keep the musical plot separate from the reading entrance',()=>{
  const app=fs.readFileSync('dist/app.js','utf8');
  assert.match(app,/learn:\{title:.*?pages:\['novel-journey','novel','hugo','names','reading-2027'\]/);
- assert.match(app,/watch:\{title:.*?pages:\['musical-journey','musical','before','story'/);
+ assert.match(app,/watch:\{title:.*?pages:\['musical-journey','musical','before','story','synopsis'/);
  assert.match(app,/people:\{title:.*?hub:'characters',pages:\['characters'\]/);
  assert.match(app,/context:\{title:.*?pages:\['ideas','history','timeline','resources'\]/);
  const meta=JSON.parse(fs.readFileSync('config/metadata.json','utf8')).pages;
  assert.match(meta['novel-journey'].title.en,/reading journey/);
  assert.match(meta.novel.title.en,/novel.*recap/);
- assert.match(meta.story.title.en,/musical plot summary/);
+ assert.match(meta.story.title.en,/spoilers hidden/);assert.match(meta.synopsis.title.en,/musical synopsis/);
 });

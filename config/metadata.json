@@ -149,8 +149,8 @@
     },
     "story": {
       "title": {
-        "en": "Les Misérables musical plot summary: eight story chapters",
-        "he": "עלילת המחזמר עלובי החיים: תקציר בשמונה תחנות"
+        "en": "Les Misérables, scene by scene: a story map with spoilers hidden",
+        "he": "עלובי החיים סצנה אחר סצנה: מפת העלילה, בלי ספוילרים"
       },
       "description": {
         "he": "מסלול ברור בשמונה תחנות של עלילת המחזמר, עם דמויות, שאלות וקישורי מקורות. פרטי העלילה מוסתרים עד לבחירתכם.",
@@ -333,6 +333,33 @@
           "valjean",
           "marius",
           "enjolras"
+        ]
+      }
+    },
+    "synopsis": {
+      "title": {
+        "he": "תקציר המחזמר עלובי החיים: מערכה ראשונה ושנייה, כולל הסוף",
+        "en": "Les Misérables musical synopsis: Act 1, Act 2 and the ending"
+      },
+      "description": {
+        "he": "כל עלילת המחזמר בשמונה תחנות, עם השירים של כל חלק. הפתיחה בלי ספוילרים, ושתי המערכות נפתחות בלחיצה. וגם: כמה זמן זה נמשך.",
+        "en": "The full plot of the stage musical in eight scenes, with the songs in each. A spoiler-free opening first, then Act One and Act Two when you choose."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "The whole plot.",
+            "Two acts."
+          ],
+          "he": [
+            "כל העלילה.",
+            "שתי מערכות."
+          ]
+        },
+        "artwork": [
+          "javert",
+          "valjean",
+          "cosette"
         ]
       }
     },
@@ -739,12 +766,12 @@
     },
     "watch": {
       "title": {
-        "he": "איפה רואים את עלובי החיים? לוח תיאטרון חיפה, לונדון וצפייה בבית",
-        "en": "Where to watch Les Misérables: Haifa, London and home viewing"
+        "he": "איפה מציגים את עלובי החיים ב־2027? חיפה, לונדון והעולם",
+        "en": "Where is Les Misérables playing in 2027? London, Haifa and beyond"
       },
       "description": {
-        "he": "עלובי החיים נכלל בעונת 2026/27 של תיאטרון חיפה. כאן תוכלו לבדוק מועדים בלוח הרשמי, להכיר הפקות נוספות ולבחור בין הסרט לקונצרט מצולם.",
-        "en": "Check Haifa Theatre’s official calendar for its announced 2026/27 season, find the London production or choose between the film and a recorded concert."
+        "he": "כל ההפקות של עלובי החיים שמצאנו ל־2027, חודש אחר חודש: לונדון, מדריד, בוסטון, סידני, טוקיו ועוד, עם קישור למקור. ומה ידוע על חיפה.",
+        "en": "Every 2027 production of Les Misérables we could source, month by month: London, Madrid, Cleveland, Boston, Vancouver, Sydney, Tokyo and more, with links."
       },
       "shareCard": {
         "heading": {

@@ -29,7 +29,7 @@ const contactCode=fs.existsSync('dist/contact.js')?fs.readFileSync('dist/contact
 const policiesCode=fs.readFileSync('dist/policies.js','utf8');
 const worldCode=fs.readFileSync('dist/world-data.js','utf8')+'\n'+fs.readFileSync('dist/world.js','utf8');
 const whichCode=fs.readFileSync('dist/which.js','utf8');
-const notesCode=fs.readFileSync('dist/stories.js','utf8');const NOTES=['paris-1980','prices','names','timeline'];
+const notesCode=fs.readFileSync('dist/stories.js','utf8');const NOTES=['paris-1980','prices','names','timeline','synopsis'];
 const worldSlugs=(()=>{const c={window:{}};vm.runInNewContext(fs.readFileSync('dist/world-data.js','utf8'),c);return c.window.WORLD_STAGES.cities})();
 const compiledScripts=new Map();
 function runCompiled(code,context){let script=compiledScripts.get(code);if(!script){script=new vm.Script(code);compiledScripts.set(code,script)}return script.runInContext(context)}
