@@ -21,7 +21,7 @@ for(const lang of ['en','he']){
   assert.ok(home.includes('class="year-invitation"><a class="btn" href="/'+lang+'/reading-2027/"'));
   const year=fs.readFileSync('dist/'+lang+'/reading-2027/index.html','utf8');
   assert.ok(year.includes('webcal://www.lesmisnotes.com/LesMisNotes-2027-'+L+'.ics'));
-  assert.ok(year.includes('data-action="share-year"'));
+  assert.ok(year.includes('data-share-url="https://www.lesmisnotes.com/'+lang+'/reading-2027/"'));
   assert.doesNotMatch(year,/Today’s chapter|הפרק של היום/);
  });
 }

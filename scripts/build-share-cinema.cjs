@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:
 const metadata=JSON.parse(fs.readFileSync('config/metadata.json','utf8')),people=JSON.parse(fs.readFileSync('config/character-profiles.json','utf8')).profiles;
 const only=process.argv.slice(2),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uri=f=>'data:image/webp;base64,'+fs.readFileSync(f).toString('base64');
-const COLORS={valjean:'#8a4526',javert:'#24466e',bishop:'#6b3764',fantine:'#a3585c',cosette:'#3f7683',marius:'#2c5a7a',eponine:'#33525b',thenardiers:'#7a6527',enjolras:'#a92c39',gavroche:'#56763f',book:'#35586b',soup:'#7a3b26',shelf:'#35586b',door:'#8a5a2f',quiz:'#8a1f2d',scales:'#453d70'};
+const COLORS={valjean:'#8a4526',javert:'#24466e',bishop:'#6b3764',fantine:'#a3585c',cosette:'#3f7683',marius:'#2c5a7a',eponine:'#33525b',thenardiers:'#7a6527',enjolras:'#a92c39',gavroche:'#56763f',book:'#35586b',soup:'#7a3b26',shelf:'#35586b',door:'#8a5a2f',quiz:'#8a1f2d',sewers:'#3a2a14',scales:'#453d70'};
 const mark='<path d="M4 41h30M10 41V6" fill="none" stroke="#fff5df" stroke-width="3.4" stroke-linecap="round"/><path d="M12 7c8-5 12 6 20 1v13c-8 5-12-6-20-1z" fill="#ed2939"/>';
 // The text layer is a plain SVG, kept next to each cover.
 function words(id,{en,he}){const size=en.some(l=>l.length>17)?56:66,hs=he.some(l=>l.length>18)?38:44;
@@ -16,6 +16,7 @@ function words(id,{en,he}){const size=en.some(l=>l.length>17)?56:66,hs=he.some(l
 <g font-family="LesMisHebrew, 'Noto Sans Hebrew', sans-serif" font-weight="700" font-size="${hs}" fill="#ffd9ae" direction="rtl" text-anchor="end">${he.map((l,i)=>`<text x="60" y="${392+i*hs*1.25}">${esc(l)}</text>`).join('')}</g>
 <text x="60" y="572" font-family="Georgia, 'Liberation Serif', serif" font-size="24" fill="#dbe5eb">lesmisnotes.com</text></svg>\n`}
 function art(kind){const list=[].concat(kind);
+ if(list[0]==='sewers')return `<img style="position:absolute;inset:0;width:1200px;height:675px;left:210px;filter:brightness(1.25)" src="${uri('dist/assets/sewers/tunnel.webp')}"><div style="position:absolute;inset:0;background:linear-gradient(90deg,#05090c 18%,#05090ca6 46%,transparent 72%)"></div>`;
  if(list.length===1&&fs.existsSync(`dist/assets/set/${list[0]}.webp`))return `<img style="position:absolute;right:26px;bottom:44px;width:590px;height:510px;object-fit:contain;object-position:center bottom" src="${uri(`dist/assets/set/${list[0]}.webp`)}">`;
  const n=list.length,h=n===1?640:n===2?540:n<5?460:368;
  return `<div style="position:absolute;right:${n>4?0:20}px;bottom:26px;width:${n>4?680:640}px;display:flex;justify-content:center;align-items:flex-end">${list.map((id,i)=>fs.existsSync(`dist/assets/set/${id}.webp`)?`<img style="width:330px;margin:0 -30px 6px" src="${uri(`dist/assets/set/${id}.webp`)}">`:`<img style="height:${h}px;margin:0 ${n===1?0:n===2?-14:n<5?-26:-22}px;${n===1?'margin-bottom:-60px':''}" src="${uri(`dist/assets/cast/${id}.webp`)}">`).join('')}</div>`}

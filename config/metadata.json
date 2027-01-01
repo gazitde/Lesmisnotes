@@ -202,6 +202,31 @@
         ]
       }
     },
+    "sewers": {
+      "title": {
+        "he": "בביוב של פריז: מסע בחושך מתוך עלובי החיים",
+        "en": "In the sewers of Paris: a journey in the dark from Les Misérables"
+      },
+      "description": {
+        "he": "המסך חשוך והאור בידיים שלכם. מסע של כמה דקות מתחת לפריז, עם קול, לפי פרקי הביוב של ויקטור הוגו. אזהרת ספוילר בכניסה.",
+        "en": "The screen is dark and the light is in your hands. A few minutes under Paris, with sound, after Victor Hugo’s sewer chapters. Spoiler warning at the door."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "One light.",
+            "One way out."
+          ],
+          "he": [
+            "אור אחד.",
+            "דרך אחת החוצה."
+          ]
+        },
+        "artwork": [
+          "sewers"
+        ]
+      }
+    },
     "door": {
       "title": {
         "he": "מי בדלת? חידה יומית על עלובי החיים",

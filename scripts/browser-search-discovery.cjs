@@ -51,7 +51,8 @@ let browser,checks=0;const check=(value,message)=>{assert.ok(value,message);chec
   await page.evaluate(()=>{[window.RESEARCH,window.EXTRA_CONTENT,window.PLACE_CONTENT,window.RECIPE_CONTENT,window.SITE_METADATA]=window.savedSearchSources;delete window.savedSearchSources;});
   await page.locator('[data-site-search-retry]').click();await query('Valjean');check(await page.locator('.site-search-list a').count()>0,'Retry rebuilds recovered index');
   check(!requests.some(url=>/Cossette|cholera|24601|9430|25th%20anniversary/.test(url)),'No query content in requests');
-  check(!(await page.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}))).match(/Cossette|cholera|24601|9430|25th anniversary/),'No query content in storage');
+  // The consent record holds times in milliseconds, and now and then one of them spells a query by chance.
+  check(!(await page.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}))).replace(/(?<!\d)1\d{12}(?!\d)/g,'').match(/Cossette|cholera|24601|9430|25th anniversary/),'No query content in storage');
   check(errors.length===0,'No runtime errors: '+errors.join('; '));await context.close();
  }
  console.log(`Search discovery: ${checks} checks passed (HE/EN, 320/1365px, exact events, keyboard, history, recovery, privacy, spoiler safety).`);

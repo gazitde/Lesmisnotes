@@ -15,6 +15,7 @@ try{
   if(!ready)throw new Error('Local browser-test server did not start');
   await run(['scripts/browser-home-stage.cjs']);
   await run(['scripts/browser-world.cjs']);
+  await run(['scripts/browser-sewers.cjs']);
   await run(['scripts/browser-hebrew-edition.cjs']);
   await run(['scripts/browser-source-navigation.cjs']);
   await run(['scripts/browser-quiz-media-recovery.cjs']);
