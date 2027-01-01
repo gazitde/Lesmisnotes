@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const w=global.window=global.window||{};global.document=global.document||{};
-for(const f of ['my-story','which-pairs','which','door-data','door'])require('../dist/'+f+'.js');
+for(const f of ['my-words','my-story','which-pairs','which','door-data','door'])require('../dist/'+f+'.js');
 const page=p=>fs.readFileSync('public-dist/'+p+'/index.html','utf8');
 const heb=/[֐-׿]/;
 // Pages are built by `npm run build`; without a build only the data is checked.
@@ -29,4 +29,8 @@ test('The daily door: one visitor a night, four clues each, every one tied to a 
  assert.equal(w.NightDoor.nightOf(new Date(2027,0,1)),1);assert.equal(w.NightDoor.nightOf(new Date(2027,1,26)),57);
  assert.equal(w.NightDoor.visitor(57),'hugo');assert.equal(w.NightDoor.visitor(156),'enjolras');assert.equal(w.NightDoor.visitor(157),'gavroche');
  for(let n=1;n<=400;n++){const s=w.NightDoor.suspects(n),v=w.NightDoor.visitor(n);assert.equal(s.length,6);assert.equal(new Set(s).size,6);assert.ok(s.includes(v));assert.deepEqual(s,w.NightDoor.suspects(n))}
+});
+test('The maker’s five short passages stand on their pages, in both languages',()=>{
+ for(const id of ['reading','before','eponine','bishop','world']){assert.ok(heb.test(w.MyWords.words(id,'he',1)));assert.ok(!heb.test(w.MyWords.words(id,'en',1)))}
+ if(built)for(const l of ['he','en'])for(const [p,id] of [['before','before'],['novel-journey','reading'],['world','world']]){const f=`public-dist/${l}/${p}/index.html`;if(!fs.existsSync(f))continue;const s=fs.readFileSync(f,'utf8');assert.ok(s.includes('my-words'),p);assert.ok(s.includes(w.MyWords.words(id,l,136).slice(0,40)),p)}
 });

@@ -523,3 +523,11 @@ dialog.modal { border: 0 !important; border-radius: 24px !important; background:
 @media (max-width: 760px) { .door-call { gap: 10px; min-height: 60px; padding: 6px 14px; justify-content: flex-start; } .door-call img { width: 23px; height: 43px; } .door-call span { display: block; flex: 1; } .door-call b { display: block; font-size: .9rem; line-height: 1.2; } .door-call q { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .95rem; line-height: 1.25; } .door-call em { padding: 9px 13px; font-size: .95rem; }
  .home-play > div { grid-template-columns: 1fr; gap: 14px; } .play-card { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; min-height: 176px; padding: 0 16px; } .play-art { height: 160px; } .play-art .cast-figure { height: 148px; margin-inline: -12px; } .play-art img:not(.cast-figure) { height: 140px; } .play-card small { font-size: .96rem; } }
 @media (prefers-reduced-motion: reduce) { .door-call img { animation: none; } }
+
+/* Dan-Eyal's own words, on the pages they belong to */
+.my-words { max-width: 760px; margin: 8px auto 44px; padding: 26px 30px; border-radius: 22px; background: #f4efe3; color: #14213a; } .my-words blockquote { margin: 0 0 14px; padding: 0; border: 0; font: 600 clamp(1.14rem, 1.4vw, 1.28rem)/1.7 LesMisSerif, Georgia, serif; } .my-words figcaption { color: #4d5c76; font-weight: 700; } .my-words a { color: #1c4a8c; text-decoration: underline; text-underline-offset: 4px; }
+.world-below .my-words { background: #1a3140; color: #fff4e0; } .world-below .my-words figcaption { color: #dbe5eb; } .world-below .my-words a { color: #ffd9a0; }
+@media (max-width: 760px) { .my-words { margin-block: 4px 32px; padding: 20px 18px; } }
+.novel-journey-page > .my-words { margin-top: 40px; }
+@media (max-width: 760px) { .my-story-card.is-inline { padding: 236px 20px 30px !important; } }
+@media (min-width: 761px) { .season-story > .my-story-card { padding-inline: 40px; } .season-story > .my-story-card > div:last-child { max-width: 400px; } .season-story > .my-story-card .door-scene .prop-shelf { width: 42%; max-width: 42%; } }
