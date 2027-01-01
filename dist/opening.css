@@ -154,7 +154,7 @@ html[dir=ltr] .opening-set::after { background: linear-gradient(to right, #08121
 
 /* ---- Home: seven songs, each on its own set ---- */
 .home-page { padding-top: 0 !important; }
-.home-stage { grid-template: "head now" auto "songs now" minmax(0, 1fr) / minmax(300px, 380px) minmax(0, 1fr); column-gap: 30px; min-height: clamp(640px, calc(100svh - 84px), 960px); padding: 0; box-shadow: 0 0 0 100vmax var(--night); clip-path: inset(0 -100vmax); background: var(--night); }
+.home-stage { grid-template: "head now" auto "songs now" minmax(0, 1fr) / minmax(300px, 380px) minmax(0, 1fr); column-gap: 30px; min-height: clamp(600px, calc(100svh - 148px), 920px); padding: 0; box-shadow: 0 0 0 100vmax var(--night); clip-path: inset(0 -100vmax); background: var(--night); }
 .home-stage::before { inset: 0 calc(50% - 50vw); z-index: -2; background: radial-gradient(40% 60% at 54% 78%, color-mix(in srgb, var(--c) 60%, transparent), transparent 75%), linear-gradient(to left, #08121ad9, #08121a80 27%, transparent 48%, #08121a99 78%, #08121ad9), linear-gradient(transparent 70%, var(--night)); }
 .home-stage > .opening-set { inset: 0 calc(50% - 50vw); width: 100vw; height: 100%; } .home-stage > .opening-set::after { display: none; }
 .home-stage .home-musical-head { grid-area: head; display: block; margin: 0; padding-top: 34px; }
@@ -163,12 +163,12 @@ html[dir=ltr] .opening-set::after { background: linear-gradient(to right, #08121
 .home-stage .stage-songs { grid-area: songs; align-content: center; padding-block: 14px 26px; } .home-stage .stage-now { grid-area: now; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; }
 .home-stage .stage-songs a { min-height: 60px; } .home-stage .stage-songs a:hover { background: #0b1720a6; } .home-stage .stage-songs a[aria-current]:hover { background: #fff4e0; }
 .home-stage .stage-songs small { color: #dbe5eb; } .home-stage .stage-songs a[aria-current] small { color: #55606a; }
-.home-stage .now-screen { display: grid; align-items: end; min-width: 0; } .home-stage .now-poster { height: 100%; min-height: 560px; } .home-stage .now-puppet { height: min(72svh, 700px); margin-bottom: 40px; filter: drop-shadow(0 20px 18px #000b); }
+.home-stage .now-screen { display: grid; align-items: end; min-width: 0; } .home-stage .now-poster { height: 100%; min-height: 520px; } .home-stage .now-puppet { height: min(66svh, 680px); margin-bottom: 40px; filter: drop-shadow(0 20px 18px #000b); }
 .home-stage .now-poster::before { top: 0; } .home-stage .now-copy { align-self: center; padding: 22px 24px; border-radius: 22px; background: #0b1720a3; backdrop-filter: blur(8px); }
 .home-stage .now-play { bottom: 46px; }
 @media (max-width: 1100px) and (min-width: 761px) { .home-stage { grid-template-columns: 270px minmax(0, 1fr); column-gap: 14px; } .home-stage .now-puppet { height: 50svh; } .home-stage .stage-now { grid-template-columns: minmax(0, 1fr); align-content: end; padding-bottom: 26px; } .home-stage .now-poster { min-height: 420px; } }
 @media (max-width: 760px) {
-  .home-stage { display: flex; flex-direction: column; min-height: calc(100svh - 128px); margin: 0; }
+  .home-stage { display: flex; flex-direction: column; min-height: calc(100svh - 188px); margin: 0; }
   .home-stage::before { height: min(74svh, 620px); inset-block: 0 auto; background: linear-gradient(#08121a99, transparent 24%, transparent 48%, #08121ad1 78%, var(--night)); }
   .home-stage > .opening-set { height: min(74svh, 620px); } .home-stage > .opening-set img { height: 100%; }
   .home-stage .stage-now, .home-stage .now-copy { display: contents; }

@@ -23,7 +23,7 @@ test('six clear route groups keep the musical plot separate from the reading ent
  assert.match(app,/learn:\{title:.*?pages:\['novel-journey','novel','hugo','names','reading-2027'\]/);
  assert.match(app,/watch:\{title:.*?pages:\['musical-journey','musical','before','story','synopsis'/);
  assert.match(app,/people:\{title:.*?hub:'characters',pages:\['characters'\]/);
- assert.match(app,/context:\{title:.*?pages:\['ideas','history','timeline','resources'\]/);
+ assert.match(app,/context:\{title:.*?pages:\['my-story','ideas','history','timeline','resources'\]/);
  const meta=JSON.parse(fs.readFileSync('config/metadata.json','utf8')).pages;
  assert.match(meta['novel-journey'].title.en,/reading journey/);
  assert.match(meta.novel.title.en,/novel.*recap/);
