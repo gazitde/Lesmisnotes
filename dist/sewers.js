@@ -35,18 +35,23 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 vec3 ray(vec2 u){return vec3((u-.5)*vec2(1.,1./asp)*2./foc,-1.);}
 vec2 proj(vec3 p){vec2 q=p.xy/-p.z*foc*.5;return vec2(q.x,q.y*asp)+.5;}
-float shadow(vec3 p,vec3 L,float j){float s=1.;vec3 d=L-p;for(int i=0;i<12;i++){vec3 q=p+d*((float(i)+j)/12.5+.03);if(q.z>-.3)break;float z=dep(proj(q)),g=-q.z-z;if(g>.07+.012*z&&g<1.5){s=0.;break;}}return s;}
+// At the outline of a figure the picture blends near and far. Both sides are lit on their own and then mixed, so nothing hangs in the air between them.
+vec3 side(vec2 u,out vec2 a,out vec2 b){vec2 e=vec2(1.2/1760.,1.2/990.);float c=tx(3.,u).g,mn=c,mx=c;a=u;b=u;for(int i=0;i<4;i++){vec2 o=i==0?e:i==1?vec2(-e.x,e.y):i==2?vec2(e.x,-e.y):-e;float d=tx(3.,u+o).g;if(d<mn){mn=d;a=u+o;}if(d>mx){mx=d;b=u+o;}}
+ if(mx-mn<.018){a=u;b=u;return vec3(c,c,1.);}return vec3(mn,mx,clamp((mx-c)/(mx-mn),0.,1.));}
+float ray1(vec3 p,vec3 L,float j){float o=0.;vec3 d=L-p;for(int i=0;i<11;i++){vec3 q=p+d*((float(i)+j)/11.5+.03);if(q.z>-.3)break;float g=-q.z-dep(proj(q)),k=.006*-q.z;o=max(o,smoothstep(.05+k,.20+k*2.,g)*(1.-smoothstep(1.1,1.9,g)));}return 1.-o;}
+// A flame has a width, so the edge of a shadow is soft.
+float shadow(vec3 p,vec3 L,float j){return (ray1(p,L+vec3(.10,.03,0.),j)+ray1(p,L+vec3(-.07,.09,0.),fract(j+.33))+ray1(p,L+vec3(-.03,-.11,0.),fract(j+.67)))/3.;}
 vec3 one(vec3 p,vec3 N,vec3 al,vec3 L,vec3 C,float gl,float s){vec3 d=L-p;float r=length(d);d/=r;float a=1./(1.+r*r*.34);a*=smoothstep(17.,5.,r);float n=max(dot(N,d),0.);n=n*.9+.1*max(dot(N,d)*.5+.5,0.)*.5;vec3 h=normalize(d+normalize(-p));float sp=pow(max(dot(N,h),0.),42.)*gl;return (al*n+sp*.55)*C*a*s;}
 vec3 lit(vec2 u,float z,float sh,float j){vec3 p=ray(u)*z;vec2 n=tx(2.,u).rg*2.-1.;vec3 N=normalize(vec3(n,sqrt(max(.02,1.-dot(n,n)))));vec3 al=lin(tx(0.,u).rgb);float w=cam.z+(rot*p).z;float gl=wet*(.25+.9*smoothstep(1.5,.0,w));
 vec3 c=vec3(0.);if(lampC.r>.001)c+=one(p,N,al,lamp,lampC,gl,sh>.5?mix(shadow(p,lamp,j),1.,.06):1.);if(patC.r>.001)c+=one(p,N,al,pat,patC,gl,1.);vec3 a=lin(tx(1.,u).rgb)*1.6;a=a/max(vec3(.2),1.-.25*a);c+=a*amb*mix(step(z,54.),1.,open);return c;}
 void main(){vec2 u=pan+(v-.5)*win;float z0=dep(u);u+=sway*(1./max(z0,1.5)-.12);if(walk>0.){float z1=dep(mix(u,vec2(.5),walk*.1));u=vec2(.5,.52)+(u-vec2(.5,.52))*(1.-walk/max(z1,walk+1.2));}u+=quake*(vec2(noise(vec2(tm*40.,1.)),noise(vec2(3.,tm*40.)))-.5)*.02;
-float z=dep(u),j=hash(gl_FragCoord.xy+fract(tm)*vec2(17.,31.));z*=1.+(hash(gl_FragCoord.yx+3.)-.5)*.016;vec3 r=ray(u),w=rot*r;vec3 col;float dn=w.z-slope*w.x,tt=dn<-.0005?(water+slope*cam.x-cam.z)/dn:1e5;
+vec2 ua,ub;vec3 sd=side(u,ua,ub);bool near=sd.z>.5;vec2 w0=near?ua:ub;float z=NEAR*pow(FAR/NEAR,near?sd.x:sd.y),j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));z*=1.+(hash(gl_FragCoord.yx+3.)-.5)*.016;vec3 r=ray(u),w=rot*r;vec3 col;float dn=w.z-slope*w.x,tt=dn<-.0005?(water+slope*cam.x-cam.z)/dn:1e5;
 if(tt>0.&&tt<z&&tt<40.){vec3 P=cam+w*tt;vec2 q=P.xy*vec2(1.6,.9)+vec2(0.,tm*.55);float e=.06;float h0=noise(q*2.)+.5*noise(q*5.3+tm*.4),hx=noise((q+vec2(e,0.))*2.)+.5*noise((q+vec2(e,0.))*5.3+tm*.4),hy=noise((q+vec2(0.,e))*2.)+.5*noise((q+vec2(0.,e))*5.3+tm*.4);vec3 n=normalize(vec3((h0-hx)*.55,(h0-hy)*.55,e*3.2));
  vec3 vd=normalize(w),rf=reflect(vd,n);float fr=.05+.95*pow(1.-max(dot(-vd,n),0.),4.);vec3 pc=r*tt;vec3 rc=rf*rot;float st=min(3.2,.45*tt);vec2 ru=proj(pc+rc*st);float rz=dep(ru);vec3 refl=rc.z<.25?lit(ru,rz,0.,j):vec3(0.);
  float dp=(z-tt);vec2 ru2=u+n.xy*.012/max(.4,tt*.25);vec3 under=lit(ru2,max(dep(ru2),tt),0.,j)*exp(-dp*vec3(1.5,1.25,1.7));vec3 nc=n*rot,mud=vec3(0.);
- vec3 body=vec3(.055,.050,.028);if(lampC.r>.001)mud+=one(pc,nc,body,lamp,lampC,3.2,1.);if(patC.r>.001)mud+=one(pc,nc,body,pat,patC,3.,1.);mud+=body*amb*.12;
- float edge=smoothstep(.16,.0,dp)*.5*noise(q*9.);col=mix(under+mud,refl,clamp(fr,0.,.85))+edge*under*1.5;if(dp<.09)col=mix(lit(u,z,1.,j),col,smoothstep(0.,.09,dp));}
-else col=lit(u,z,1.,j);
+ vec3 body=vec3(.055,.050,.028);if(lampC.r>.001)mud+=one(pc,nc,body,lamp,lampC,3.2*smoothstep(.5,7.,tt),1.);if(patC.r>.001)mud+=one(pc,nc,body,pat,patC,3.,1.);mud+=body*amb*.12;
+ float edge=smoothstep(.16,.0,dp)*.5*noise(q*9.);col=mix(under+mud,refl,clamp(fr,0.,.85))+edge*under*1.5;if(dp<.09)col=mix(lit(w0,z,1.,j),col,smoothstep(0.,.09,dp));}
+else{col=lit(w0,z,1.,j);float cv=near?sd.z:1.-sd.z;if(cv<.985)col=mix(lit(near?ub:ua,NEAR*pow(FAR/NEAR,near?sd.y:sd.x),1.,j),col,cv);}
 float fog=exp(-min(z,tt>0.?min(tt,z):z)*.045);col*=mix(fog,1.,open);
 vec2 px=(v-.5)*res;vec2 lp=proj(lamp);vec2 ls=((lp-pan)/win)*res;float ld=length(px-ls)/res.y;col*=mix(1.,.2+.8*exp(-ld*ld*5.),min(1.,lampC.r*.25)*(1.-.8*open));col+=lampC*vec3(.016,.011,.006)*exp(-ld*5.5)*step(lamp.z,-.2);
 if(patC.r>.001){vec2 pp=((proj(pat)-pan)/win)*res;float pd=length(px-pp)/res.y;col+=patC*(.0035*exp(-pd*7.)+.09*exp(-pd*pd*9000.)+.02*exp(-pd*60.));}
@@ -134,7 +139,7 @@ function state(v){S.state=v;const s=$('.sw-stage');s.dataset.state=v;document.do
 // Leaving in the middle keeps the place, until the page is closed. Nothing is stored.
 let at=0;
 function place(){const b=$('.sw-start'),st=ST()[at];b.textContent=at?t(`להמשיך: ${T(st.t)}`,`Carry on: ${T(st.t)}`):t('לרדת למטה','Go down');$('.sw-over').hidden=!at}
-async function start(from=0){const id=++run;S.clock=0;S.key=S.viaKey;S.R||=renderer($('.sw-canvas'));if(!S.R){reading_();return}S.set=null;S.light=S.lightTo=1;state('play');$('.sw-stage').scrollIntoView({block:'start',behavior:'instant'});snd.flow(.05);opts.onStart?.();if(!S.raf)S.raf=requestAnimationFrame(frame);
+async function start(from=0){const id=++run;S.clock=0;S.key=S.viaKey;S.R||=renderer($('.sw-canvas'));if(!S.R){$('.sw-note').textContent=t('הדפדפן הזה לא מציג את התמונות, אז הנה המסע במילים, כאן למטה.','This browser can’t show the pictures, so here is the journey in words, below.');reading_();return}S.set=null;S.light=S.lightTo=1;state('play');$('.sw-stage').scrollIntoView({block:'start',behavior:'instant'});snd.flow(.05);opts.onStart?.();if(!S.raf)S.raf=requestAnimationFrame(frame);
  try{for(const st of ST().slice(from)){at=ST().indexOf(st);await go(st);if(id!==run)return;await PLAY[st.id](st)}if(id===run){at=0;S.shadeTo=.35;end()}}catch(e){if(id!==run||e.message==='left')return;console.warn('sewers',e);leave();const n=$('.sw-note');n.textContent=t('התמונות לא נטענו. נסו שוב, או קראו את המסע כאן למטה.','The pictures didn’t load. Try again, or read the journey below.')}}
 // At the door, on a computer, the empty tunnel is already there and the light follows the mouse.
 async function preview(){if(!S||S.state!=='door'||calm()||touch()||opts.still||navigator.connection?.saveData||innerWidth<761)return;S.R||=renderer($('.sw-canvas'));if(!S.R)return;try{const set=await S.R.load('door');if(!S||S.state!=='door'||S.set)return;S.set=set;S.water=S.waterTo=set.view.water;S.walk=S.walkTo=0;S.shade=0;S.shadeTo=1;S.light=S.lightTo=1;S.amb=S.ambTo=1;S.pat=S.patTo=0;S.to=[lang==='he'?.36:.64,.5];S.at=S.to.slice();S.pan=[.5,.5];$('.sw-stage').dataset.live='';if(!S.raf)S.raf=requestAnimationFrame(frame)}catch{}}
