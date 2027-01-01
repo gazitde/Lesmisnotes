@@ -28,7 +28,7 @@
     contact_submit: { form_language: ['he', 'en'] }, contact_success: { form_language: ['he', 'en'] },
     contact_error: { form_language: ['he', 'en'], error_category: ['validation', 'unavailable', 'rate_limited', 'rejected', 'network', 'unconfirmed'] },
     language_change: { from_language: ['he', 'en'], to_language: ['he', 'en'] },
-    share: { content_type: ['quiz_achievement'], method: ['native', 'clipboard'] },
+    share: { content_type: ['quiz_achievement', 'character_result', 'character_pair', 'daily_door'], method: ['native', 'clipboard'] },
     badge_download: { quiz_track: tracks, question_count: lengths },
     bookmark_change: { content_id: routes, bookmark_action: ['add', 'remove'] },
     content_open: { content_type: ['story_chapter', 'character', 'map_place', 'novel_part', 'musical_stop'], content_id: [] }

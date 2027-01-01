@@ -365,3 +365,7 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 .map-invitation-art img { width: 100%; height: auto; }
 @media (max-width: 680px) { .moments-header { display: block; } .moments-header .figure-group, .people-heading .figure-group { flex-basis: 120px; height: 130px; } .recipe-dish-art { padding: 14px; margin-bottom: 18px; } }
 @media (max-width: 680px) { .explore-menu#explore-menu { max-height: calc(100dvh - 290px); min-height: 260px; } .explore-menu#explore-menu a { padding-block: 9px; } }
+/* The pair */
+.which-duo .which-winner { display: flex; align-items: flex-end; justify-content: center; } .which-duo .which-winner img { height: 92%; max-width: 56%; margin-inline: -3%; } .which-duo .which-winner .is-second { animation-delay: .25s; transform-origin: bottom; }
+.which-duo .which-words h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); } .which-duo .which-text { max-width: 40ch; } .which-meets { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 18px 0 0; } .which-meets .text-link { color: #ffd9ae; }
+@media (max-width: 860px) { .which-duo .which-words h2 { font-size: 2.15rem; } .which-meets { justify-content: center; } }
