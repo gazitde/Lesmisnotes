@@ -230,6 +230,31 @@
         ]
       }
     },
+    "my-story": {
+      "title": {
+        "he": "שני כרכים על המדף: איך הגעתי לעלובי החיים | דן־אייל גזית",
+        "en": "Two volumes on a shelf: how I got to Les Misérables | Dan-Eyal Gazit"
+      },
+      "description": {
+        "he": "סבתא רינה וחנויות הספרים בירושלים, קייטי הולמס שרה On My Own בדוסון קריק, וספר שחיכה שנים על המדף. הסיפור של מי שבנה את האתר.",
+        "en": "A grandmother and the bookshops of Jerusalem, Katie Holmes singing On My Own on Dawson’s Creek, and a novel that waited years on a shelf."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "Two volumes",
+            "on a shelf."
+          ],
+          "he": [
+            "שני כרכים",
+            "על המדף."
+          ]
+        },
+        "artwork": [
+          "shelf"
+        ]
+      }
+    },
     "paris-1980": {
       "title": {
         "he": "עלובי החיים 1980: המחזמר הצרפתי המקורי לפני לונדון",
