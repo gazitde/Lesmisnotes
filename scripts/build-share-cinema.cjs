@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:
 const metadata=JSON.parse(fs.readFileSync('config/metadata.json','utf8')),people=JSON.parse(fs.readFileSync('config/character-profiles.json','utf8')).profiles;
 const only=process.argv.slice(2),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uri=f=>'data:image/webp;base64,'+fs.readFileSync(f).toString('base64');
-const COLORS={valjean:'#8a4526',javert:'#24466e',bishop:'#6b3764',fantine:'#a3585c',cosette:'#3f7683',marius:'#2c5a7a',eponine:'#33525b',thenardiers:'#7a6527',enjolras:'#a92c39',gavroche:'#56763f',book:'#35586b',soup:'#7a3b26',shelf:'#35586b',quiz:'#8a1f2d',scales:'#453d70'};
+const COLORS={valjean:'#8a4526',javert:'#24466e',bishop:'#6b3764',fantine:'#a3585c',cosette:'#3f7683',marius:'#2c5a7a',eponine:'#33525b',thenardiers:'#7a6527',enjolras:'#a92c39',gavroche:'#56763f',book:'#35586b',soup:'#7a3b26',shelf:'#35586b',door:'#8a5a2f',quiz:'#8a1f2d',scales:'#453d70'};
 const mark='<path d="M4 41h30M10 41V6" fill="none" stroke="#fff5df" stroke-width="3.4" stroke-linecap="round"/><path d="M12 7c8-5 12 6 20 1v13c-8 5-12-6-20-1z" fill="#ed2939"/>';
 // The text layer is a plain SVG, kept next to each cover.
 function words(id,{en,he}){const size=en.some(l=>l.length>17)?56:66,hs=he.some(l=>l.length>18)?38:44;

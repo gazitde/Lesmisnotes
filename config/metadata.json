@@ -202,6 +202,31 @@
         ]
       }
     },
+    "door": {
+      "title": {
+        "he": "מי בדלת? חידה יומית על עלובי החיים",
+        "en": "Who’s at the door? A daily Les Misérables riddle"
+      },
+      "description": {
+        "he": "כל לילה דופק על הדלת של הבישוף מישהו אחר מעלובי החיים. ארבע דפיקות, ארבעה רמזים, ואותו אורח אצל כולם. בלי ספוילרים.",
+        "en": "Every night somebody else from Les Misérables knocks on the bishop’s door. Four knocks, four clues, the same visitor for everyone. No spoilers."
+      },
+      "shareCard": {
+        "heading": {
+          "en": [
+            "Who’s at",
+            "the door?"
+          ],
+          "he": [
+            "מי בדלת?",
+            "חידה אחת ביום."
+          ]
+        },
+        "artwork": [
+          "door"
+        ]
+      }
+    },
     "which-character": {
       "title": {
         "he": "איזו דמות מעלובי החיים אתם? שמונה שאלות, בלי ספוילרים",

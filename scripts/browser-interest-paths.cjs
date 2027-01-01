@@ -18,7 +18,7 @@ const routes={
 };
 const optionalKeys=[
   'barricade-lang','barricade-listening','barricade-quiz-run',
-  'barricade-bookmarks','barricade-last-journey','barricade-last-reading','barricade-completed-chapters-v1','barricade-world-seen'
+  'barricade-bookmarks','barricade-last-journey','barricade-last-reading','barricade-completed-chapters-v1','barricade-world-seen','barricade-door'
 ];
 const consentKey='barricade-consent-v1';
 let checks=0,currentCase='startup';
