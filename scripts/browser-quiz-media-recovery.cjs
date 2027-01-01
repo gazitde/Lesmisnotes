@@ -8,7 +8,7 @@ const RUN='barricade-quiz-run',CONSENT='barricade-consent-v1',QUIZ_CONSENT='barr
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});fs.mkdirSync(dir,{recursive:true});let checks=0;
  const check=(value,message)=>{assert.ok(value,message);checks++};
  const click=(page,action)=>page.locator(`[data-action="${action}"]`).click();
- const snapshot=page=>page.evaluate(()=>({disk:Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='barricade-quiz-run')),session:Object.fromEntries(Object.entries(sessionStorage).filter(([k])=>k!=='barricade-quiz-consent'))}));
+ const snapshot=page=>page.evaluate(()=>({disk:Object.fromEntries(Object.entries(localStorage).filter(([k])=>!['barricade-quiz-run','barricade-quiz-seen'].includes(k))),session:Object.fromEntries(Object.entries(sessionStorage).filter(([k])=>k!=='barricade-quiz-consent'))}));
  const answer=async page=>{await page.locator('[data-quiz-option="0"]').click();await click(page,'quiz-next')};
  try{
   for(const lang of ['he','en'])for(const width of [1280,390,320])for(const functional of [true,false]){

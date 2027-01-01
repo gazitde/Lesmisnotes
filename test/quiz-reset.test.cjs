@@ -2,7 +2,7 @@
 // Actual application and privacy code, with in-memory storage only. Never touches visitor data.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),code=name=>fs.readFileSync(path.join(root,'dist',name+'.js'),'utf8');
-const RUN='barricade-quiz-run',QUIZ_CONSENT='barricade-quiz-consent';
+const RUN='barricade-quiz-run',SEEN='barricade-quiz-seen',QUIZ_CONSENT='barricade-quiz-consent';
 const expose=`window.__quizTest={render,navigate,handleQuizAction,updateQuiz,quizRoomContent,quizResetDialog,initQuiz,run:()=>quizRun,consent:()=>quizConsent,select:i=>{quizRun=Q.select(quizRun,i)},spoiler:()=>spoiler};})();`;
 function boot(language='en',{disk=new Map(),session=new Map(),functional=true}={}){
  const now=Date.now();if(functional!==undefined)disk.set('barricade-consent-v1',JSON.stringify({version:3,savedAt:now,expiresAt:now+180*86400000,functional,analytics:false,media:true}));
@@ -18,7 +18,7 @@ function boot(language='en',{disk=new Map(),session=new Map(),functional=true}={
 }
 function finish(h){h.act('quiz-start');for(let i=0;i<5;i++){h.api.select(0);h.act('quiz-submit');h.act('quiz-next')}}
 function confirm(h){h.act('quiz-delete');h.act('quiz-delete-confirm')}
-const nonQuiz=map=>[...map].filter(([key])=>![RUN,QUIZ_CONSENT].includes(key));
+const nonQuiz=map=>[...map].filter(([key])=>![RUN,SEEN,QUIZ_CONSENT].includes(key));
 for(const language of ['he','en']){
  test(`reset stays visible in setup, play and result; cancel preserves answers (${language})`,()=>{
   const h=boot(language);
@@ -40,11 +40,11 @@ for(const language of ['he','en']){
   // A prior saved round may remain on disk after remembering is turned off.
   h.disk.set(RUN,JSON.stringify(h.api.run()));
   for(const [key,value]of [['barricade-last-reading','{"kind":"chapter","key":"p1-b1-c3"}'],['barricade-completed-chapters-v1','{"completed":["p1-b1-c1"]}'],['barricade-bookmarks','["novel"]'],['barricade-listening','["stars"]'],['barricade-last-journey','{"id":"novel"}'],['unrelated-key','untouched']]){h.disk.set(key,value);h.ctx.SitePrivacy.save(key,value)}
-  const optional=h.ctx.SitePrivacy.optionalKeys.filter(key=>key!==RUN),memory=optional.map(key=>h.ctx.SitePrivacy.get(key));
+  const optional=h.ctx.SitePrivacy.optionalKeys.filter(key=>key!==RUN&&key!==SEEN),memory=optional.map(key=>h.ctx.SitePrivacy.get(key));
   for(const key of ['barricade-spoilers','barricade-after-consent','barricade-novel-consent'])h.session.set(key,'on');
   const disk=nonQuiz(h.disk),session=nonQuiz(h.session),spoilers=h.api.spoiler();
   confirm(h);assert.equal(h.api.run(),null);assert.equal(h.api.consent(),false);
-  assert.equal(h.disk.has(RUN),false);assert.equal(h.session.has(QUIZ_CONSENT),false);assert.equal(h.ctx.SitePrivacy.get(RUN),null);
+  assert.equal(h.disk.has(RUN),false);assert.equal(h.session.has(QUIZ_CONSENT),false);assert.equal(h.ctx.SitePrivacy.get(RUN),null);assert.equal(h.ctx.SitePrivacy.get(SEEN),null,'The list of questions already met goes with the quiz');
   assert.deepEqual(nonQuiz(h.disk),disk);assert.deepEqual(nonQuiz(h.session),session);assert.equal(h.api.spoiler(),spoilers);
   assert.deepEqual(optional.map(key=>h.ctx.SitePrivacy.get(key)),memory,'Other optional visit memory remains untouched');
   assert.match(h.html(),language==='en'?/Quiz reset\./:/החידון אופס/);assert.match(h.focused(),/quiz-delete"/);

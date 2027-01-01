@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const research=fs.readFileSync('dist/research.js','utf8');
 const extras=fs.readFileSync('dist/extras.js','utf8');
-const engine=fs.readFileSync('dist/quiz-engine.js','utf8');
+const engine=fs.readFileSync('dist/quiz-engine.js','utf8')+'\n;'+fs.readFileSync('dist/quiz-more.js','utf8');
 const seo=fs.readFileSync('dist/seo.js','utf8');
 const appCode=fs.readFileSync('dist/app.js','utf8');
 const privacyCode=fs.readFileSync('dist/privacy.js','utf8');
@@ -92,8 +92,8 @@ assert.ok(appCode.includes('youtube-nocookie.com/embed/'));assert.ok(appCode.inc
 assert.equal((appCode.match(/autoplay=1/g)||[]).length,1,'Only the home play button starts a video');assert.ok(/function playHomeSong\(id\)\{[\s\S]{0,400}autoplay=1/.test(appCode));
 // Additional expanded-module checks.
 const Q=ctx.QuizEngine,C=R.quiz;
-assert.equal(C.questions.length,50);tests++;
-for(const track of ['story','musical']){assert.equal(C.questions.filter(q=>q.track===track).length,25);tests++;for(const length of [5,10,25]){let run=Q.start(C,track,length);assert.equal(Q.score(run).answered,0);assert.equal(Q.score(run).correct,0);assert.equal(Q.score(run).percent,0);assert.equal(Q.next(run),run);tests+=4;for(let i=0;i<length;i++){const q=Q.question(C,run.ids[i]);run=Q.select(run,q.correctIndex);run=Q.submit(C,run);assert.equal(Q.score(run).correct,i+1);assert.equal(Q.select(run,(q.correctIndex+1)%4),run);tests+=2;run=Q.next(run)}assert.ok(run.finished);assert.equal(Q.score(run).percent,100);assert.ok(Q.valid(C,run));assert.equal(Q.normalize(C,run).finished,true);tests+=4}}
+assert.equal(C.questions.length,110);assert.equal(new Set(C.questions.map(q=>q.id)).size,110);tests+=2;
+for(const track of ['story','musical']){assert.equal(C.questions.filter(q=>q.track===track).length,track==='story'?60:50);tests++;for(const length of [5,10,25]){let run=Q.start(C,track,length);assert.equal(Q.score(run).answered,0);assert.equal(Q.score(run).correct,0);assert.equal(Q.score(run).percent,0);assert.equal(Q.next(run),run);tests+=4;for(let i=0;i<length;i++){const q=Q.question(C,run.ids[i]);run=Q.select(run,q.correctIndex);run=Q.submit(C,run);assert.equal(Q.score(run).correct,i+1);assert.equal(Q.select(run,(q.correctIndex+1)%4),run);tests+=2;run=Q.next(run)}assert.ok(run.finished);assert.equal(Q.score(run).percent,100);assert.ok(Q.valid(C,run));assert.equal(Q.normalize(C,run).finished,true);tests+=4}}
 for(const q of C.questions){assert.equal(q.options.length,4);assert.equal(new Set(q.options.map(x=>x.text.en)).size,4);assert.equal(new Set(q.options.map(x=>x.text.he)).size,4);assert.ok(q.question.en&&q.question.he&&q.explanation.en&&q.explanation.he);assert.ok(q.sources.length&&q.sources.every(s=>/^https:\/\//.test(s.url)));assert.ok(q.correctIndex>=0&&q.correctIndex<4);tests+=6}
 for(const lang of ['he','en']){const no=render(lang,'history',false).html,yes=render(lang,'history',true).html;assert.ok(!no.includes(R.history.outcome.body[lang]));assert.ok(yes.includes(R.history.outcome.body[lang]));const quiz=render(lang,'quiz',false).html;assert.ok(!quiz.includes('data-quiz-option'));assert.ok(quiz.includes('quiz-warning'));const graphNo=render(lang,'characters',false).html,graphYes=render(lang,'characters',true).html;assert.ok(graphNo.includes('class="graph-node'));assert.ok(!graphNo.includes('class="char-detail"'));assert.ok(graphYes.includes('class="graph-node'));tests+=6}
 for(const group of [R.history.timeline,R.history.contextCards,R.map.places,R.philosophy.dilemmas])for(const r of group){for(const id of r.sourceIds){assert.ok(R.sources.some(s=>s.id===id));tests++}}

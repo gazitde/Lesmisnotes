@@ -52,3 +52,5 @@ html.sw-playing { overflow: hidden; } html.sw-playing .sw-stage { position: fixe
 @media (max-height: 560px) and (orientation: landscape) { html.sw-playing .sw-box { padding-top: 40px; gap: 8px; } html.sw-playing .sw-say { min-height: 0; max-width: 46em; font-size: 1.05rem; } .sw-acts { min-height: 46px; } .sw-acts .btn { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .sw-say.is-new { animation: none; } .sw-dots li, .sw-still { transition: none; } }
 html.sw-playing .privacy-banner { display: none !important; }
+.sw-next { margin: 4px 0 0; color: #cfc3ae; }
+.sw-read .sw-more { margin-top: 18px; } .sw-more h3 { margin: 16px 0 4px; } .sw-more ul { margin: 0; padding-inline-start: 20px; }

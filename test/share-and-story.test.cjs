@@ -23,9 +23,9 @@ test('The daily door: one visitor a night, four clues each, every one tied to a 
  const D=w.DOOR_PEOPLE,N=w.DOOR_NIGHTS,real=new Set();
  for(let p=1;p<=5;p++)for(const m of fs.readFileSync(`dist/reading/part-${p}.json`,'utf8').matchAll(/"p(\d)-b(\d+)-c(\d+)"/g))real.add(m.slice(1).join('.'));
  assert.ok(real.size>=365);
- for(const [id,x] of Object.entries(D)){assert.equal(x.c.length,4,id);assert.ok(real.has(x.ref),id+' '+x.ref);for(const [he,en] of [x.n,x.r,...x.c,x.w])assert.ok(heb.test(he)&&en&&!heb.test(en),id);
+ for(const [id,x] of Object.entries(D)){assert.equal(x.c.length,4,id);for(const ref of [].concat(x.ref))assert.ok(real.has(ref),id+' '+ref);for(const [he,en] of [x.n,x.r,...x.c,x.w])assert.ok(heb.test(he)&&en&&!heb.test(en),id);
   x.c.forEach(c=>assert.ok(!c[0].includes(x.n[0])&&!c[1].includes(x.n[1]),id+' names itself'))}
- assert.equal(new Set(N.order).size,N.order.length);for(const id of [...N.order,...Object.values(N.special)])assert.ok(D[id],id);
+ assert.equal(new Set(N.order).size,N.order.length);for(const id of [...N.order,...Object.values(N.special)])assert.ok(D[id.split(':')[0]],id);
  assert.equal(w.NightDoor.nightOf(new Date(2027,0,1)),1);assert.equal(w.NightDoor.nightOf(new Date(2027,1,26)),57);
  assert.equal(w.NightDoor.visitor(57),'hugo');assert.equal(w.NightDoor.visitor(156),'enjolras');assert.equal(w.NightDoor.visitor(157),'gavroche');
  for(let n=1;n<=400;n++){const s=w.NightDoor.suspects(n),v=w.NightDoor.visitor(n);assert.equal(s.length,6);assert.equal(new Set(s).size,6);assert.ok(s.includes(v));assert.deepEqual(s,w.NightDoor.suspects(n))}
