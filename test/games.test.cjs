@@ -2,8 +2,9 @@
 // The riddle, the character game and the quiz: every guest has a true fact with a real chapter, and what is remembered stays small.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const code=n=>fs.readFileSync('dist/'+n+'.js','utf8');
-function load(){const c={console,Date,Map,Set,JSON,Math};c.window=c;vm.createContext(c);for(const f of ['research','extras','quiz-more','quiz-engine','door-data','door-more','door','which-pairs','which','sewers-data','sewers'])vm.runInContext(code(f),c);return c}
-const FIRST_NIGHTS='joly,innocente,valjean,fauchelevent,marius,gavroche|gavroche,marius,joly,cosette,enjolras,baptistine|cosette,baptistine,courfeyrac,simplice,prouvaire,gillenormand|courfeyrac,baptistine,azelma,marius,gervais,grantaire|joly,feuilly,cosette,napoleon,magloire,bishop';
+function load(){const c={console,Date,Map,Set,JSON,Math};c.window=c;vm.createContext(c);for(const f of ['research','extras','quiz-more','quiz-engine','door-data','door-more','door-scene-data','door','door-scene','which-pairs','which','sewers-data','sewers'])vm.runInContext(code(f),c);return c}
+// The order of the visitors never moves: a friend who played last week met the same guest.
+const FIRST_NIGHTS='valjean,gavroche,cosette,gervais,javert,magloire,fantine,joly,bishop,eponine,fauchelevent,enjolras';
 const c=load(),people=Object.keys(c.DOOR_PEOPLE),chapters=new Set(c.EXTRA_CONTENT.chapterCompanion.chapters.map(x=>x.id));
 test('everybody who knocks has true facts from real chapters and a reply, in both languages',()=>{
  assert.deepEqual(Object.keys(c.DOOR_MORE).sort(),people.slice().sort());
@@ -49,7 +50,7 @@ test('the riddle has sixty-two nights before anybody says the same things again,
  const D=c.NightDoor,said=n=>JSON.stringify(D.guest(n).c);assert.equal(c.DOOR_NIGHTS.order.length,62);
  const special=n=>c.DOOR_NIGHTS.special[D.dateOf(n).toISOString().slice(5,10)],seen=new Map();for(let n=1;n<=62;n++){if(special(n))continue;assert.ok(!seen.has(said(n)),'night '+n);seen.set(said(n),n)}
  for(const x of c.DOOR_NIGHTS.order){const [id,v]=x.split(':');assert.ok(c.DOOR_PEOPLE[id],id);if(v)assert.ok(c.DOOR_PEOPLE[id].again,id)}
- assert.equal([1,2,3,20,35].map(n=>D.suspects(n).join()).join('|'),FIRST_NIGHTS);
+ assert.equal([1,2,3,4,5,6,7,8,9,10,11,12].map(n=>D.visitor(n)).join(),FIRST_NIGHTS);
  for(let n=1;n<=80;n++){const s=D.suspects(n);assert.equal(new Set(s).size,6);assert.ok(s.includes(D.visitor(n)));if(n<36)assert.ok(s.every(k=>!c.DOOR_PEOPLE[k].from),'nobody new before night 36')}
  for(const p of Object.values(c.DOOR_PEOPLE))for(const g of [p,p.again].filter(Boolean)){assert.equal(g.c.length,4);for(const ref of [].concat(g.ref)){const [a,b,n]=ref.split('.');assert.ok(chapters.has(`p${a}-b${b}-c${n}`),ref)}for(const x of [...g.c,g.w]){assert.match(x[0],/[א-ת]/);assert.doesNotMatch(x[1],/[א-ת]/);assert.doesNotMatch(x.join(''),/[—–]/)}}
 });

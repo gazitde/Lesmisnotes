@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const w=global.window=global.window||{};global.document=global.document||{};
-for(const f of ['my-words','my-story','which-pairs','which','door-data','door'])require('../dist/'+f+'.js');
+for(const f of ['my-words','my-story','which-pairs','which','door-data','door-scene-data','door','door-scene'])require('../dist/'+f+'.js');
 const page=p=>fs.readFileSync('public-dist/'+p+'/index.html','utf8');
 const heb=/[֐-׿]/;
 // Pages are built by `npm run build`; without a build only the data is checked.
