@@ -5,7 +5,7 @@
 const THINGS={
  bread:[['הלחם','the loaf'],['לחם','a loaf'],['בלי הלחם השומרים נרדמו רעבים.','Without the loaf, the guards fell asleep hungry.'],236,103],
  candlestick:[['הפמוט','the candlestick'],['פמוט','a candlestick'],['בלי הפמוט היה חושך, בדיוק איפה שז׳אבר עמד.','Without the candlestick it was dark, exactly where Javert stood.'],99,236],
- bed:[['המיטה','the bed'],['מיטה','a bed'],['בלי המיטה אף אחד לא ישן, וכולם פספסו את ז׳אבר.','Without the bed nobody slept, and everybody missed Javert.'],290,177],
+ bed:[['המיטה','the bed'],['מיטה','a bed'],['בלי המיטה אף אחד לא ישן, ואף אחד לא שם לב לז׳אבר.','Without the bed nobody slept, and nobody noticed Javert.'],290,177],
  cart:[['העגלה','the cart'],['עגלה','a cart'],['בלי העגלה נשאר פתח ברוחב של מפקח אחד.','Without the cart there was a gap exactly one inspector wide.'],290,165],
  bell:[['הפעמון','the bell'],['פעמון','a bell'],['בלי הפעמון אף אחד לא שמע את ז׳אבר מגיע.','Without the bell, nobody heard Javert coming.'],220,190],
  bench:[['הספסל','the bench'],['ספסל','a bench'],['בלי הספסל כולם עמדו, ורק ז׳אבר מצא איפה לשבת.','Without the bench everybody stood, and only Javert found a seat.'],261,223],
