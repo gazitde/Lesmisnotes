@@ -193,13 +193,13 @@ html[dir=ltr] .opening-set::after { background: linear-gradient(to right, #08121
 .character-profile-top .profile-emblem:has(.profile-puppet) { align-self: end; justify-self: center; width: min(100%, 520px); height: min(74svh, 700px); flex: none; margin: 0; }
 .character-profile-top .profile-emblem:has(.profile-puppet)::before { inset: -90px 0 10px; }
 .puppet-hint { bottom: 18px !important; }
-.which-stage { background: linear-gradient(#08121ab3, #08121a59 40%, #08121ac9), url(/assets/sets/theatre.webp) 50% 80% / cover, var(--night) !important; }
+
 @media (max-width: 760px) {
   .page-top.character-profile-top.opening { min-height: calc(100svh - 128px); }
   .character-profile-top .profile-heading { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; gap: 0; padding-bottom: 20px; }
   .character-profile-top .profile-emblem:has(.profile-puppet) { width: 100%; height: min(54svh, 460px); }
   .character-profile-top .breadcrumb li:first-child, .character-profile-top .breadcrumb li:last-child { display: none; } .character-profile-top .breadcrumb li::before, .character-profile-top .breadcrumb li::after { display: none; }
-  .which-stage { background: linear-gradient(#08121ab3, #08121a59 40%, #08121ac9), url(/assets/sets/theatre-p.webp) 50% 100% / cover, var(--night) !important; }
+
 }
 
 /* ---- Below the opening: the old small labels, thin boxes and big serif numerals go ---- */
@@ -427,7 +427,7 @@ main:has(.quiz-play, .quiz-result) .quiz-page-top { position: absolute !importan
 /* the serif's kerning swallows the space after w and a */
 :is(h1, h2, h3, h4, .brand-name, .spotlight-selector b) { font-kerning: none; }
 .quiz-play .quiz-counter small { unicode-bidi: isolate; } html[lang=he] .quiz-play .quiz-counter small { direction: rtl; } .quiz-play .quiz-actions ~ p, .quiz-play p.small { color: #d5dfe5 !important; } .quiz-explanation:focus { outline: none; }
-.which-stage .which-count { display: block; width: 100%; text-align: center; } .which-stage [class*="which-option"], .which-options button { background: #12283af2 !important; }
+
 .beginnings-review-grid { align-items: start !important; }
 .home-stage .home-novel-door { width: fit-content; } .home-stage .home-novel-door .arrow { margin-inline-start: .45em; }
 main .place-map-link { display: inline-flex !important; width: auto !important; align-items: center; min-height: 48px; padding: 8px 24px !important; border-radius: 99px !important; background: #ece3d0 !important; color: #1b3042 !important; text-decoration: none !important; } main .place-map-link:hover { background: var(--night) !important; color: #fff !important; }
@@ -499,8 +499,6 @@ dialog.modal { border: 0 !important; border-radius: 24px !important; background:
  .my-story-card { align-items: flex-end; min-height: 0; padding: 236px 20px 30px; } .my-story-card .door-scene::after, html[lang=en] .my-story-card .door-scene::after { background: linear-gradient(transparent 12%, #08121ae6 46%, var(--night)); } .my-story-card .door-scene .cast-figure { top: 20px; bottom: auto; height: 236px; } .my-story-card .door-scene .prop-shelf { top: 78px; bottom: auto; inset-inline: 4%; width: 92%; max-width: 92%; } .my-story-card .door-set { height: 320px; object-fit: cover; }
  .my-song { flex-direction: column; align-items: flex-start; } .my-song img { width: 96px; height: 96px; }
 }
-.which-words .which-count { text-align: start !important; } .which-words { position: relative; } .which-words::before { content: ""; position: absolute; z-index: -1; inset: -60px -90px; background: radial-gradient(closest-side, #08121acc 55%, transparent); } .which-result { isolation: isolate; }
-@media (max-width: 860px) { .which-words .which-count { text-align: center !important; } .which-stage:has(.which-result) .which-head { display: none; } .which-stage .which-winner { height: min(36vh, 330px); } .which-stage .which-result { gap: 8px; padding-top: 0; } .which-stage .which-text { margin-bottom: 14px; font-size: 1.12rem; line-height: 1.5; } .which-words::before { inset: -20px -20px; } }
 
 /* Tonight's knock, and the two games */
 .door-call { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 64px; margin-inline: calc(50% - 50vw); padding: 7px max(20px, calc(50vw - 620px)); background: linear-gradient(90deg, #4a3320, #6b4a2b 50%, #4a3320); color: #fff4e0; text-decoration: none; }

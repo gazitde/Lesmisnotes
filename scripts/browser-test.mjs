@@ -19,6 +19,7 @@ try{
   await run(['scripts/browser-piece-israel-stage.cjs']);
   await run(['scripts/browser-sewers.cjs']);
   await run(['scripts/browser-games.cjs']);
+  await run(['scripts/browser-which-stage.cjs']);
   await run(['scripts/browser-replay.cjs']);
   await run(['scripts/browser-hebrew-edition.cjs']);
   await run(['scripts/browser-source-navigation.cjs']);

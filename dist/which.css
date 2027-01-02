@@ -1,0 +1,107 @@
+/* Which character are you? One street at night, drawn by which.js. Loaded on this page only. */
+.which-stage { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: max(620px, calc(100svh - 92px)); color: var(--cream); background: #07121b; }
+.which-sky { position: absolute; z-index: -2; inset: 0; background: url(/assets/sets/night.webp) 50% 78% / cover; }
+.which-stage::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(60% 34% at 50% 92%, #ffc4724d, transparent 72%), linear-gradient(#050d15e0, #050d15a8 30%, #050d1540 52%, #050d1559 74%, #050d15b0); }
+.which-stage::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 60%; opacity: 0; background: radial-gradient(70% 90% at 50% 100%, var(--c), transparent 75%); transition: opacity 1.2s; }
+.which-stage.is-done::after { opacity: .55; }
+.which-stage .breadcrumb { padding-top: 10px; } .which-stage .breadcrumb :is(a, span, li) { color: #c3d2dc; }
+.which-head { text-align: center; } .which-head h1 { margin: 0; color: #ffd9ae; font: 700 clamp(1.25rem, 2vw, 1.7rem)/1.2 LesMisSerif, Georgia, serif; letter-spacing: -.01em; } .which-head p { max-width: none; margin: 4px 0 0; color: #dbe5eb; }
+html[lang=he] .which-page :is(h1, h2) { font-family: LesMisHebrew, Arial, sans-serif; } .which-page h2:focus { outline: 0; }
+.which-stage:not(.is-first) .which-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The crowd. --s is how close somebody stands: it sets the size and, as on a real street, how low the feet are. */
+.which-row { --tall: 62cqh; --front: 7; --far: 42; position: absolute; z-index: 0; inset: 0; margin: 0; padding: 0; list-style: none; container-type: size; pointer-events: none; }
+.which-row li { --u: min(1cqw, 1.45cqh); --n: 0; position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; transform: translate3d(calc(-50% + var(--x) * var(--u)), calc((var(--far) - (var(--far) - var(--front)) * var(--s)) * -1cqh), 0) scale(var(--s)); transition: transform 1.15s cubic-bezier(.35, .1, .3, 1); will-change: transform; }
+.which-row.is-set li, .which-row.is-set img { transition: none; }
+.which-row li > span { display: grid; transform-origin: 50% 100%; animation: which-breathe 5.2s calc(var(--i) * -1.37s) ease-in-out infinite alternate; }
+.which-row img { grid-area: 1 / 1; display: block; height: var(--tall); width: auto; max-width: none; }
+.which-row .is-dim { filter: brightness(.3) saturate(.7); }
+.which-row .is-lit { opacity: max(var(--f), var(--n)); transition: opacity .7s; }
+.which-row li.is-walking > span { animation: which-walk 1.15s ease-in-out; } .which-row li.is-says > span { animation: which-nod .9s .15s ease-in-out both; } .which-row li.is-hop > span { animation: which-hop .5s ease-out; }
+.is-first .which-row .is-lit { animation: which-sweep 11s calc(1.2s + var(--i) * .42s) ease-in-out infinite; }
+.is-away .which-row * { animation-play-state: paused; }
+@keyframes which-breathe { from { transform: rotate(-.9deg); } to { transform: rotate(.9deg); } }
+@keyframes which-walk { 0%, 100% { transform: none; } 20% { transform: translateY(-2.5%) rotate(-2.2deg); } 40% { transform: none; } 60% { transform: translateY(-2.5%) rotate(2.2deg); } 80% { transform: none; } }
+@keyframes which-nod { 0%, 100% { transform: none; } 30% { transform: translateY(-4%); } 55% { transform: scaleY(.97); } 75% { transform: translateY(-1.5%); } }
+@keyframes which-hop { 40% { transform: translateY(-9%); } 75% { transform: scaleY(.94); } }
+@keyframes which-sweep { 0%, 20%, 100% { opacity: .1; } 9% { opacity: .95; } }
+
+/* The words: the question in the sky, the answers at the player's feet, the street between them. */
+#which-room { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; width: min(100%, 1240px); margin-inline: auto; padding: 0 20px 22px; }
+.which-moment { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.which-bar { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; }
+.which-count { margin: 0; color: #ffd9ae; font-weight: 700; }
+.which-dots { display: flex; gap: 6px; } .which-dots i { width: 7px; height: 7px; border-radius: 50%; background: #ffffff3d; } .which-dots .is-on { background: #ffc46b; } .which-dots .is-now { background: #fff; transform: scale(1.35); }
+.which-pocket { width: 42px; } .which-pocket .which-thing { width: 42px; animation: which-drop .6s .2s both; }
+.which-back { min-height: 44px; padding: 4px 10px; border: 0; background: none; color: #ffd9ae; font: inherit; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.which-stage h2 { margin: 0; color: #fff; text-wrap: balance; letter-spacing: -.015em; transition: opacity .4s; }
+.which-moment h2 { max-width: 24em; font: 700 clamp(1.62rem, 3.1vw, 2.7rem)/1.22 LesMisSerif, Georgia, serif; animation: which-in .5s both; }
+.which-moment h2 span { display: block; } .which-then { margin-bottom: 8px; color: #ffe3bd; font-size: .74em; font-weight: 600; line-height: 1.34; }
+.which-said { min-height: 0; } .which-says { margin: 12px 0 2px; max-width: 24ch; color: #ffd28a; font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.3; text-wrap: balance; text-shadow: 0 2px 14px #000c; animation: which-say .5s .25s both; }
+.which-next { min-height: 44px; padding: 4px 22px; border: 1px solid #ffd28a88; border-radius: 99px; background: #0a1822a8; color: #ffe3bd; font: inherit; cursor: pointer; animation: which-in .4s .7s both; } .which-next:hover { background: #ffe3bd; color: #172b3b; }
+.is-said h2 { opacity: .5; font-size: 1.15rem; } .is-said .which-then { display: none; }
+@keyframes which-in { from { opacity: 0; transform: translateY(8px); } } @keyframes which-say { from { opacity: 0; transform: translateY(14px) scale(.96); } } @keyframes which-drop { from { opacity: 0; transform: translateY(-60px) scale(2); } }
+
+.which-answers { display: grid; gap: 8px; width: 100%; max-width: 760px; margin-top: auto; }
+.which-answers button { position: relative; min-height: 50px; padding: 9px 18px; border: 0; border-radius: 12px; background: #0a1822e6; box-shadow: inset 0 0 0 1px #ffd9a03d, 0 6px 18px #0007; color: #fff4e0; font: inherit; font-size: 1.06rem; line-height: 1.3; cursor: pointer; transition: transform .25s, opacity .45s, background .2s, color .2s; animation: which-rise .45s both; }
+.which-answers button:nth-child(2) { animation-delay: .06s; } .which-answers button:nth-child(3) { animation-delay: .12s; } .which-answers button:nth-child(4) { animation-delay: .18s; }
+.which-answers button:hover, .which-answers .is-chosen { background: #ffe9c6; color: #172b3b; } .which-answers button:active { transform: scale(.97); } .which-answers button:focus-visible, .which-stage :is(.which-back, .which-next, .which-empty):focus-visible { outline: 3px solid #ffd9a0; outline-offset: 3px; }
+.is-said .which-answers button:not(.is-chosen) { opacity: 0; transform: translateY(20px); animation: none; }
+@keyframes which-rise { from { opacity: 0; transform: translateY(26px); } }
+@media (min-width: 761px) { .is-tell .which-answers { grid-template-columns: 1fr 1fr; gap: 12px; } .is-tell .which-answers button { min-height: 64px; } }
+/* One way or the other: two halves of the street. */
+.is-two .which-answers { grid-template-columns: 1fr 1fr; gap: 10px; } .is-two .which-answers button { min-height: 116px; padding: 14px; border-radius: 18px; font-size: 1.16rem; font-weight: 700; }
+/* Things on the cobbles. */
+.which-thing { display: block; aspect-ratio: 1; background: url(/assets/set/which-things.webp) 0 0 / 400% 300% no-repeat; }
+.is-note { background-position: 0 0; } .is-candle { background-position: 33.333% 0; } .is-key { background-position: 66.667% 0; } .is-whistle { background-position: 100% 0; } .is-letters { background-position: 0 50%; } .is-loaf { background-position: 33.333% 50%; } .is-mirror { background-position: 66.667% 50%; } .is-compass { background-position: 100% 50%; } .is-portrait { background-position: 0 100%; } .is-teapot { background-position: 33.333% 100%; } .is-chest { background-position: 66.667% 100%; } .is-clock { background-position: 100% 100%; }
+.is-pick .which-answers, .is-beside .which-answers { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+.is-pick .which-answers button, .is-beside .which-answers button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; align-self: stretch; gap: 6px; padding: 0 2px 4px; background: none; box-shadow: none; }
+.is-pick .which-answers button > span, .is-beside .which-answers button > span { padding: 5px 9px; border-radius: 10px; background: #0a1822e0; font-size: .96rem; line-height: 1.25; }
+.is-pick .which-answers button:hover > span, .is-pick .which-answers .is-chosen > span, .is-beside .which-answers button:hover > span, .is-beside .which-answers .is-chosen > span { background: #ffe9c6; color: #172b3b; }
+.is-pick .which-thing { width: min(100%, 128px); filter: drop-shadow(0 9px 7px #000a); transition: transform .3s; } .is-pick button:is(:hover, .is-chosen) .which-thing { transform: translateY(-10px) scale(1.08); }
+.is-pick.is-said .is-chosen .which-thing { transform: translateY(-26px) scale(1.25); }
+/* Four people on the street. */
+.is-beside .which-answers img { height: clamp(128px, 21svh, 200px); width: auto; max-width: none; margin-inline: -12px; filter: drop-shadow(0 8px 6px #0009); transition: transform .35s; transform-origin: 50% 100%; } .is-beside button:is(:hover, .is-chosen) img { transform: scale(1.07); } .is-beside.is-said .is-chosen img { transform: scale(1.22); }
+/* A message that has not been sent: one line does not go. */
+.is-unsaid .which-answers { max-width: 430px; gap: 6px; justify-items: start; } .is-unsaid .which-answers button, .which-sent { width: fit-content; max-width: 94%; min-height: 44px; margin: 0; padding: 9px 16px; border-radius: 18px; border-end-start-radius: 4px; background: #1d5c4d; box-shadow: 0 4px 14px #0007; color: #fff; font-size: 1.04rem; line-height: 1.3; text-align: start; }
+.which-sent { min-height: 0; background: #1d5c4d; transition: transform .5s .35s, opacity .5s .35s; }
+.is-unsaid .which-answers button:hover { background: #ffe9c6; color: #172b3b; }
+.is-unsaid .which-answers .is-chosen { background: #0a1822e6; color: #c9d5dd; text-decoration: line-through; text-decoration-color: #ff8d86; text-decoration-thickness: 2px; } .is-unsaid.is-said :is(.which-answers button:not(.is-chosen), .which-sent) { opacity: 0; transform: translateY(-34px); transition: transform .5s .35s, opacity .5s .35s; }
+
+/* The last picture. */
+.which-result { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.which-words { max-width: 680px; } .which-words .which-count { font-size: 1.1rem; animation: which-in .5s both; }
+.which-words h2 { font: 700 clamp(2.5rem, 5vw, 4.4rem)/1.08 LesMisSerif, Georgia, serif; animation: which-in .6s .25s both; } .which-duo .which-words h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
+.which-stage :is(.which-line, .which-text) { margin: 10px 0 0; font-size: clamp(1.14rem, 1.7vw, 1.4rem); line-height: 1.42; text-wrap: pretty; text-shadow: 0 1px 10px #000c; animation: which-in .6s .95s both; } .which-line { color: #ffd9a0; font-weight: 600; }
+.which-send { width: 100%; max-width: 620px; margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; animation: which-in .6s 1.3s both; }
+.which-send .share-bar { flex: 1 1 100%; justify-content: center; } .which-send .share-bar > b { text-align: center; } .which-send .share-more { background: #0a1822b0; } .which-send .share-bar { gap: 8px; } .which-try { flex: 1 1 100%; margin: 0; font-size: 1.12rem; line-height: 1.35; text-shadow: 0 1px 8px #000; } .which-try b { color: #ffd28a; }
+.which-send .btn { border-radius: 99px; } .which-send .btn.secondary { background: #0a1822b0; color: #fff; border: 1px solid #ffffff66; }
+.which-empty { --at: calc(var(--gap, 25) * min(1vw, 1.3svh)); position: absolute; z-index: 1; left: calc(50% + var(--at)); bottom: 24%; width: min(34vw, 220px); height: 43%; margin: 0; padding: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; border: 0; background: none; color: #fff4e0; font: inherit; cursor: pointer; animation: which-in .8s 1.1s both; }
+.which-empty::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#ffe9c466, #ffe9c429); -webkit-mask: url(/assets/cast/marius-s.webp) 50% 100% / auto 100% no-repeat; mask: url(/assets/cast/marius-s.webp) 50% 100% / auto 100% no-repeat; } p.which-empty { cursor: default; }
+.which-empty b { position: absolute; top: 14%; font: 700 3.4rem/1 LesMisSerif, Georgia, serif; color: #ffe3bd; } .which-empty span { position: absolute; bottom: calc(100% + 6px); width: max-content; max-width: 46vw; padding: 4px 12px; border-radius: 99px; background: #0a1822d9; box-shadow: inset 0 0 0 1px #ffd9a066; font-size: .96rem; line-height: 1.3; }
+.is-trying .which-empty::before, .is-trying .which-empty b { opacity: 0; }
+
+#which-more { background: #0b1a25; color: var(--cream); } .which-more { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 48px; align-items: start; padding-block: 34px; } .which-more h2 { margin: 0; color: #fff; font: 700 1.7rem/1.2 LesMisSerif, Georgia, serif; } .which-more .which-text { margin: 8px 0 12px; font-size: 1.16rem; line-height: 1.6; max-width: 46ch; } .which-more .which-line { margin: 0 0 12px; } .which-pairs { margin: 0 0 6px; color: #dbe5eb; }
+.which-meets { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 14px; } .which-meets .text-link { color: #ffd9ae; }
+.which-about { padding-top: 34px; } .which-names { display: flex; flex-wrap: wrap; gap: 4px 20px; } .which-names a { display: inline-flex; align-items: center; min-height: 44px; color: #0b2c56; } .which-about h2 { color: #0b2c56; }
+
+@media (min-width: 861px) {
+  .which-words { align-self: flex-start; width: 46%; text-align: start; padding-top: 6vh; } .which-send { align-self: flex-start; width: 46%; margin: 22px 0 auto; justify-content: flex-start; text-align: start; } .which-send .share-bar { justify-content: flex-start; } .which-send .share-bar > b { text-align: start; }
+  .is-done .which-row { --tall: 64cqh; --front: 7; left: 46%; } html[dir=rtl] .is-done .which-row { left: 0; right: 46%; } .which-empty { --at: calc(var(--gap, 15) * min(.54vw, 1.31svh)); left: calc(73% + var(--at)); bottom: 8%; height: 60%; width: 260px; } html[dir=rtl] .which-empty { left: calc(27% + var(--at)); }
+  .which-words::before { content: ""; position: absolute; z-index: -1; inset: -60px -120px -190px; background: radial-gradient(closest-side, #050d15d9 45%, transparent); } .which-words { position: relative; }
+}
+@media (max-width: 860px) {
+  .which-stage { min-height: max(510px, calc(100svh - 128px)); } .which-sky { background: url(/assets/sets/night-p.webp) 50% 100% / cover; }
+  .which-row { --tall: 50cqh; --front: 14; --far: 46; } #which-room { padding: 0 12px 12px; } .is-done .which-row { --tall: 51cqh; --front: 18.5; }
+  .which-stage .breadcrumb { padding-top: 0; } .which-more { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
+  .which-stage:is(.is-done) .breadcrumb { display: none; } .which-words { padding-top: 10px; }
+}
+/* A phone with little height: the street moves up, and the words give way. */
+@media (max-width: 860px) and (max-height: 740px) {
+  .which-head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .which-bar { min-height: 44px; } .which-moment h2 { font-size: 1.42rem; } .which-stage .which-head p { margin: 0; font-size: .98rem; }
+  .which-row { --tall: 45cqh; --front: 21; --far: 55; } .which-answers { gap: 6px; } .which-answers button { min-height: 44px; padding-block: 6px; } .is-two .which-answers button { min-height: 92px; } .is-unsaid .which-answers button, .which-sent { padding-block: 6px; } .is-beside .which-answers img { height: 108px; } .is-pick .which-thing { width: min(100%, 78px); }
+  .is-done .which-row { --tall: 48cqh; --front: 22; --far: 50; } .which-words { padding-top: 2px; } .which-words h2 { font-size: 2.1rem; } .which-duo .which-words h2 { font-size: 1.7rem; } .which-stage :is(.which-line, .which-text) { margin-top: 4px; font-size: 1.06rem; line-height: 1.34; } .which-empty { bottom: 27%; height: 40%; } .which-empty span { bottom: auto; top: 56%; max-width: 38vw; } .which-send { gap: 2px 12px; }
+}
+@media (max-width: 480px) { .which-send .share-bar :is(a, button) { padding-inline: 10px; gap: 7px; font-size: .96rem; } .is-pick .which-answers, .is-beside .which-answers { gap: 2px; } .is-pick .which-answers button > span, .is-beside .which-answers button > span { padding: 4px 5px; font-size: .9rem; line-height: 1.2; } }
+@media (prefers-reduced-motion: reduce) { .which-page *, .which-page *::before, .which-page *::after { animation: none !important; transition: none !important; } }
+html[data-contrast] .which-stage::before { background: #050d15c7; } html[data-contrast] .which-answers button { background: #000; }

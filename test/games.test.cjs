@@ -2,7 +2,7 @@
 // The riddle, the character game and the quiz: every guest has a true fact with a real chapter, and what is remembered stays small.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const code=n=>fs.readFileSync('dist/'+n+'.js','utf8');
-function load(){const c={console,Date,Map,Set,JSON,Math};c.window=c;vm.createContext(c);for(const f of ['research','extras','quiz-more','quiz-engine','door-data','door-more','door','which-pairs','which','sewers-data','sewers'])vm.runInContext(code(f),c);return c}
+function load(){const c={console,Date,Map,Set,JSON,Math};c.window=c;vm.createContext(c);for(const f of ['research','extras','quiz-more','quiz-engine','door-data','door-more','door','which-pairs','which-data','which','sewers-data','sewers'])vm.runInContext(code(f),c);return c}
 const FIRST_NIGHTS='joly,innocente,valjean,fauchelevent,marius,gavroche|gavroche,marius,joly,cosette,enjolras,baptistine|cosette,baptistine,courfeyrac,simplice,prouvaire,gillenormand|courfeyrac,baptistine,azelma,marius,gervais,grantaire|joly,feuilly,cosette,napoleon,magloire,bishop';
 const c=load(),people=Object.keys(c.DOOR_PEOPLE),chapters=new Set(c.EXTRA_CONTENT.chapterCompanion.chapters.map(x=>x.id));
 test('everybody who knocks has true facts from real chapters and a reply, in both languages',()=>{
@@ -18,12 +18,12 @@ test('tonight says what tomorrow sounds like, without a name, and knows when ton
  const night=Math.max(1,n),t=c.NightDoor.tonight('en',()=>JSON.stringify({last:night,streak:4,best:4,done:{[night]:2},book:['valjean','nobody','valjean']}));assert.equal(t.done,true);assert.equal(t.streak,4);
  assert.equal(c.NightDoor.tonight('en',()=>'broken').done,false);
 });
-test('a character answers every question but the last, in all three sets, and nobody speaks for an answer that is not theirs',()=>{
- const W=c.WhichCharacter;assert.equal(W.sets.length,3);assert.equal(W.says.length,3);
- W.sets.forEach((Q,v)=>{const says=W.says[v];assert.equal(Q.length,8);assert.equal(says.length,7);
-  Q.forEach((q,s)=>{assert.ok(q.q.every(Boolean));assert.equal(q.a.length,W.sets[0][s].a.length);q.a.forEach((a,k)=>{assert.match(a[0],/[א-ת]/);assert.doesNotMatch(a[1],/[א-ת]/);assert.doesNotMatch(a[0]+a[1],/[—–]/);assert.equal(JSON.stringify(a[2]),JSON.stringify(W.sets[0][s].a[k][2]),`${v}/${s}/${k} weighs the same as in the first set`)})});
-  says.forEach((row,i)=>{assert.equal(row.length,Q[i].a.length);row.forEach((x,k)=>{assert.ok(Q[i].a[k][2][x[0]]>0,`${v}/${i}/${k} ${x[0]}`);assert.match(x[1],/[א-ת]/);assert.doesNotMatch(x[2],/[א-ת]/)})})});
- const texts=W.sets.flatMap(Q=>Q.map(q=>q.q[0]));assert.equal(new Set(texts).size,24);
+test('somebody answers every answer, in all three sets, and nobody speaks for an answer that is not theirs',()=>{
+ const W=c.WhichCharacter;assert.equal(W.sets.length,3);
+ W.sets.forEach((Q,v)=>{assert.equal(Q.length,8);
+  Q.forEach((q,s)=>{assert.ok(q.q.every(Boolean));assert.equal(q.a.length,W.sets[0][s].a.length);q.a.forEach((a,k)=>{assert.match(a[0],/[א-ת]/);assert.doesNotMatch(a[1],/[א-ת]/);assert.doesNotMatch(JSON.stringify(a),/[—–]/);assert.equal(JSON.stringify(a[2]),JSON.stringify(W.sets[0][s].a[k][2]),`${v}/${s}/${k} weighs the same as in the first set`);
+   const [who,he,en]=a[3].say;assert.ok(a[2][who]>0,`${v}/${s}/${k} ${who}`);assert.match(he,/[א-ת]/);assert.doesNotMatch(en,/[א-ת]/)})})});
+ const texts=W.sets.flatMap(Q=>Q.map(q=>q.q[0]));assert.equal(new Set(texts).size,24);const says=W.sets.flatMap(Q=>Q.flatMap(q=>q.a.map(a=>a[3].say[1])));assert.equal(new Set(says).size,says.length,'No reply is used twice');
 });
 test('the character game brings three rounds with nothing repeated, and the first one is always the same',()=>{
  const W=c.WhichCharacter;for(let v=0;v<60;v++){const m={n:0,q:{}},met=new Set();assert.equal(W.deal(m).map(x=>x.v).join(''),'00000000');
