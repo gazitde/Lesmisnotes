@@ -6,7 +6,7 @@ for(const lang of ['he','en'])for(const width of [1280,390,320]){
  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],outside=[];
  page.on('pageerror',e=>errors.push(e.message));await context.route('**/*',r=>{if(new URL(r.request().url()).origin===new URL(base).origin)return r.continue();outside.push(r.request().url());return r.abort()});
  await page.goto(base+'/'+lang+'/novel-journey/');
- const root=page.locator('.reader-start .reader-hebrew-edition');check(await root.isVisible(),'Root reading entry is visible');
+ const root=page.locator('.shelf-below .reader-hebrew-edition');check(await root.isVisible(),'Root reading entry is visible');
  for(const id of ['43076','43194','43193'])check(await root.locator('a[href="https://benyehuda.org/read/'+id+'"]').isVisible(),'Verified Hebrew volume or contents link is visible');
  check((await root.textContent()).includes(lang==='he'?'מקוצר':'abridged'),'Abridgment caveat is visible');
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Root fits viewport');
@@ -20,4 +20,4 @@ for(const lang of ['he','en'])for(const width of [1280,390,320]){
  if(width===390)await choice.screenshot({path:path.join(dir,'hebrew-edition-chapter-'+lang+'.png')});
  check(!outside.some(u=>u.includes('benyehuda.org')),'No Hebrew-provider request before choosing an external link');check(errors.length===0,'No runtime errors');await context.close();
 }
-const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();for(const lang of ['he','en']){await page.goto(base+'/'+lang+'/novel-journey/');check(await page.locator('.reader-start a[href="https://benyehuda.org/read/43076"]').isVisible(),'No-JS reader has direct Hebrew link')}await context.close();await browser.close();console.log('Hebrew reading edition: '+checks+' browser checks passed.');})().catch(error=>{console.error(error);process.exit(1)});
+const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();for(const lang of ['he','en']){await page.goto(base+'/'+lang+'/novel-journey/');check(await page.locator('.shelf-below a[href="https://benyehuda.org/read/43076"]').isVisible(),'No-JS reader has direct Hebrew link')}await context.close();await browser.close();console.log('Hebrew reading edition: '+checks+' browser checks passed.');})().catch(error=>{console.error(error);process.exit(1)});
