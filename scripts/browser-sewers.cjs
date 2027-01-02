@@ -1,11 +1,11 @@
 // The whole journey through the sewers, quickly: by finger and by keyboard, and with everything held still. Then the hands-on
-// moments at their real pace: walking, covering the flame, the mud, going on without light. And the readable way when there is no WebGL.
+// moments at their real pace: walking, covering the flame, the mud, going on without light. Once without WebGL, where the same journey is drawn in the plain way.
 'use strict';
 const {chromium}=require('playwright');const base=process.env.SEARCH_TEST_URL||'http://localhost:8873';let checks=0,browser;
 const check=(ok,label)=>{if(!ok)throw new Error(label);checks++};
 const SEEN='barricade-sewers-seen',PLACE='barricade-sewers';
-async function visit({lang='he',width=390,height=844,keys=false,calm=false,place=0,memo=null}={}){
- const ctx=await browser.newContext({viewport:{width,height},hasTouch:!keys&&width<700,reducedMotion:calm?'reduce':'no-preference'}),page=await ctx.newPage(),errors=[];await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin||/^(data|blob):/.test(r.request().url())?r.continue():r.abort());page.on('pageerror',e=>errors.push(e.message));
+async function visit({lang='he',width=390,height=844,keys=false,calm=false,place=0,memo=null,plain=false}={}){
+ const ctx=await browser.newContext({viewport:{width,height},hasTouch:!keys&&width<700,reducedMotion:calm?'reduce':'no-preference'}),page=await ctx.newPage(),errors=[];await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin||/^(data|blob):/.test(r.request().url())?r.continue():r.abort());page.on('pageerror',e=>errors.push(e.message));if(plain)await page.addInitScript(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return /webgl/.test(k)?null:g.call(this,k,...a)}});
  await page.goto(`${base}/${lang}/sewers/`);await page.waitForFunction(()=>window.Sewers?._s());
  if(await page.locator('.privacy-banner button').count()){await page.locator('.privacy-banner button').first().click();await page.waitForTimeout(300)}
  if(place||memo){await page.evaluate(([a,b,p,m])=>{if(p)SitePrivacy.save(b,String(p));if(m)SitePrivacy.save(a,JSON.stringify(m))},[SEEN,PLACE,place,memo]);await page.reload();await page.waitForFunction(()=>window.Sewers?._s())}
@@ -17,12 +17,12 @@ async function visit({lang='he',width=390,height=844,keys=false,calm=false,place
 // On an opening that is not the way, he comes back; a test that wants to get through asks the page which one is.
 const pick=()=>{const S=Sewers._s(),c=S.plan?.[S.step]?.c,ids=S.spots.filter(q=>!q.el.disabled).map(q=>q.id),right=S.hand?'b':c&&Sewers.corners[c][3];return ids.find(i=>i==='x')||S.spots.find(q=>q.kind!=='way'&&!q.el.disabled)?.id||(ids.includes(right)?right:ids.find(i=>i==='right'||i==='down')||ids[0])};
 (async()=>{browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
- for(const [lang,width,keys,calm] of [['he',390,false,false],['en',390,true,false],['he',1905,true,true]]){
-  const {ctx,page,errors,now}=await visit({lang,width,height:width>700?950:844,keys,calm});
+ for(const [lang,width,keys,calm,plain] of [['he',390,false,false],['en',390,true,false],['he',1905,true,true],['he',500,false,false,true]]){
+  const {ctx,page,errors,now}=await visit({lang,width,height:width>700?950:844,keys,calm,plain});
   check(await page.locator('.sw-spoil').isVisible(),'Spoiler warning at the door');check(await page.locator(`.sw-spoil a[href="/${lang}/door/"]`).isVisible(),'And somewhere else to go');check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Door fits');
   await page.evaluate(()=>{window.Sewers._s().fast=true});if(keys){await page.focus('.sw-start');await page.keyboard.press('Enter')}else await page.locator('.sw-start').click();
   await page.waitForTimeout(300);
-  if(await page.locator('.sw-stage').getAttribute('data-state')!=='play'){check(await page.locator('.sw-read details').getAttribute('open')!==null,'Without WebGL the readable journey opens');await ctx.close();continue}
+  check(await page.locator('.sw-stage').getAttribute('data-state')==='play','The journey begins, with WebGL or without');check(await page.locator('.sw-read details').getAttribute('open')===null,'And nobody is shown the ending');if(plain)check(await page.evaluate(()=>!!Sewers._s().R.flat),'Drawn the plain way');
   check(await page.evaluate(()=>document.querySelector('.site-footer, footer').inert),'The page behind is out of reach');
   if(keys)await page.evaluate(()=>{Sewers._s().key=true});
   const seen=new Set(),dots=new Set(),sets=new Set(),until=Date.now()+240000;let named=true;

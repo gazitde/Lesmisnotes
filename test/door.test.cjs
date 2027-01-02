@@ -28,3 +28,30 @@ test('a first evening has more than one door, and a night that was lost can be o
  for(const n of D.EARLY){assert.equal(D.suspects(n).length,6);assert.ok(D.suspects(n).includes(D.visitor(n)))}
  if(now()>1)assert.ok(D.missed({done:{1:9},book:[]}).includes(1));
 });
+test('nobody comes twice within a week, and sixty-two nights pass before anything comes back',()=>{
+ const key=n=>{const c=D.call(n);return c.id+c.visit};
+ for(let n=-2;n<=366*12;n++)for(let d=1;d<7;d++)assert.notEqual(D.visitor(n),D.visitor(n+d),`nights ${n} and ${n+d}: ${D.visitor(n)}`);
+ const seen=new Set();let first=0;for(let n=1;!first;n++){if(seen.has(key(n)))first=n;seen.add(key(n))}assert.ok(first>=63,'first repeat: '+first);
+ assert.equal([1,2].map(D.visitor).join(),'valjean,gavroche','Nights already played stay');assert.notEqual(D.visitor(0),'valjean');assert.ok(D.EARLY.every(n=>P[D.visitor(n)]));
+});
+test('every guest can be asked one of two or three questions, and each has an answer of its own',()=>{
+ const A=c.DOOR_ASK,Q=c.DOOR_QUESTIONS,sets=Object.keys(P).flatMap(k=>P[k].again?[k,k+':2']:[k]);assert.deepEqual(Object.keys(A).sort(),sets.slice().sort());
+ for(const q of Object.values(Q)){both(q);assert.match(q[0],/\?$/);assert.match(q[1],/\?$/)}
+ const order=Array.from({length:62},(_,i)=>i+1).concat(57,156,157);for(const n of order){const l=D.asks(n),g=D.guest(n);assert.ok(l.length===2||l.length===3,'night '+n);assert.equal(new Set(l.map(x=>x.k)).size,l.length);assert.equal(new Set(l.map(x=>x.line[0])).size,l.length);
+  for(const x of l){assert.ok(Q[x.k],x.k);both(x.line);assert.ok(!x.line[0].includes(P[g.id].n[0])&&!x.line[1].includes(P[g.id].n[1]),'night '+n+' names itself');assert.ok(!g.c.filter(y=>y!==g.c[2]).some(y=>y[0]===x.line[0]),'night '+n+': nothing is said twice')}
+  assert.ok(l.some(x=>x.line===g.c[2]),'night '+n)}
+});
+test('a wrong name brings a sideways clue first, and only the second brings the plain one',()=>{
+ for(let n=1;n<=62;n++){const g=D.guest(n),s=()=>({night:n,acts:[],spent:[],heard:[],wrong:[],ask:null,free:null}),a=s();D.volunteer(a);let l=D.clues(a);assert.equal(l.length,2);assert.equal(l[1].line,g.c[1],'night '+n);
+  const b=s();b.acts.push('listen');b.heard.push('listen');D.volunteer(b);l=D.clues(b);assert.equal(l.length,3);assert.ok(l[2].line&&l[2].line!==g.c[3]&&l[2].line!==g.c[1],'night '+n);assert.equal(l.at(-1).label.length,2)}
+});
+test('whoever comes back has a new word for the table',()=>{for(const k of Object.keys(P))if(P[k].again){both(R[k].say2);assert.notEqual(R[k].say2[0],R[k].say[0],k)}else assert.ok(!R[k].say2,k)});
+test('the stage cannot be scrolled aside, and no press brings a part of it into view on its own',()=>{
+ const js=fs.readFileSync('dist/door-scene.js','utf8'),css=fs.readFileSync('dist/door.css','utf8');for(const f of js.matchAll(/\.focus\(([^)]*)\)/g))assert.equal(f[1],'{preventScroll:true}');assert.match(css,/\.dr-stage \{[^}]*overflow: hidden; overflow: clip;/);assert.match(js,/addEventListener\('scroll',steady\)/);
+ assert.match(css,/\.dr-guest \{[^}]*filter: grayscale\(1\) brightness\(\.05\)/,'An unlit shape has no colour');
+});
+test('clearing starts with this game alone, and the rest stays one button further',()=>{
+ c.SiteMemory={line:w=>`<p>${w} <button data-action="privacy-erase-open">x</button></p>`};const html=D.page({lang:'en'});assert.match(html,/data-door-memory="ask"/);assert.ok(!/privacy-erase-open/.test(html));delete c.SiteMemory;
+ let kept='{"done":{"1":1}}',cleared=0;D.use({load:()=>kept,save:v=>{kept=v},clear:()=>{kept=null;cleared++}});D.clear();assert.equal(cleared,1);assert.equal(Object.keys(D.saved().done).length,0);D.use({});
+ assert.match(fs.readFileSync('dist/app.js','utf8'),/if\(eraseFromPanel\)document\.getElementById\('privacy-dialog'\)\.showModal\(\)/,'Cancelling goes back to where the question was asked');
+});

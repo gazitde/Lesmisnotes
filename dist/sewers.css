@@ -1,6 +1,6 @@
 /* In the sewers of Paris */
 .sewers-page { background: #05090c; color: var(--cream); }
-.sw-stage { position: relative; height: max(560px, calc(100svh - 87px)); overflow: hidden; background: #05090c; isolation: isolate; }
+.sw-stage { position: relative; height: max(560px, calc(100svh - 87px)); overflow: hidden; overflow: clip; background: #05090c; isolation: isolate; }
 .sw-canvas, .sw-still { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sw-still { object-fit: cover; object-position: 50% 40%; transition: opacity .6s; } .sw-canvas { z-index: 0; touch-action: none; cursor: crosshair; } .sw-stage[data-state=door] .sw-canvas { touch-action: pan-y; } html.sw-playing .sw-stage { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .sw-stage:not([data-state=door]) .sw-still { opacity: 0; pointer-events: none; } .sw-stage[data-state=door]:not([data-live]) .sw-canvas { visibility: hidden; } .sw-stage[data-live] .sw-still { opacity: 0; }
@@ -66,3 +66,4 @@ html.sw-playing .privacy-banner { display: none !important; }
 .sw-read .sw-more { margin-top: 18px; } .sw-more h3 { margin: 16px 0 4px; } .sw-more ul { margin: 0; padding-inline-start: 20px; }
 .sw-stage[data-state=end] .sw-canvas { transform: translateY(-15%); } @media (max-width: 760px) { .sw-stage[data-state=end] .sw-canvas { transform: translateY(-27%); } }
 html[data-contrast] .sw-spot, html[data-contrast] .sw-lift { border: 0 !important; background: none !important; } html[data-contrast] .sw-spot i { border-color: #fff; } html[data-contrast] .sw-spot.is-way i { opacity: max(.6, calc(.10 + .80 * var(--lit))); }
+.sw-sorry { width: 100%; margin-top: 12px; } .sw-sorry p { margin: 0 0 10px; color: #ffe6c4; font-size: 1.08rem; font-weight: 600; line-height: 1.5; } .sw-sorry .btn { min-height: 54px; padding: 0 28px; border: 1.5px solid #ffb454; border-radius: 99px; background: #20150a; color: #ffdca8; font-size: 1.1rem; font-weight: 700; } .sw-sorry .btn:hover { background: #ffb454; color: #23140a; }
