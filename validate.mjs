@@ -177,7 +177,7 @@ for(const language of ['he','en']){
   const state=render(language,'map',false),click=data=>state.callbacks.click({target:{closest:()=>({dataset:data,classList:{contains:()=>false}})}});
   for(const scope of ['france','paris']){click({mapScope:scope});const places=R.map.places.filter(p=>scope==='paris'?p.scope==='paris':p.scope!=='paris');
    for(const place of places){click({place:place.id});const drawing=state.ctx.document.getElementById('atlas-drawing').innerHTML,detail=state.ctx.document.getElementById('place-detail').innerHTML;
-    assert.ok(drawing.includes(`data-place="${place.id}" aria-label=`));assert.ok(drawing.includes('atlas-reading-key'));assert.ok(!detail.includes('class="place-plot"'));assert.ok(detail.includes('place-plot-gate'));
+    assert.ok(drawing.includes(`data-place="${place.id}" aria-pressed=`));assert.ok(drawing.includes('atlas-reading-key'));assert.ok(!detail.includes('class="place-plot"'));assert.ok(detail.includes('place-plot-gate'));
     if(place.id==='waterloo')assert.ok(!drawing.includes('atlas-reading-line active'));tests+=4+(place.id==='waterloo'?1:0);
    }
   }

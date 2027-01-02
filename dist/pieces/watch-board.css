@@ -88,3 +88,5 @@ html[dir=ltr] .wb-month [data-step="-1"]::before, html[dir=rtl] .wb-month [data-
 .watch-before { position: sticky; top: 100px; padding: 24px 26px; border-radius: 20px; background: #f1e7d3; scroll-margin-top: 110px; } .watch-before p { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.7; }
 @media (max-width: 860px) { .watch-more { grid-template-columns: minmax(0, 1fr); } .watch-before { position: static; } }
 @media (max-width: 620px) { .watch-page .haifa-season { padding-inline-end: clamp(20px, 3vw, 48px) !important; padding-top: 132px !important; } .watch-page .haifa-season::before { inset: -60% 0 auto; width: 100%; height: auto; aspect-ratio: auto; bottom: calc(100% - 112px); background-size: 50% 104%; background-repeat: repeat-x; } }
+
+.wb-ticket .show-source { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } html[data-text] .wb-ticket { grid-template-columns: minmax(0, 1fr) 7.4em; } @media (max-width: 760px) { html[data-text] .wb-ticket { grid-template-columns: minmax(0, 1fr); } html[data-text] .wb-ticket .show-source { border-inline-start: 0; border-top: 2px dashed #a3162a73; } }

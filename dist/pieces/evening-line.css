@@ -98,3 +98,5 @@ html[data-contrast] .ev-card { background: #000; } html[data-contrast] .ev :is(p
 .musical-journey-page .journey-open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 34px; align-items: start; margin: 0 0 14px; }
 .musical-journey-page .evening-below .journey-entry-choice { margin: 0; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; } .musical-journey-page .evening-below .musical-opening-preview { margin: 0 !important; }
 @media (max-width: 800px) { .musical-journey-page .journey-open { grid-template-columns: minmax(0, 1fr); } }
+
+.ev-kept { display: none; margin: 10px auto 0; padding-inline: 20px; max-width: 1660px; color: #ffe2b0; font-size: 1.0625rem; } .is-one .ev-kept { display: block; }

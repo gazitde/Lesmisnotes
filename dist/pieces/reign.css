@@ -79,3 +79,5 @@ main .history-guide .historical-outcome { margin: 34px 0; padding: 34px 38px; bo
 }
 @media (prefers-reduced-motion: reduce) { .rg *, .rg *::before { animation: none !important; transition: none !important; } }
 @media (scripting: none) { .rg-step { display: none; } .rg-stage { gap: 50px; } .rg-year { grid-area: auto; visibility: visible; } }
+
+@media (min-width: 1101px) { .rg-side { position: relative; isolation: isolate; } .rg-side::before { content: ''; position: absolute; z-index: -1; inset: 40px -28px -28px; border-radius: 28px; background: #0b1620c7; } .rg-side.is-novel::before { inset-block-start: 84px; } }

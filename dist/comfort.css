@@ -2,10 +2,10 @@
 html[data-text="l"] { font-size: 115%; }
 html[data-text="xl"] { font-size: 131%; }
 html[data-still] *, html[data-still] *::before, html[data-still] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-/* Small grey print takes the full colour of the surface it stands on, light or dark. */
-html[data-contrast] main :is(p, small, li, dd, dt, time, figcaption, cite):not(a *, button *, .btn *) { color: inherit; }
+/* Each piece of text goes to the far end of its own side: light text to white, dark text to black (comfort.js marks them). */
+html[data-contrast] [data-hc="w"] { color: #fff !important; opacity: 1 !important; }
+html[data-contrast] [data-hc="k"] { color: #000 !important; opacity: 1 !important; }
 html[data-contrast] main a:not(.btn, [class*="card"], [class*="play"]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-html[data-contrast] main { color: #0a1220; }
 html[data-contrast] main :is(button, input, select, textarea, .btn) { border: 2px solid currentColor; }
 html[data-contrast] :focus-visible { outline: 4px solid #ffb000 !important; outline-offset: 3px; }
 

@@ -26,7 +26,7 @@ for (const lang of ['he', 'en']) {
         for (const year of ['1987', '2016', '2027']) assert.ok(section.includes(year));
       }
     }
-    const note = read('before').match(/<aside class="haifa-season haifa-visit">[\s\S]*?<\/aside>/)?.[0];
+    const note = read('before').match(/<div class="haifa-season haifa-visit">[\s\S]*?<\/div>/)?.[0];
     assert.ok(note && note.includes(`href="/${lang}/watch/"`));
     assert.match(note, lang === 'he' ? /חיפה.*לונדון/ : /Haifa.*London/);
   });
