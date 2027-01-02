@@ -265,13 +265,11 @@ html[dir=rtl] .character-profile-top { background: radial-gradient(520px 420px a
 .story-figures { float: inline-end; width: 320px; height: 236px; margin: 0 0 14px; margin-inline-start: 34px; padding: 16px 10px 10px; border-radius: 20px; overflow: hidden; background: radial-gradient(70% 80% at 50% 70%, var(--c), transparent), linear-gradient(#0c1822 74%, #1f3a49 88%, #0c1822 88.4%); }
 .story-chapter::after { content: ''; display: block; clear: both; }
 .premise-figure { height: 220px; margin-bottom: 18px; padding: 14px 8px 12px; overflow: hidden; border-radius: 18px; background: radial-gradient(70% 80% at 50% 70%, var(--c), transparent), linear-gradient(#0c1822 74%, #1f3a49 88%, #0c1822 88.4%); }
-.quiz-track:has(.figure-group) { min-height: 178px; } .track-emblem:has(.figure-group) { display: block; height: 156px; inset-block: auto 8px; top: auto; width: auto; } .track-emblem .figure-group { height: 100%; }
-.quiz-reaction { float: inline-end; height: 130px; margin-inline-start: 18px; } .quiz-explanation::after { content: ''; display: block; clear: both; }
-.badge-art .figure-group { height: 230px; }
+
 @media (max-width: 860px) {
   .scene-stage { height: 200px; }
   .story-figures { float: none; width: 100%; height: 200px; margin-inline: 0; }
-  .track-emblem:has(.figure-group) { height: 112px; }
+
 }
 @media (prefers-reduced-motion: reduce) { .scene-stage .cast-figure { animation: none; } }
 
@@ -340,6 +338,4 @@ html[dir=rtl] .sewers-call { --lamp-x: 38%; }
 .home-page .home-memory .memory-resume-grid > a:hover { background: #fff4e0; color: #172b3b; } .home-page .home-memory .memory-resume-grid > a :is(span, b) { margin: 0; color: inherit; font-size: .97rem; }
 .home-page .home-memory .memory-resume-grid > a > span { opacity: .8; } .home-page .home-memory .text-button { order: 9; margin-inline-start: auto; color: #d6e0e7; } .home-page .home-memory .saved-pages { margin: 0; border: 0; padding: 0; background: none; color: #fff; } .home-page .home-memory .saved-pages[open] { flex-basis: 100%; } .home-page .home-memory .saved-pages summary { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0; color: #fff; }
 @media (max-width: 680px) { .main .home-page .home-memory { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 16px; gap: 0 12px; } .main .home-page .home-memory:has(.saved-pages[open]) { flex-wrap: wrap; } .home-page .home-memory > *, .home-page .home-memory .text-button { flex: none; white-space: nowrap; } .home-page .home-memory .memory-resume-grid { flex-wrap: nowrap; } .home-page .home-memory .text-button { margin: 0; } .home-page .home-memory .saved-pages li { white-space: normal; } .home-page .home-memory h2, .home-page .home-memory .memory-resume-grid > a > span { display: none; } }
-.quiz-setup .memory-line { color: #3f5160; } .quiz-setup .memory-line .text-button { color: #8f2b22; }
-.quiz-play .quiz-explanation .quiz-who { color: #a1351f; }
 

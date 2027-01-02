@@ -77,6 +77,7 @@ try{
   await run(['scripts/browser-home-entry.cjs']);
   await run(['scripts/browser-quiz-achievement.cjs']);
   await run(['scripts/browser-quiz-site.cjs']);
+  await run(['scripts/browser-quiz-barricade.cjs']);
   await run(['scripts/browser-listening-reading.cjs']);
   await run(['scripts/browser-media-priority.cjs']);
   await run(['scripts/browser-piece-book-shelf.cjs']);

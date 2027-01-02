@@ -19,7 +19,7 @@
   const shareText = input => { const d = normalize(input); return `LesMisNotes · ${d.trackTitle} · ${d.correct}/${d.total} (${d.percent}%) · ${d.badgeName}`; };
   const fileName = input => `lesmisnotes-${input.track}-${input.total}-${input.language}.png`;
 
-  function font(ctx, size, weight = 400) { ctx.font = `${weight} ${size}px ${FONT}`; }
+  function font(ctx, size, weight = 400, family = FONT) { ctx.font = `${weight} ${size}px ${family}`; }
   function wrap(ctx, text, maxWidth) {
     const result = [];
     let line = '';
@@ -37,15 +37,15 @@
     if (line) result.push(line);
     return result;
   }
-  function textBlock(ctx, text, { x = 540, y, width = 860, maxLines = 2, size = 54, minSize = 26, weight = 700, color = COLORS.navy, direction = 'ltr', lineHeight = 1.18 }) {
+  function textBlock(ctx, text, { x = 540, y, width = 860, maxLines = 2, size = 54, minSize = 26, weight = 700, color = COLORS.navy, direction = 'ltr', lineHeight = 1.18, font: family = FONT }) {
     minSize = Math.min(size, minSize);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = direction;
     let lines, actualSize = size;
     for (; actualSize >= minSize; actualSize -= 2) {
-      font(ctx, actualSize, weight); lines = wrap(ctx, text, width);
+      font(ctx, actualSize, weight, family); lines = wrap(ctx, text, width);
       if (lines.length <= maxLines) break;
     }
-    actualSize = Math.max(minSize, actualSize); font(ctx, actualSize, weight);
+    actualSize = Math.max(minSize, actualSize); font(ctx, actualSize, weight, family);
     if (lines.length > maxLines) {
       lines = lines.slice(0, maxLines);
       let last = lines[maxLines - 1];
@@ -163,7 +163,7 @@
       const operation = {}; sharing = operation; emit();
       try {
         // Deliberately no await, font loading, toBlob, or permission request before this call.
-        await nav.share({ files: [record.file], title: 'LesMisNotes', text: shareText(record.data) });
+        await nav.share({ files: [record.file], title: 'LesMisNotes', text: options.shareText?.() || shareText(record.data) });
         if (!matches(record)) return { status: 'stale' };
         options.onShared?.({ method: 'native', track: record.data.track, total: record.data.total });
         feedback('shared', record); return { status: 'shared' };
@@ -192,5 +192,5 @@
     function dispose() { if (disposed) return; clear(); disposed = true; for (const [href, timer] of downloads) { clearTimer(timer); urls.revokeObjectURL(href); } downloads.clear(); }
     return { prepare, clear, dispose, state, shareImage, downloadImage };
   }
-  root.QuizAchievement = Object.freeze({ normalize, shareText, fileName, drawCard, renderPNG, createController, size: SIZE });
+  root.QuizAchievement = Object.freeze({ normalize, shareText, fileName, drawCard, renderPNG, createController, text: textBlock, size: SIZE });
 })(typeof window !== 'undefined' ? window : globalThis);

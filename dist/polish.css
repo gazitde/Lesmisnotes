@@ -88,14 +88,6 @@ html[lang=he] .vinyl-label b,html[lang=he] .vinyl-label small{font-family:LesMis
 @media(max-width:680px){.gallery-reading{padding:21px}.gallery-reading h3{font-size:1.3rem}}
 
 /* Append to the current result styles; the existing flex-wrap tools remain. */
-.quiz-card-preview { margin-block: 1.5rem; }
-.quiz-card-preview summary { cursor: pointer; font-weight: 700; color: var(--blue, #142d48); }
-.quiz-card-preview img { display: block; width: min(100%, 26rem); height: auto; margin-block: 1rem; border: 1px solid #d9d0bd; box-shadow: 0 10px 30px #142d4812; }
-.quiz-card-preview img[hidden] { display: none; }
-.quiz-share-fallback { padding: 1rem; margin-block-start: 1rem; background: #faf6ed; border: 1px solid #d9d0bd; border-radius: .5rem; }
-.quiz-share-fallback .result-tools { display: flex; flex-wrap: wrap; gap: .65rem; }
-.quiz-share-fallback textarea { box-sizing: border-box; width: 100%; max-width: 100%; resize: vertical; font: inherit; padding: .75rem; margin-block-start: .5rem; }
-.result-tools button[aria-busy="true"] { cursor: progress; }
 
 .curator-credit{font-size:1.05rem;line-height:1.9;margin:0 0 28px}.curator-credit a{display:inline-flex;align-items:center;gap:8px;padding-block:8px}.production-doorways>.text-link{align-self:center}
 @media(max-width:680px){.home-opening>.hero{gap:20px;padding-top:24px}.home-opening .hero-art{max-width:280px}.home-opening .hero-copy .micro{margin-top:12px}.home-opening .hero-copy h1{margin-bottom:16px}.home-entry-choices{margin-top:20px}.feature-split{gap:26px}}
