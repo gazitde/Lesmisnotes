@@ -34,7 +34,7 @@ html[lang=he] .world-page h1, html[lang=he] .world-page h2, html[lang=he] .world
 .world-show.is-now .world-show-head b { color: #ff9c95; } .world-show.is-coming .world-show-head b { color: #ffd488; }
 .world-show-head span { color: #b9cad6; font-size: .94rem; }
 .world-show p { margin: 8px 0 0; line-height: 1.65; color: #f2ede2; }
-.world-show .world-show-meta { display: grid; gap: 2px; font-size: .86rem; color: #a9bcc9; }
+.world-show .world-show-meta { display: grid; gap: 2px; font-size: .875rem; color: #a9bcc9; }
 .world-show-meta a { display: inline-block; padding-block: 3px; color: #c8dbe7; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .world-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
 .world-page button.world-seen, .world-actions button, .world-mine-actions button, .world-play { min-height: 46px; padding: 8px 20px; border-radius: 99px; border: 1px solid #ffffff55; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
@@ -297,7 +297,7 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 .cast-score > p { margin: 0 0 18px; color: #d5e0e8; line-height: 1.65; } .cast-score .cast-score-note { margin: 12px 0 0; font-size: .9rem; color: #a9bcc9; }
 .cast-score-scroll { position: relative; overflow-x: auto; scrollbar-color: #45647a transparent; } .cast-score-scroll:focus-visible { outline: 3px solid #ffd9ae; }
 .cast-score table { border-collapse: collapse; width: 100%; } .cast-score td, .cast-score th { padding: 0; text-align: center; }
-.cast-score thead th { color: #9fb3c0; font-size: .76rem; font-weight: 400; padding-bottom: 6px; }
+.cast-score thead th { color: #9fb3c0; font-size: .875rem; font-weight: 400; padding-bottom: 6px; }
 .cast-score tbody th, .cast-score thead td { position: sticky; inset-inline-start: 0; z-index: 2; background: var(--night); }
 .cast-score tbody th { display: flex; align-items: center; gap: 10px; min-width: 176px; padding-block: 4px; text-align: start; }
 .score-face { width: 42px; height: 42px; border-radius: 50%; } .cast-score th b { display: block; font-size: .95rem; line-height: 1.25; color: #fff; } .cast-score th small { color: #a9bcc9; font-weight: 400; }
@@ -392,7 +392,7 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 .door-score { margin: 0; color: #ffd9ae; font-weight: 700; } .door-result h2 { margin: 2px 0 10px; color: #fff; font: 800 clamp(2.1rem, 4vw, 3.3rem)/1.08 LesMisSerif, Georgia, serif; } .door-result h2:focus { outline: 0; } .door-who { max-width: 44ch; margin: 0 0 12px; font-size: 1.2rem; line-height: 1.55; } .door-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; } .door-links a { color: #ffd9ae; }
 .door-share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 16px 20px; border-radius: 20px; background: #ffffff14; } .door-grid { margin: 0; font-size: 1.7rem; letter-spacing: .12em; line-height: 1.2; } .door-next { margin: 16px 0 0; color: #dbe5eb; line-height: 1.9; } .door-next .text-button { min-height: 44px; padding: 0; border: 0; background: none; color: #ffd9ae; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .door-rules { padding-block: 10px 60px; } .door-rules h2 { color: var(--cream); font-size: 1.5rem; } .door-rules ul { max-width: 70ch; padding-inline-start: 20px; line-height: 1.7; } .door-rules p { color: #c3d2dc; }
-@media (max-width: 860px) { .door-page { --dh: min(31vh, 280px); } .door-head { padding-top: 8px; } .door-head .breadcrumb { display: none; } .door-head h1 { margin-top: 4px; font-size: 1.9rem; } .door-head > p { display: none; } .door-play { width: auto; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 10px; padding: 0 0 40px; } .door-stage { border-radius: 0; } .door-panel { padding: 0 16px; } .door-says p { padding: 10px 14px; font-size: 1.05rem; } .door-says { gap: 7px; margin-bottom: 12px; } .door-names { gap: 7px; } .door-names button { min-height: 56px; padding: 7px 11px; } .door-names b { font-size: 1rem; } .door-names small { font-size: .84rem; } .door-night { margin-bottom: 6px; } }
+@media (max-width: 860px) { .door-page { --dh: min(31vh, 280px); } .door-head { padding-top: 8px; } .door-head .breadcrumb { display: none; } .door-head h1 { margin-top: 4px; font-size: 1.9rem; } .door-head > p { display: none; } .door-play { width: auto; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 10px; padding: 0 0 40px; } .door-stage { border-radius: 0; } .door-panel { padding: 0 16px; } .door-says p { padding: 10px 14px; font-size: 1.05rem; } .door-says { gap: 7px; margin-bottom: 12px; } .door-names { gap: 7px; } .door-names button { min-height: 56px; padding: 7px 11px; } .door-names b { font-size: 1rem; } .door-names small { font-size: .875rem; } .door-night { margin-bottom: 6px; } }
 @media (prefers-reduced-motion: reduce) { .door-leaf, .door-guest { transition: none; } .door-stage.is-knocking .door-leaf, .door-says .is-new { animation: none; } }
 .door-leaf { left: calc(50% - var(--dh) * .1966); top: 17.44%; width: calc(var(--dh) * .3931); height: 72.88%; }
 .door-guest { height: 67%; }

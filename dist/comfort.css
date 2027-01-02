@@ -1,0 +1,52 @@
+/* Display settings: text size, contrast, movement, and the bar that reads the page aloud. */
+html[data-text="l"] { font-size: 115%; }
+html[data-text="xl"] { font-size: 131%; }
+html[data-still] *, html[data-still] *::before, html[data-still] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+/* Small grey print takes the full colour of the surface it stands on, light or dark. */
+html[data-contrast] main :is(p, small, li, dd, dt, time, figcaption, cite):not(a *, button *, .btn *) { color: inherit; }
+html[data-contrast] main a:not(.btn, [class*="card"], [class*="play"]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+html[data-contrast] main { color: #0a1220; }
+html[data-contrast] main :is(button, input, select, textarea, .btn) { border: 2px solid currentColor; }
+html[data-contrast] :focus-visible { outline: 4px solid #ffb000 !important; outline-offset: 3px; }
+
+.comfort-btn { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.comfort-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.footer .comfort-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.comfort-panel { width: min(430px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; margin: auto; padding: 22px 24px 20px; border: 0; border-radius: 20px; background: #fffaf0; color: #14212c; box-shadow: 0 30px 80px #000a; }
+.comfort-panel::backdrop { background: #07101899; }
+.comfort-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.comfort-head h2 { margin: 0; font-size: 1.6rem; }
+.comfort-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #efe6d2; color: #14212c; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.comfort-panel fieldset { margin: 14px 0 4px; padding: 0; border: 0; }
+.comfort-panel legend { padding: 0; font-weight: 700; margin-bottom: 8px; }
+.comfort-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.comfort-sizes label { position: relative; }
+.comfort-sizes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.comfort-sizes span { display: grid; place-items: center; min-height: 62px; padding: 6px; border: 2px solid #d9ccb0; border-radius: 12px; line-height: 1.15; text-align: center; }
+.comfort-sizes input:checked + span { border-color: #b3202c; background: #b3202c; color: #fff; }
+.comfort-sizes input:focus-visible + span { outline: 3px solid #b3202c; outline-offset: 3px; }
+.comfort-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; border-top: 1px solid #e5dac2; cursor: pointer; }
+.comfort-switch span { display: grid; gap: 2px; }
+.comfort-switch small, .comfort-read small { color: #4b5864; font-size: .925rem; }
+.comfort-switch input { flex: none; appearance: none; width: 54px; height: 32px; margin: 0; border-radius: 16px; background: #8d97a0; cursor: pointer; position: relative; }
+.comfort-switch input::after { content: ''; position: absolute; top: 4px; inset-inline-start: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: inset-inline-start .15s; }
+.comfort-switch input:checked { background: #b3202c; }
+.comfort-switch input:checked::after { inset-inline-start: 26px; }
+.comfort-switch input:focus-visible { outline: 3px solid #b3202c; outline-offset: 3px; }
+.comfort-read { display: grid; gap: 6px; padding: 14px 0 6px; border-top: 1px solid #e5dac2; }
+.comfort-read[hidden] { display: none; }
+.comfort-panel .memory-line .text-button { color: #8f2b22; }
+.comfort-panel .memory-line { margin: 10px 0 0; font-size: .9rem; color: #4b5864; }
+
+.read-bar { position: fixed; z-index: 90; inset-inline: 0; bottom: 20px; width: max-content; max-width: calc(100vw - 20px); margin-inline: auto; display: flex; gap: 6px; padding: 8px; border-radius: 30px; background: #0c1822; box-shadow: 0 14px 40px #000a, 0 0 0 1px #ffffff2e; }
+.read-bar button { min-width: 48px; min-height: 46px; padding: 0 16px; border: 0; border-radius: 23px; background: #22384a; color: #fff4e0; font: inherit; cursor: pointer; }
+.read-bar .read-main { background: #ffd9a0; color: #14212c; font-weight: 700; }
+.read-bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+html[dir="rtl"] .read-bar svg { transform: scaleX(-1); }
+.being-read { outline: 3px solid #ffb000; outline-offset: 6px; border-radius: 4px; background: #ffe9a8; color: #14212c !important; }
+/* On the narrowest phones the button in the footer does the same. */
+@media (max-width: 350px) { .header .comfort-btn { display: none; } }
+html[data-text] .header .brand-name { font-size: 1.35rem; }
+@media (max-width: 760px) { .read-bar { bottom: 84px; } }
+@media print { .read-bar { display: none; } }

@@ -46,7 +46,7 @@ html[lang=he] .stage-songs b { text-align: right; }
 .now-copy p { margin: 0 0 16px; font-size: 1.05rem; line-height: 1.75; color: #efe9dc; }
 .now-versions { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
 .now-versions a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 7px 14px; border: 1px solid #ffffff40; color: #fff; text-decoration: none; line-height: 1.4; }
-.now-versions a > span { font-size: .75rem; color: #ff8d8f; }
+.now-versions a > span { font-size: .875rem; color: #ff8d8f; }
 .now-versions a:hover, .now-versions a[aria-current] { background: #ffffff1c; border-color: #fff; }
 .now-copy .now-more { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; }
 .now-more a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #ffd9ae; text-underline-offset: 5px; }
@@ -128,7 +128,7 @@ html[lang=he] .stage-songs b { text-align: right; }
   .stage-songs a[aria-current] { border-top-color: #d3363f; }
   html[lang=he] .stage-songs b { text-align: center; }
   .stage-songs b { font-size: .92rem; }
-  .stage-songs small { font-size: .82rem; }
+  .stage-songs small { font-size: .875rem; }
   .home-cast { padding-top: 32px; }
   .home-cast ul { display: flex; overflow-x: auto; margin-inline: -18px; padding: 4px 18px 10px; gap: 14px; scroll-snap-type: x proximity; }
   .home-cast li { flex: 0 0 84px; scroll-snap-align: start; }
