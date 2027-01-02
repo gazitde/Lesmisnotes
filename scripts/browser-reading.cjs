@@ -20,8 +20,8 @@ const base=process.env.SEARCH_TEST_URL||'http://localhost:8873',dir=process.env.
     check(await page.locator('.char-detail').count()===0&&await page.locator('.graph-node').count()>0,'Safe relationship explorer visible; full biographies gated '+lang);
    }
    if(route==='watch'){
-    check(await page.locator('.reading-card').count()===6,'Six static viewing destinations '+lang);
-    await page.locator('.reading-index a[href="#watch-japan"]').click();check(page.url().endsWith('#watch-japan'),'Native destination link '+lang);
+    check(await page.locator('.watch-fold[data-watch-id]').count()===6,'Six static viewing destinations '+lang);check(await page.locator('.wb-ticket:visible').count()>30,'Every production is listed '+lang);
+    await page.locator('#watch-japan > summary').click();check(await page.locator('#watch-japan .watch-fold-body').isVisible(),'A destination opens natively '+lang);
    }
   }
   await page.screenshot({path:path.join(dir,'reading-no-js-'+lang+'.png'),fullPage:true});await context.close();

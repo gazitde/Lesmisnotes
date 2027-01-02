@@ -1,0 +1,90 @@
+/* The season board: months across, one light for each production, and the tickets of the chosen month below. */
+.wb { overflow-x: clip; padding-block: clamp(26px, 2.6vw, 44px) clamp(30px, 4vw, 60px); background: radial-gradient(60% 480px at 50% 0, #223d4f, var(--night) 90%); color: var(--cream); }
+.wb-wrap { width: min(1400px, calc(100% - 40px)); margin-inline: auto; }
+.wb h2 { margin: 0 0 8px; color: #fff; font: 800 clamp(1.9rem, 3.6vw, 3.2rem)/1.1 LesMisSerif, Georgia, serif; text-align: center; text-wrap: balance; scroll-margin-top: 100px; }
+.wb-haifa { max-width: none; margin: 0; text-align: center; } .wb-haifa a { display: inline-flex; align-items: center; min-height: 44px; color: var(--spot); font-size: 1.1rem; text-decoration: underline; text-underline-offset: 5px; }
+.wb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wb-choose { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 34px; margin: 14px 0 6px; }
+.wb:not(.is-live) :is(.wb-choose, .wb-month, .wb-board) { display: none; }
+.wb-choose fieldset { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0; padding: 4px; border: 0; border-radius: 30px; background: #ffffff14; } .wb-choose legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.wb-choose fieldset label { position: relative; } .wb-choose input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wb-choose fieldset span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 20px; border-radius: 26px; color: var(--cream); font-size: 1.05rem; line-height: 1.2; text-align: center; }
+.wb-choose label:hover span { text-decoration: underline; text-underline-offset: 5px; } .wb-choose :checked + span { background: var(--spot); color: #1a1408; font-weight: 700; text-decoration: none !important; } .wb-choose input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.wb-near { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; } .wb-near select { min-height: 48px; padding: 6px 14px; border: 1px solid #ffffff73; border-radius: 12px; background: #142838; color: #fff; font: inherit; }
+
+.wb-month { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 3vw, 40px); margin-top: 12px; }
+.wb-month p { display: grid; min-width: min(430px, 58vw); margin: 0; text-align: center; } .wb-month b { color: var(--spot); font: 800 clamp(2.1rem, 5vw, 4.4rem)/1.05 LesMisSerif, Georgia, serif; font-variant-numeric: lining-nums; } .wb-month span { margin-top: 4px; font-size: 1.15rem; line-height: 1.4; }
+.wb-month button { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--spot); border-radius: 50%; background: none; cursor: pointer; } .wb-month button::before { content: ""; width: 13px; height: 13px; border: solid var(--spot); border-width: 3px 3px 0 0; transform: translateX(-3px) rotate(45deg); }
+html[dir=ltr] .wb-month [data-step="-1"]::before, html[dir=rtl] .wb-month [data-step="1"]::before { transform: translateX(3px) rotate(-135deg); }
+.wb-month button:hover:enabled { background: #ffd9a02e; } .wb-month button:disabled { opacity: .35; cursor: default; } .wb button:focus-visible, .wb a:focus-visible, .wb select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.wb-board { padding: 0 max(20px, calc(50vw - 860px)); }
+.wb-strip { --dir: 1; --m: 0; position: relative; } html[dir=rtl] .wb-strip { --dir: -1; }
+.wb-rail { position: relative; padding-top: 74px; border-bottom: 3px solid #ffd9a080; }
+.wb-names { display: flex; } .wb-names span { position: relative; flex: 1 1 0; min-width: 0; padding: 8px 0 10px; color: #c3d0d9; font-size: 1rem; line-height: 1.2; text-align: center; white-space: nowrap; } .wb-names b { font-weight: 500; } .wb-names i { display: none; font-style: normal; } .wb-names .is-now { color: #1a1408; } .wb-names .is-now b, .wb-names .is-now i { font-weight: 800; }
+.wb-names span::before { content: ""; position: absolute; inset: 0 2px; z-index: 0; border-radius: 10px 10px 0 0; } .wb-names .is-now::before { background: var(--spot); } .wb-names span > * { position: relative; }
+.wb-names [data-year]::after { content: attr(data-year); position: absolute; inset-inline-start: 2px; bottom: 100%; color: #fff; font: 800 1.35rem/1.2 LesMisSerif, Georgia, serif; font-variant-numeric: lining-nums; } .wb-names .is-now::after { opacity: 0; }
+.wb-rail input { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; appearance: none; touch-action: pan-y; }
+.wb-rail input::-webkit-slider-thumb { appearance: none; width: var(--mw, 40px); height: 110px; } .wb-rail input::-moz-range-thumb { width: var(--mw, 40px); height: 110px; border: 0; }
+.wb-runner { position: absolute; bottom: 38px; inset-inline-start: calc(var(--mw, 40px) / 2 - 20px); width: 40px; height: 84px; object-fit: contain; object-position: bottom; z-index: 2; transform: translateX(calc(var(--dir) * var(--m) * var(--mw, 40px))); filter: drop-shadow(0 0 14px #ffe0a08c); pointer-events: none; }
+.wb-rail input:focus-visible ~ .wb-runner { outline: 3px solid #fff; outline-offset: 4px; border-radius: 8px; }
+
+.wb-lights { position: relative; overflow: hidden; min-height: 180px; cursor: pointer; touch-action: pan-y; user-select: none; background: repeating-linear-gradient(calc(var(--dir) * 90deg), #ffffff12 0 1px, transparent 1px var(--mw, 80px)), linear-gradient(#0a141c, #0e1c27); }
+.wb-beam { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--mw, 80px); background: linear-gradient(#ffe7b8a6, #ffe7b829 70%, #ffe7b814); transform: translateX(calc(var(--dir) * var(--m) * var(--mw, 80px))); }
+.wb-bars { position: absolute; inset: 0; }
+.wb-region { position: absolute; inset-inline: 18px; display: flex; align-items: flex-end; justify-content: flex-end; padding-bottom: 6px; border-bottom: 1px solid #ffffff24; color: #8ea4b3; font: 800 1.9rem/1 LesMisSerif, Georgia, serif; } .wb-region.is-asia { justify-content: flex-start; border: 0; }
+/* A run is a string of bulbs, as on the front of a theatre. */
+.wb-run { --off: #3c596c; position: absolute; z-index: 1; display: flex; align-items: center; height: 1.75rem; gap: 2px; color: #b9c8d2; font-size: 1rem; line-height: 1.75rem; white-space: nowrap; }
+.wb-run i { flex: none; width: var(--w); height: 14px; background: radial-gradient(circle closest-side, var(--off) 64%, transparent 72%) 0 0 / 14px 14px; } .wb-run b { padding-inline: 5px; border-radius: 4px; background: #0b161fd9; font-weight: 500; }
+.wb-run.is-wide b { position: absolute; inset-inline-start: 14px; padding-inline: 7px; background: #0b161f; } .wb-run.is-flip b { position: absolute; inset-inline-end: calc(100% + 2px); }
+.wb-run.is-open i { mask-image: linear-gradient(calc(var(--dir) * 90deg), #000 50%, #0003); }
+.wb-run:hover { --off: #6f93a9; } .wb-run:hover b { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.wb-run.is-lit { z-index: 2; color: #fff; } .wb-run.is-lit b { font-weight: 800; } .wb-run.is-lit i { background-image: radial-gradient(circle closest-side, #fffbe9 26%, #ffc95f 60%, #ffb13c59 74%, transparent); filter: drop-shadow(0 0 7px #ffb84a); } .wb-run.is-lit.is-wide b { background: #0b161f; color: var(--spot); }
+.wb-run.is-lead b { outline: 2px solid var(--spot); outline-offset: 2px; border-radius: 3px; }
+.wb-run.is-waiting i { background: radial-gradient(circle closest-side, transparent 44%, var(--spot) 50%, var(--spot) 64%, transparent 72%) 0 0 / 14px 14px; opacity: .75; } .wb-run.is-waiting b { color: var(--spot); font-weight: 700; }
+
+/* Tickets */
+.wb-tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px 20px; margin: 26px 0 0; padding: 0; list-style: none; }
+.wb-ticket { --paper: #fff4e0; display: grid; grid-template-columns: minmax(0, 1fr) 112px; color: #16222d; } .wb-ticket[hidden] { display: none; }
+.wb-paper { padding: 16px 20px 16px; border-radius: 14px; background: radial-gradient(circle at 100% 0, transparent 9px, var(--paper) 9.5px) 100% 0 / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent 9px, var(--paper) 9.5px) 100% 100% / 100% 51% no-repeat; } html[dir=rtl] .wb-paper { background: radial-gradient(circle at 0 0, transparent 9px, var(--paper) 9.5px) 0 0 / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 9px, var(--paper) 9.5px) 0 100% / 100% 51% no-repeat; }
+.wb-ticket h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; font: 800 1.6rem/1.2 LesMisSerif, Georgia, serif !important; } .wb-ticket .show-city { color: #16222d; text-decoration: none; } .wb-ticket .show-city:hover { text-decoration: underline; text-underline-offset: 5px; } .wb-ticket small { color: #54606b; font: 500 1rem/1.2 LesMisHebrew, system-ui, sans-serif; }
+.wb-ticket p { margin: 4px 0 0; line-height: 1.45; } .wb-ticket .show-when { color: #a3162a; font-weight: 700; font-size: 1.05rem; } .wb-ticket .show-place { color: #3f4c58; font-size: 1rem; } .wb-ticket .wb-note { font-size: 1rem; }
+.wb-ticket .show-source { display: grid; place-items: center; padding: 10px; border-radius: 14px; border-inline-start: 2px dashed #a3162a73; background: var(--paper); color: #a3162a; font-weight: 700; font-size: 1rem; line-height: 1.3; text-align: center; white-space: normal; text-decoration: underline; text-underline-offset: 4px; } .wb-ticket .show-source:hover { background: #a3162a; color: #fff; }
+.wb-ticket.is-lead { border-radius: 16px; outline: 3px solid var(--spot); outline-offset: 4px; }
+.wb-ticket.is-waiting { border: 2px dashed var(--spot); border-radius: 16px; color: var(--cream); } .wb-ticket.is-waiting :is(.wb-paper, .show-source) { background: none !important; } .wb-ticket.is-waiting :is(.show-city, .show-place, .wb-note, small) { color: var(--cream); } .wb-ticket.is-waiting :is(.show-when, .show-source) { color: var(--spot); }
+.wb-none, .wb-more { max-width: none; margin: 26px 0 0; text-align: center; font-size: 1.1rem; } .wb-none button, .wb-more button { min-height: 50px; margin-inline-start: 10px; padding: 8px 26px; border: 2px solid var(--spot); border-radius: 30px; background: none; color: var(--spot); font: inherit; font-weight: 700; cursor: pointer; } :is(.wb-none, .wb-more) button:hover { background: var(--spot); color: #1a1408; }
+.wb-checked { max-width: none; margin: 24px 0 0; color: #c9d5dc; font-size: 1rem; line-height: 1.6; text-align: center; } .wb-checked a { display: inline-block; padding-block: 8px; color: var(--spot); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) { .wb-beam, .wb-runner { transition: transform .35s cubic-bezier(.3, .8, .3, 1); } }
+.is-short .wb-names b { display: none; } .is-short .wb-names i { display: inline; }
+@media (max-width: 760px) {
+ .wb-choose fieldset { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 26px; } .wb-choose fieldset span { padding-inline: 8px; font-size: 1rem; }
+ .wb-board { padding-inline: 14px; } .wb-rail { padding-top: 62px; } .wb-names span { padding: 0; height: 18px; } .is-short .wb-names span > i { display: none; } .wb-names span::before { inset: 0 1px; background: #ffffff21; } .wb-names [data-year]::after { font-size: 1.1rem; } .wb-runner { bottom: 18px; height: 62px; width: 34px; inset-inline-start: calc(var(--mw) / 2 - 17px); }
+ .wb-run, .wb-run i { height: 8px; } .wb-run i { background-size: 8px 8px !important; } .wb-run.is-lead i { outline: 2px solid #fff; outline-offset: 2px; } .wb-region { inset-inline: 8px; font-size: 1.05rem; padding-bottom: 2px; }
+ .wb-ticket { grid-template-columns: minmax(0, 1fr) 84px; } .wb-paper { padding: 13px 16px; } .wb-ticket .show-source { padding: 8px 6px; }
+ .wb-tickets { gap: 12px; }
+}
+@media (forced-colors: active) { .wb-run i { border: 1px solid CanvasText; } .wb-run.is-lit i { background: Highlight; forced-color-adjust: none; } .wb-choose :checked + span { outline: 3px solid Highlight; } .wb-paper, .wb-ticket .show-source { border: 1px solid CanvasText; } }
+@media print { .wb { background: none; color: #000; } .wb-ticket[hidden] { display: grid; } .wb-choose, .wb-month, .wb-board { display: none; } }
+
+/* Display type on both pages breathes a little between words. */
+.wb :is(h2, h3), .watch-page :is(h2, h3) { letter-spacing: -.01em; word-spacing: .08em; }
+
+/* Haifa: the announcement with the curtain still down. */
+.watch-page .haifa-season { position: relative; overflow: hidden; margin: 0 0 46px; padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 48px) !important; padding-inline-end: clamp(200px, 30vw, 400px) !important; border: 0 !important; border-radius: 22px; background: linear-gradient(120deg, #23404f, #0f1d28) !important; color: var(--cream) !important; }
+.watch-page .haifa-season::before { content: ""; position: absolute; inset-block: -4px 0; inset-inline-end: -12px; width: clamp(170px, 26vw, 360px); background: url(/assets/sets/curtain.webp) 50% 100% / 106% 104% no-repeat; }
+.watch-page .haifa-season :is(h2, p, .eyebrow) { color: var(--cream) !important; } .watch-page .haifa-season h2 { margin: 0 0 12px; font: 800 clamp(1.6rem, 3vw, 2.5rem)/1.2 LesMisSerif, Georgia, serif; text-wrap: balance; } .watch-page .haifa-season p { font-size: 1.1rem; } .watch-page .haifa-season a { color: var(--spot) !important; } .watch-page .haifa-season .eyebrow { color: var(--spot) !important; }
+
+/* The rest: one fold at a time. */
+.watch-more { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 70px); align-items: start; padding-block: clamp(36px, 4vw, 60px); }
+.watch-more h2 { margin: 0 0 6px; font: 800 clamp(1.6rem, 2.6vw, 2.2rem)/1.2 LesMisSerif, Georgia, serif; } .watch-more .reading-date { margin: 0 0 16px; }
+.watch-more > .haifa-season { grid-column: 1 / -1; }
+.watch-fold { border-top: 1px solid #17323f3d; scroll-margin-top: 90px; } .watch-fold:last-of-type { border-bottom: 1px solid #17323f3d; }
+.watch-fold > summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; min-height: 60px; padding-block: 10px !important; padding-inline: 0 44px !important; cursor: pointer; list-style: none; } .watch-fold > summary::-webkit-details-marker { display: none; } .watch-fold > summary::before { display: none; }
+.watch-fold > summary::after { content: ""; position: absolute; inset-inline-end: 12px; top: 50%; width: 11px; height: 11px; border: solid #a3162a; border-width: 0 3px 3px 0; transform: translateY(-70%) rotate(45deg); } .watch-fold[open] > summary::after { transform: translateY(-20%) rotate(225deg); }
+.watch-fold > summary h3 { margin: 0; font: 800 1.25rem/1.3 LesMisSerif, Georgia, serif; } .watch-fold .reading-status { margin: 0; font-size: .95rem; } .watch-fold p { max-width: 68ch; margin: 0 0 12px; font-size: 1.05rem; line-height: 1.7; } .watch-fold-body { padding-bottom: 20px; }
+.watch-fold dl { display: grid; gap: 12px; margin: 0 0 12px; } .watch-fold dt { font-weight: 800; } .watch-fold dd { margin: 0; line-height: 1.6; }
+.watch-before { position: sticky; top: 100px; padding: 24px 26px; border-radius: 20px; background: #f1e7d3; scroll-margin-top: 110px; } .watch-before p { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.7; }
+@media (max-width: 860px) { .watch-more { grid-template-columns: minmax(0, 1fr); } .watch-before { position: static; } }
+@media (max-width: 620px) { .watch-page .haifa-season { padding-inline-end: clamp(20px, 3vw, 48px) !important; padding-top: 132px !important; } .watch-page .haifa-season::before { inset: -60% 0 auto; width: 100%; height: auto; aspect-ratio: auto; bottom: calc(100% - 112px); background-size: 50% 104%; background-repeat: repeat-x; } }

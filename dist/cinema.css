@@ -319,16 +319,12 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 .quiz-reaction { float: inline-end; height: 130px; margin-inline-start: 18px; } .quiz-explanation::after { content: ''; display: block; clear: both; }
 .badge-art .figure-group { height: 230px; }
 .inn-sign { position: relative; } .inn-hosts { display: block; height: 260px; width: auto; margin: -8px auto 12px; }
-.watch-now { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 34px; align-items: center; margin-bottom: 34px; padding: 30px; border-radius: 22px; background: radial-gradient(90% 120% at 90% 20%, #1c3a4c, var(--night)); color: var(--cream); }
-.watch-now h2 { margin: 0 0 8px; color: #fff; } .watch-now ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 30px; } .watch-now li { break-inside: avoid; }
-.watch-now li a { display: grid; min-height: 56px; align-content: center; padding: 6px 0; border-bottom: 1px solid #ffffff1f; color: #fff; text-decoration: none; } .watch-now li a:hover b { text-decoration: underline; text-underline-offset: 4px; } .watch-now li span { color: #b9cad6; font-size: .92rem; }
-.watch-now-more p { margin: 0 0 16px; font-size: 1.15rem; line-height: 1.6; } .watch-now .btn { border-radius: 99px; }
 @media (max-width: 860px) {
   .scene-stage { height: 200px; } .cast-score { margin-inline: -18px; border-radius: 0; padding: 26px 18px; } .cast-score tbody th { min-width: 58px; } .cast-score tbody th > span { display: none; }
   .story-figures { float: none; width: 100%; height: 200px; margin-inline: 0; }
   .dilemma-vignette:has(.dilemma-figures) { grid-template-columns: minmax(0, 1fr); } .dilemma-figures { height: 170px; margin: 0; }
   .reflection:has(.reflection-scales) { grid-template-columns: minmax(0, 1fr); } .reflection-scales { max-width: 300px; }
-  .watch-now { grid-template-columns: minmax(0, 1fr); padding: 24px 18px; } .watch-now ul { columns: 1; } .track-emblem:has(.figure-group) { height: 112px; }
+  .track-emblem:has(.figure-group) { height: 112px; }
 }
 @media (prefers-reduced-motion: reduce) { .scene-stage .cast-figure { animation: none; } .reflection-scales img { transition: none; } }
 

@@ -1,0 +1,124 @@
+/* Les Misérables in Israel: one stage, five dates. The chosen radio button decides what shows. */
+.israel-page { overflow-x: clip; } .israel-page :is(h2, h3, .is-big) { letter-spacing: -.01em; word-spacing: .08em; }
+@supports selector(:has(*)) { [data-pick] { display: none; } }
+.israel-page:has(#israel-year-1987:checked) [data-pick="israel-year-1987"], .israel-page:has(#israel-year-1993:checked) [data-pick="israel-year-1993"], .israel-page:has(#israel-year-1999:checked) [data-pick="israel-year-1999"], .israel-page:has(#israel-year-2016:checked) [data-pick="israel-year-2016"], .israel-page:has(#israel-year-2027:checked) [data-pick="israel-year-2027"],
+.israel-page:has(#israel-pick-steinberg:checked) [data-pick="israel-pick-steinberg"], .israel-page:has(#israel-pick-hartavi:checked) [data-pick="israel-pick-hartavi"], .israel-page:has(#israel-pick-inbar:checked) [data-pick="israel-pick-inbar"] { display: block; }
+.israel-page input[type=radio] { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+.is-stage { padding-top: clamp(26px, 2.4vw, 40px); background: radial-gradient(70% 420px at 50% 0, #20394b, var(--night) 90%); color: var(--cream); }
+.is-top { width: min(1400px, calc(100% - 40px)); margin-inline: auto; }
+.is-stage h2 { margin: 0 0 22px; color: #fff; font: 800 clamp(1.9rem, 3.6vw, 3.2rem)/1.1 LesMisSerif, Georgia, serif; text-align: center; }
+
+/* The years: footlights on one line, as far apart as the years are. */
+.is-dial { position: relative; display: flex; margin: 0 0 6px; padding: 0; border: 0; }
+.is-dial::before { content: ""; position: absolute; inset-inline: 20px; top: 13px; height: 2px; background: repeating-linear-gradient(90deg, #ffd9a08c 0 2px, transparent 2px 2.5%), linear-gradient(#ffd9a033, #ffd9a033); }
+.is-dial legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-dial label { position: relative; flex: 1 1 0; display: flex; justify-content: center; }
+.is-dial label > span { display: grid; justify-items: center; align-content: start; width: 100%; min-height: 96px; padding: 0 6px 8px; border-radius: 14px; text-align: center; }
+.is-dial label > span::before { content: ""; width: 16px; height: 16px; margin: 6px 0 8px; border: 2px solid var(--spot); border-radius: 50%; background: var(--night); transition: transform .25s, box-shadow .25s; }
+.is-dial b { color: #c3d0d9; font: 800 clamp(1.25rem, 2.6vw, 2.3rem)/1 LesMisSerif, Georgia, serif; font-variant-numeric: lining-nums; transition: color .25s; }
+.is-dial i { margin-top: 6px; color: #b9c8d2; font-size: 1rem; font-style: normal; line-height: 1.25; }
+.is-dial label:hover b { color: #fff; }
+.is-dial :checked + span::before { background: #fff3d2; box-shadow: 0 0 0 6px #ffd9a03d, 0 0 34px 12px #ffd9a08c; transform: scale(1.15); }
+.is-dial :checked + span :is(b, i) { color: var(--spot); }
+.is-dial :checked + span i { font-weight: 700; }
+.is-dial :focus-visible + span { outline: 3px solid var(--spot); outline-offset: 2px; }
+
+.is-acts { position: relative; min-height: 600px; touch-action: pan-y; }
+.is-act { position: relative; isolation: isolate; overflow: hidden; height: 600px; }
+.is-set { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; } .is-act:not(.is-2027) .is-set { inset-block-start: 46px; height: calc(100% - 46px); }
+.is-act::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(#0c1822 46px, #0c182299 30%, #0c182226 60%, #0c1822b3), var(--tint, none); }
+.is-1993 { --tint: linear-gradient(#1a2b7052, #1a2b7052); } .is-1999 { --tint: linear-gradient(#0c4b5a59, #0c4b5a59); } .is-2016 { --tint: linear-gradient(#6a173b52, #6a173b52); }
+/* The beam of this year's light. */
+.is-light { position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 84%, #ffdf9e3d, transparent); }
+.is-1999 .is-light { background: radial-gradient(60% 50% at 50% 84%, #a8ecff38, transparent); } .is-2016 .is-light { background: radial-gradient(60% 50% at 50% 84%, #ff9fb43d, transparent); }
+.is-figure button { position: relative; } .is-figure [aria-pressed=true]::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 84px; width: 330px; height: 620px; margin-left: -165px; background: linear-gradient(#ffefcfb3, #ffe9c226 88%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 97%, 0 97%); pointer-events: none; } .is-1999 .is-figure [aria-pressed=true]::before { background: linear-gradient(#d2f3ffb3, #c6efff26 88%, transparent); } .is-2016 .is-figure [aria-pressed=true]::before { background: linear-gradient(#ffdbe2b3, #ffc2cf26 88%, transparent); }
+.is-head { position: absolute; inset: 0 0 auto; z-index: 3; padding: 6px 20px 12px; background: var(--night); text-align: center; }
+.is-head p { max-width: none; margin: 0; color: #f1e7d3; font-size: 1.1rem; line-height: 1.5; text-wrap: balance; text-shadow: 0 1px 8px #0c1822; }
+.is-head .is-big { color: #fff; font: 800 clamp(1.4rem, 2.6vw, 2.2rem)/1.2 LesMisSerif, Georgia, serif; } .is-big b { font-weight: inherit; }
+
+.is-cast { position: absolute; inset: auto 0 18px; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 0; width: min(1480px, calc(100% - 20px)); margin: 0 auto; padding: 0; list-style: none; }
+.is-figure { flex: 0 1 204px; min-width: 0; }
+.is-figure.is-thenardiers { flex-basis: 300px; }
+.is-figure button { display: grid; justify-items: center; align-content: end; gap: 8px; width: 100%; padding: 0 4px 6px; border: 0; border-radius: 16px; background: none; color: #fff; font: inherit; cursor: pointer; }
+.is-figure img { width: auto; max-width: 128%; height: 372px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 16px 12px #0009) brightness(.78); transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2, .8, .3, 1.2); }
+.is-figure button:hover img { transform: translateY(-6px); }
+.is-figure [aria-pressed=true] img { transform: scale(1.1); filter: drop-shadow(0 0 26px #ffe0a080) drop-shadow(0 16px 12px #0009); }
+.is-names { display: grid; gap: 6px; align-content: start; align-content: center; min-height: 84px; padding: 8px 8px 9px; border-radius: 12px; background: #0f1c27; line-height: 1.25; text-align: center; }
+.is-figure:not(.is-thenardiers) .is-names { width: 94%; }
+.is-names > span { display: block; } .is-names b { display: block; font-size: 1.08rem; text-wrap: balance; } .is-names i { color: #ffd9a0; font-size: 1rem; font-style: normal; }
+.is-figure.is-thenardiers .is-names { grid-auto-flow: column; grid-auto-columns: 1fr; width: 98%; }
+.is-figure [aria-pressed=true] .is-names { background: #ffd9a0; color: #1a1408; } .is-figure [aria-pressed=true] .is-names i { color: #4a3210; }
+.is-figure button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.is-cast[data-count="1"] .is-figure, .is-cast[data-count="2"] .is-figure { flex-basis: 280px; } .is-cast[data-count="1"] .is-figure img, .is-cast[data-count="2"] .is-figure img { height: 400px; }
+
+/* 2027: the curtain is still closed, and someone is peeking. */
+.is-curtain { position: absolute; inset: 0; z-index: -1; }
+.is-curtain i { position: absolute; inset-block: -6px 26px; width: 52%; background: url(/assets/sets/curtain.webp) 50% 100% / 107% 104% no-repeat; filter: brightness(.7); } .is-curtain i:first-child { left: -2.4%; } .is-curtain i:nth-child(2) { right: -2.4%; }
+.is-curtain img { position: absolute; left: 50%; bottom: 14px; width: auto; height: 300px; z-index: 1; margin-left: -50px; filter: drop-shadow(0 0 34px #ffe0a08c); }
+.is-2027 .is-head { inset-block-start: 74px; background: none; } .is-2027 .is-head p { font-size: 1.35rem; } .is-2027 .is-head .is-big { font-size: clamp(2.2rem, 5vw, 4.4rem); } .is-2027::before { z-index: 0; background: radial-gradient(46% 62% at 50% 70%, transparent, #0c1822b3), linear-gradient(#0c1822cc, transparent 60%); }
+
+/* One role across the years. */
+.is-role { min-height: 150px; padding: 20px 20px 26px; background: #0a141c; text-align: center; }
+.is-role h3 { margin: 0 0 10px; color: var(--spot); font: 800 1.35rem/1.2 LesMisSerif, Georgia, serif; }
+.is-role ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; margin: 0; padding: 0; list-style: none; }
+.is-role li button { min-height: 44px; padding: 7px 18px; border: 1px solid #ffffff5c; border-radius: 99px; background: none; color: var(--cream); font: inherit; font-size: 1.05rem; line-height: 1.4; cursor: pointer; } .is-role li button:hover { border-color: var(--spot); } .is-role li button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } .is-role li b { margin-inline-end: 6px; color: var(--spot); font-variant-numeric: lining-nums; }
+.is-role li [aria-current] { border-color: var(--spot); background: var(--spot); color: #1a1408; } .is-role li [aria-current] b { color: inherit; }
+.is-role p { max-width: 70ch; margin: 14px auto 0; color: #d9e2e8; font-size: 1.05rem; line-height: 1.6; } .is-role a { display: inline-block; padding-block: 8px; margin-inline-start: 8px; color: var(--spot); text-decoration: underline; text-underline-offset: 4px; }
+.israel-page:has(#israel-year-2027:checked) .is-role { display: none; }
+
+/* The chosen year's own text, like a page of the programme. */
+.is-tales { padding-block: clamp(32px, 4vw, 60px); }
+.is-tale:not([data-pick="israel-year-2027"]) { scroll-margin-top: 110px; }
+.israel-page:has(:checked) section.is-tale { grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: 20px clamp(28px, 6vw, 90px); }
+.israel-page:has(#israel-year-1987:checked) section[data-pick="israel-year-1987"], .israel-page:has(#israel-year-1993:checked) section[data-pick="israel-year-1993"], .israel-page:has(#israel-year-1999:checked) section[data-pick="israel-year-1999"], .israel-page:has(#israel-year-2016:checked) section[data-pick="israel-year-2016"] { display: grid; }
+.is-tale h2, .is-words h2, .is-listen h2 { margin: 0 0 14px; font: 800 clamp(1.7rem, 3vw, 2.5rem)/1.2 LesMisSerif, Georgia, serif; text-wrap: balance; }
+.is-tale p, .is-words p { max-width: 68ch; margin: 0 0 14px; font-size: 1.1rem; line-height: 1.75; } .is-tale .is-note { color: #4b5a70; font-size: 1rem; }
+
+.is-listen { padding-block: clamp(36px, 5vw, 72px); background: radial-gradient(60% 90% at 50% 0, #54202d, #190d15 88%); color: var(--cream); scroll-margin-top: 70px; }
+.is-listen :is(h2, h3, b) { color: #fff; } .is-listen h2, .is-listen .is-lede { text-align: center; margin-inline: auto; } .is-listen .is-lede { max-width: 60ch; margin-bottom: 26px; color: #ecdcd0; font-size: 1.1rem; }
+.is-listen ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(20px, 4vw, 64px); margin: 0; padding: 0; list-style: none; }
+.is-listen li { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; text-align: center; }
+.is-singers { display: flex; justify-content: center; align-items: flex-end; width: 100%; height: 280px; margin-bottom: 16px; border-bottom: 3px solid #0007; background: linear-gradient(#ffe9c259, #ffe9c214) 50% 0 / 100% 100% no-repeat; clip-path: polygon(40% 0, 60% 0, 92% 100%, 8% 100%); }
+.is-singers img { width: auto; height: 86%; object-fit: contain; object-position: bottom; } .is-singers img + img { margin-inline-start: -14px; } .is-singers:has(img + img) img { height: 74%; }
+.is-listen h3 { margin: 0 0 8px; font: 800 1.35rem/1.3 LesMisSerif, Georgia, serif; text-wrap: balance; } .is-listen li p { max-width: 42ch; margin: 0 0 16px; font-size: 1.05rem; line-height: 1.6; }
+.is-radio { max-width: 860px; margin: 44px auto 0; padding-top: 26px; border-top: 1px solid #ffffff33; }
+.is-listen .is-radio .reading-card { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--cream); transform: none !important; } .is-radio .reading-card p { margin: 0 0 8px; line-height: 1.65; } .is-radio a, .is-radio summary { color: var(--spot) !important; } .is-radio small { color: #dccabd; font-size: .95rem; } .is-radio .reading-sources { border-color: #ffffff33; }
+
+/* Three translators, three covers. */
+.is-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px clamp(30px, 6vw, 90px); padding-block: clamp(40px, 5vw, 76px); } .is-words > section { scroll-margin-top: 110px; } .is-words > :is(.israel-books, .button-row) { grid-column: 1 / -1; }
+.is-shelf { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 2vw, 28px); margin: 0; padding: 26px 20px 0; border: 0; border-bottom: 16px solid #4b2f1c; background: radial-gradient(60% 110% at 50% 0, #ffe6b88c, transparent); box-shadow: 0 18px 20px -16px #2a170a99; }
+.is-shelf legend { float: inline-start; width: 100%; margin-bottom: 16px; padding: 0; font: 800 1.5rem/1.2 LesMisSerif, Georgia, serif; text-align: center; } .is-shelf:has(legend) { flex-wrap: wrap; }
+.is-shelf label { position: relative; flex: 0 1 200px; min-width: 0; }
+.is-shelf label > span { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; height: 270px; padding: 22px 12px 18px; border-radius: 4px 10px 10px 4px; background: linear-gradient(90deg, #0005 0 7px, transparent 7px 12px, #ffffff1c 12px 13px, transparent 13px), var(--cover); color: #fff4e0; box-shadow: 0 10px 18px #0005; text-align: center; transform: translateY(8px); transition: transform .25s; }
+html[dir=rtl] .is-shelf label > span { border-radius: 10px 4px 4px 10px; background: linear-gradient(-90deg, #0005 0 7px, transparent 7px 12px, #ffffff1c 12px 13px, transparent 13px), var(--cover); }
+.is-shelf label:nth-of-type(1) { --cover: #6d2a26; } .is-shelf label:nth-of-type(2) { --cover: #24486a; } .is-shelf label:nth-of-type(3) { --cover: #2e5242; }
+.is-shelf i { font: 800 1.35rem/1.2 LesMisSerif, Georgia, serif; font-style: normal; } .is-shelf b { align-self: center; font-size: 1.15rem; line-height: 1.25; } .is-shelf small { font-size: 1rem; font-variant-numeric: lining-nums; }
+.is-shelf :checked + span { transform: translateY(-10px); box-shadow: 0 0 0 3px #ffd9a0, 0 22px 26px #0006; } .is-shelf label:hover span { transform: translateY(-4px); } .is-shelf :focus-visible + span { outline: 4px solid #b3202c; outline-offset: 5px; }
+.is-book { max-width: 76ch; margin: 26px auto 0; scroll-margin-top: 420px; } .is-book h3 { margin: 0 0 4px; font: 800 1.5rem/1.3 LesMisSerif, Georgia, serif; } .is-book p { margin: 10px 0; }
+.is-words .is-onward { max-width: none; margin: 26px 0 0; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+ .is-light { animation: is-beam 1s ease-out; } .is-figure { animation: is-enter .5s both cubic-bezier(.2, .8, .3, 1); } .is-figure:nth-child(2) { animation-delay: .06s; } .is-figure:nth-child(3) { animation-delay: .12s; } .is-figure:nth-child(4) { animation-delay: .18s; } .is-figure:nth-child(5) { animation-delay: .24s; } .is-figure:nth-child(6) { animation-delay: .3s; } .is-figure:nth-child(7) { animation-delay: .36s; }
+ .is-curtain img { animation: is-peek 1.4s .3s both ease-out; }
+ @keyframes is-beam { from { opacity: 0; } } @keyframes is-enter { from { opacity: 0; transform: translateY(26px); } } @keyframes is-peek { from { transform: translateY(40px); opacity: 0; } }
+}
+@media (min-width: 1700px) { .is-acts { min-height: 660px; } .is-act { height: 660px; } .is-figure img { height: 430px; } }
+@media (max-width: 1100px) and (min-width: 701px) { .is-figure img { height: 290px; } .is-names { min-height: 112px; padding-inline: 4px; } .is-names b, .is-names i { font-size: .95rem; } }
+@media (max-width: 700px) {
+ .is-dial i { font-size: .9rem; } .is-dial label > span { padding-inline: 1px; }
+ .is-acts { min-height: 0; } .is-act { display: none; height: auto; min-height: 500px; padding: 84px 6px 12px; }
+ .is-head { padding: 2px 14px 10px; } .is-head p { font-size: 1rem; }
+ .is-cast { position: static; display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px 2px; width: auto; }
+ .is-figure { grid-column: span 4; } .is-figure.is-thenardiers, .is-cast[data-count="2"] .is-figure { grid-column: span 6; } .is-thenardiers ~ :is(.is-fantine, .is-javert), .is-cast[data-count="7"] .is-figure:not(.is-thenardiers) { grid-column: span 3; }
+ .is-figure [aria-pressed=true]::before { width: 190px; height: 300px; margin-left: -95px; } .is-figure { position: relative; } .is-figure:has([aria-pressed=true]) { z-index: -1; }
+ .is-cast[data-count="1"] .is-figure { grid-column: 3 / span 8; }
+ .is-figure img { height: 168px; max-width: 118%; } .is-cast[data-count="1"] .is-figure img, .is-cast[data-count="2"] .is-figure img { height: 290px; }
+ .is-names { min-height: 74px; padding: 6px 4px; } .is-names b { font-size: 1rem; } .is-names i { font-size: .95rem; }
+ .is-2027 { min-height: 480px; } .is-curtain img { height: 220px; margin-left: -38px; }
+ .israel-page:has(:checked) section.is-tale { grid-template-columns: minmax(0, 1fr); gap: 0; }
+ .is-listen ul { grid-template-columns: minmax(0, 1fr); gap: 30px; } .is-listen li { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto 1fr; justify-items: start; column-gap: 16px; text-align: start; } .is-singers { grid-row: 1 / 4; height: 210px; margin: 0; } .is-singers img { height: 78%; } .is-singers:has(img + img) img { height: 50%; } .is-singers img + img { margin-inline-start: -22px; }
+ .is-shelf { padding-inline: 4px; gap: 8px; } .is-shelf label { flex: 1 1 0; } .is-shelf label > span { height: 190px; padding: 14px 8px 12px; } .is-shelf i { font-size: 1.05rem; } .is-shelf b { font-size: 1rem; }
+}
+@media (forced-colors: active) { .is-dial :checked + span, .is-shelf :checked + span, .is-figure [aria-pressed=true] { outline: 3px solid Highlight; } .is-dial label > span::before { border-color: CanvasText; } }
+@media print { [data-pick] { display: block !important; } .is-stage { display: none; } }
