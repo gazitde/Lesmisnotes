@@ -73,6 +73,7 @@ html .sv { --shift: 6vw; --seat-x: .5; --seat-y: -1.15; --seat-z: 10; --up: 7deg
 .sv-links { display: flex; flex-wrap: wrap; gap: 0 26px; } .sv .sv-foot a { display: inline-flex; align-items: center; min-height: 44px; color: #ffe3b6; }
 .sv-access summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #fff4e0; cursor: pointer; } .sv .sv-access summary::before { background-color: #fff4e0; } .sv-access p { max-width: 75ch; margin: 4px 0 10px; }
 
+.piece-seat-view .classic-room a { display: inline-flex; align-items: center; min-height: 44px; } .piece-seat-view .classic-list h4 { margin: 12px 0 4px; font-size: 1.1rem; }
 @media (max-width: 1000px) {
   html .sv { --shift: 0px; } html[dir=rtl] .sv { --shift: 0px; }
   .sv-view { height: 430px; font-size: 62px; } html .sv { --far: 7.2em; } .sv-view::after { background: linear-gradient(#070c12, #070c12b0 16%, #070c1200 34%), linear-gradient(to top, #070c12, #070c1200 12%); }

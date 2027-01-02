@@ -27,7 +27,7 @@ window.ViewBar={on,
   function draw(byHand){const c=on();sw.setAttribute('aria-pressed',c);if(c===!!room)return;
    if(c){room=document.createElement('div');room.className='classic-room';const chosen=get?.();live=classic(room,chosen)||{};bar.before(room);for(const p of parts)p.classList.add('vb-off');live.ready?.()}
    else{const chosen=live?.get?.();live?.end?.();live=null;room.remove();room=null;for(const p of parts)p.classList.remove('vb-off');if(chosen!==undefined)set?.(chosen)}
-   if(byHand){const top=(room||parts[0])?.getBoundingClientRect().top;if(top<70)window.scrollBy(0,top-90)}}
+   if(byHand){const top=(room||parts[0])?.getBoundingClientRect().top;if(top<70||top>innerHeight*.6)window.scrollBy(0,top-90)}}
   const click=e=>{const how=e.target.closest('[data-vb-how]');if(how){const line=bar.querySelector('.vb-line');line.hidden=!line.hidden;how.setAttribute('aria-expanded',!line.hidden);return}
    if(e.target.closest('[data-vb-switch]')){draw.hand=true;window.Comfort?.view(!on());draw.hand=false;sw.focus({preventScroll:true})}};
   const change=()=>draw(draw.hand);bar.addEventListener('click',click);window.addEventListener('viewchange',change);draw();
@@ -35,4 +35,8 @@ window.ViewBar={on,
 };
 // Filter chips for a classic list: one choice out of a few. items: [[value,label,count]]
 window.ViewBar.chips=(name,label,items,chosen)=>`<fieldset class="classic-chips"><legend>${label}</legend>${items.map(([v,text,n])=>`<label><input type="radio" name="${name}" value="${v}"${v===chosen?' checked':''}><span>${text}${n==null?'':` <small>${n}</small>`}</span></label>`).join('')}</fieldset>`;
+// The scene and the list hold the same places. While the list is on, their addresses (ids, search marks) are the list's. Returns the way back.
+window.ViewBar.lend=(nodes,...names)=>{const kept=[...nodes].flatMap(n=>names.filter(a=>n.hasAttribute(a)).map(a=>[n,a,n.getAttribute(a)]));for(const [n,a] of kept)n.removeAttribute(a);return ()=>{for(const [n,a,v] of kept)n.setAttribute(a,v)}};
+// Brings a linked place into view, in the scene or in the list.
+window.ViewBar.land=n=>{if(n){n.setAttribute('tabindex','-1');n.focus({preventScroll:true});n.scrollIntoView({block:'start'})}};
 })();

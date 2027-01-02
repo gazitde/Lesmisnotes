@@ -29,7 +29,23 @@ function html(ctx){
 <div class="yl-sky"><div class="yl-months" role="group" aria-label="${t('חודשים','Months')}">${LEN.map((_,m)=>`<button type="button" data-yl-go="${START[m]}">${he?HE[m]:EN[m].slice(0,3)}</button>`).join('')}</div>
 <div class="yl-wires" data-yl="wires">${LEN.map((len,m)=>`<div class="yl-wire">${wire}<div class="yl-days">${Array.from({length:len},(_,i)=>{const n=START[m]+i,x=all[n-1];return `<a data-reader-link class="p${x.part}${k.done.has(x.id)?' is-read':''}${n===at?' is-on':''}${n===now?' is-today':''}" style="--s:${sag(i)}" href="${esc(href(x))}" aria-label="${date(n)} · ${t('פרק','Chapter')} ${n}">${i+1}</a>`}).join('')}</div></div>`).join('')}</div></div>
 <div class="yl-parts" role="group" aria-label="${t('חמשת חלקי הרומן','The five parts of the novel')}">${k.parts.map(p=>{const from=all.findIndex(x=>x.part===p.part)+1;return `<button type="button" class="p${p.part}" data-yl-go="${from}" aria-pressed="${p.part===c.part}"><i aria-hidden="true"></i><span><b>${esc(p.label[ctx.lang])}</b> <em>${esc(title(p))}</em><small>${t('מ־','from ')}${date(from)}</small></span></button>`}).join('')}</div>
-${k.done.size?`<p class="yl-read">${t('הפרקים שסימנתם כנקראו מאירים בלבן.','The chapters you marked as read shine white.')}</p>`:''}</div></section></div>`;
+${k.done.size?`<p class="yl-read">${t('הפרקים שסימנתם כנקראו מאירים בלבן.','The chapters you marked as read shine white.')}</p>`:''}</div></section></div>${ViewBar.html({lang:ctx.lang,how:['כל אור הוא יום אחד בשנה ופרק אחד ברומן. לחצו על אור, על שם של חודש או על אחד החלקים, ותראו את התאריך ואת הפרק שלו. משם אפשר לפתוח את הפרק.','Each light is one day of the year and one chapter of the novel. Press a light, a month or a part to see its date and its chapter. From there you can open the chapter.']})}`;
+}
+// The classic view: one month at a time, a line for each day.
+function classic(room,ctx,at){
+ const S=say(ctx),{k,he,t}=S,all=k.chapters,now=today();
+ room.innerHTML=`<h2>${t('לוח הקריאה, חודש אחר חודש','The reading calendar, month by month')}</h2><p>${t('365 פרקים, אחד לכל יום. אפשר להצטרף בכל יום.','365 chapters, one for each day. You can join on any day.')}</p>
+<div class="yl-find"><label class="classic-find">${t('חודש','Month')}<select name="month">${LEN.map((_,m)=>`<option value="${START[m]}">${(he?HE:EN)[m]}</option>`).join('')}</select></label>
+<label class="classic-find">${t('לקפוץ לתחילת חלק','Go to the start of a part')}<select name="part"><option value="">${t('בחרו חלק','Choose a part')}</option>${k.parts.map(p=>`<option value="${all.findIndex(x=>x.part===p.part)+1}">${esc(p.label[ctx.lang])}: ${esc(S.title(p))}</option>`).join('')}</select></label>
+<label class="classic-find">${t('לחפש לפי מספר הפרק, 1 עד 365','Find by chapter number, 1 to 365')}<input type="number" name="day" min="1" max="365" inputmode="numeric"></label></div>
+${now?`<p><button type="button" class="btn secondary">${t('חזרה להיום','Back to today')}</button></p>`:''}<p class="classic-count" role="status"></p>
+<table class="classic-table"><thead><tr><th scope="col">${t('תאריך','Date')}</th><th scope="col">${t('הפרק','Chapter')}</th><th scope="col">${t('קישורים','Links')}</th></tr></thead><tbody></tbody></table>`;
+ const month=room.querySelector('[name=month]'),body=room.querySelector('tbody'),count=room.querySelector('.classic-count');
+ const row=n=>{const c=all[n-1];return `<tr data-day="${n}"${n===at?' aria-current="true"':''}><th scope="row">${S.date(n)}${n===now?` (${t('היום','today')})`:''}</th><td>${S.place(c)}<br>${t(`פרק ${n} מתוך 365`,`Chapter ${n} of 365`)}${k.done.has(c.id)?`. ${t('קראתם','Read')} ✓`:''}</td><td><a data-reader-link href="${esc(S.href(c))}">${t('למדריך לפרק','Chapter notes')}</a> <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${t('לפרק עצמו, באנגלית','Read the chapter')}<span class="sr-only">${t(' (נפתח בלשונית חדשה)',' (opens in a new tab)')}</span></a></td></tr>`};
+ function show(n,move){at=Math.max(1,Math.min(365,n));const {m}=spot(at);month.value=String(START[m]);body.innerHTML=Array.from({length:LEN[m]},(_,i)=>row(START[m]+i)).join('');count.textContent=`${(he?HE:EN)[m]}: ${LEN[m]} ${t('פרקים','chapters')}`;if(move)body.querySelector('[aria-current]').scrollIntoView({block:'center'})}
+ room.addEventListener('change',e=>{const n=+e.target.value;if(n)show(n,e.target!==month);if(e.target.name==='part')e.target.value=''});
+ room.querySelector('button')?.addEventListener('click',()=>show(now,true));show(at);
+ return {get:()=>at};
 }
 function mount(el,ctx){
  const S=say(ctx),{k,he,t}=S,now=today(),all=k.chapters,get=n=>el.querySelector(`[data-yl="${n}"]`),box=get('wires');if(!box)return;
@@ -52,10 +68,11 @@ function mount(el,ctx){
  // A finger is wider than a light, so the nearest one answers.
  const near=e=>{const m=Math.max(0,rows.findIndex(r=>e.clientY<r.getBoundingClientRect().bottom)),last=e.clientY>=rows[11].getBoundingClientRect().bottom?11:m,r=rows[last].getBoundingClientRect(),x=(he?r.right-e.clientX:e.clientX-r.left)/r.width*31;return START[last]+Math.max(0,Math.min(LEN[last]-1,Math.floor(x)))};
  const down=e=>{if(e.button)return;drag=true;if(e.pointerType==='mouse'){box.setPointerCapture?.(e.pointerId);show(near(e))}},move=e=>{if(drag){const n=near(e);if(n!==at)show(n)}},up=()=>{drag=false};
- const click=e=>{const b=e.target.closest('button');if(b){const n=b.dataset.ylGo?+b.dataset.ylGo:{prev:at-1,next:at+1,now:now||1}[b.dataset.yl];if(n)show(n,true)}else if(box.contains(e.target)){e.preventDefault();show(near(e))}};
+ const click=e=>{if(!e.target.closest('.yl'))return;const b=e.target.closest('button');if(b){const n=b.dataset.ylGo?+b.dataset.ylGo:{prev:at-1,next:at+1,now:now||1}[b.dataset.yl];if(n)show(n,true)}else if(box.contains(e.target)){e.preventDefault();show(near(e))}};
  box.addEventListener('keydown',key);box.addEventListener('pointerdown',down);box.addEventListener('pointermove',move);['pointerup','pointercancel','lostpointercapture'].forEach(x=>box.addEventListener(x,up));el.addEventListener('click',click);
  const see='IntersectionObserver' in window?new IntersectionObserver(([x])=>el.classList.toggle('is-seen',x.isIntersecting)):null;see?.observe(el);
- show(at);return ()=>see?.disconnect();
+ show(at);const bar=ViewBar.mount(el,{stage:el.querySelector('.yl'),get:()=>at,set:n=>show(n),classic:(room,n)=>classic(room,ctx,n)});
+ return ()=>{bar();see?.disconnect()};
 }
-Piece('year-lights',{html,mount});
+Piece('year-lights',{html,mount,classic});
 })();

@@ -17,7 +17,7 @@
 .ec-moment label:hover span { background: #ffffff1a; } .ec-moment :checked + span { background: #ffd9a0; color: #221505; } .ec-moment :checked + span time { color: inherit; font-weight: 800; } .ec-moment :focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
 .ec-more { padding: 10px 18px 16px; line-height: 1.55; } .ec-more ul { margin: 0; padding-inline-start: 1.1em; } .ec-more li { margin: 0 0 4px; } .ec-more p, .ec-more h3 { max-width: none; margin: 0 0 6px; } .ec-more h3 { font-size: 1rem; color: var(--spot, #ffd9a0); } .ec-more [class^=fact-] { background: none !important; }
 @supports selector(:has(*)) { .ec-moment:not(:has(:checked)) .ec-more { display: none; } }
-.ec-sources { display: flex; flex-wrap: wrap; gap: 0 20px; } .ec .ec-sources a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; color: #ffe3b6; }
+.ec-sources { display: flex; flex-wrap: wrap; gap: 0 20px; } .ec .ec-sources a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; color: #ffe3b6; }
 
 /* The clock */
 .ec-clock { position: relative; justify-self: center; width: min(100%, 680px); aspect-ratio: 1; user-select: none; filter: drop-shadow(0 26px 40px #000a); }
@@ -45,8 +45,9 @@
 .ec-strip { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 22px; border-top: 1px solid #ffffff38; }
 .ec-strip article { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 34px; align-items: center; } .ec-strip h3 { margin: 0; font-size: 1.5rem; color: inherit; } .ec-strip h3 b { margin-inline-start: 6px; color: var(--spot, #ffd9a0); } .ec-strip p { max-width: none; margin: 0; line-height: 1.5; } .ec-strip .ec-sources { grid-column: 2; }
 .ec-strip button { min-height: 48px; padding: 8px 24px; border: 2px solid #ffd9a0; border-radius: 30px; background: none; color: #fff4e0; font: inherit; font-weight: 700; cursor: pointer; } .ec-strip button:hover { background: #ffd9a0; color: #221505; }
-.ec-scope { font-size: .95rem; color: #d8cdb7; }
+.ec-scope { font-size: 1rem; color: #d8cdb7; }
 
+.piece-evening-clock .classic-table ul { margin: 0; padding-inline-start: 1.1em; } .piece-evening-clock .classic-table h3 { margin: 10px 0 4px; font-size: 1.1rem; } .piece-evening-clock .classic-table td p { margin: 0 0 6px; } .piece-evening-clock .classic-table [data-time] { font-weight: 700; }
 @media (max-width: 1000px) {
   .ec { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding: 30px 18px 24px; }
   .ec-clock { align-self: center; width: min(100%, 420px); } .ec-side { display: contents; } .ec-side > * { order: 2; } .ec-side h2, .ec .fact-runtime { order: 0; } .ec .fact-runtime { margin-top: -14px; } .ec-clock { order: 1; } .ec-strip { order: 3; }

@@ -11,7 +11,12 @@ function html(ctx){
  return `<section class="it" aria-labelledby="inn-table-title"><div class="it-room" aria-hidden="true"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/sets/inn-p.webp"><img src="/assets/sets/inn.webp" width="1760" height="992" alt="" loading="lazy" decoding="async"></picture></div>
 <div class="it-copy"><p class="it-sign" lang="fr" dir="ltr">Au Sergent de Waterloo</p><h2 id="inn-table-title">${t('האירוח מפוקפק. במטבח שלכם, אתם בעלי הבית.','The hospitality is questionable. In your kitchen, you’re in charge.')}</h2><p>${h(d.intro)}</p></div>
 <figure class="it-guest"><img data-it="guest" src="/assets/cast/bishop-s.webp" srcset="/assets/cast/bishop-s.webp 1x, /assets/cast/bishop.webp 2x" width="205" height="480" alt="" loading="lazy" decoding="async"><figcaption data-it="says">${h(d.recipes[0].novelFoodLabel)}</figcaption></figure>
-<div class="it-table"><nav class="it-dishes" aria-label="${t('בחירת מנה','Choose a dish')}">${d.recipes.map((r,i)=>{const [f,w,hh]=SIZE[r.id];return `<a class="it-dish is-${f}${i?'':' is-on'}" href="#recipe-${esc(r.id)}" data-recipe-jump="${esc(r.id)}"${i?'':' aria-current="true"'}><span class="it-plate"><img src="/assets/set/${f}.webp" width="${w}" height="${hh}" alt="" loading="lazy" decoding="async"></span><span class="it-card"><b>${h(r.title)}</b><small>${r.minutes} ${t('דקות','minutes')}</small></span></a>`}).join('')}</nav></div></section>`;
+<div class="it-table"><nav class="it-dishes" aria-label="${t('בחירת מנה','Choose a dish')}">${d.recipes.map((r,i)=>{const [f,w,hh]=SIZE[r.id];return `<a class="it-dish is-${f}${i?'':' is-on'}" href="#recipe-${esc(r.id)}" data-recipe-jump="${esc(r.id)}"${i?'':' aria-current="true"'}><span class="it-plate"><img src="/assets/set/${f}.webp" width="${w}" height="${hh}" alt="" loading="lazy" decoding="async"></span><span class="it-card"><b>${h(r.title)}</b><small>${r.minutes} ${t('דקות','minutes')}</small></span></a>`}).join('')}</nav></div></section>${ViewBar.html({lang:ctx.lang,how:['לחצו על מנה בשולחן, והמתכון המלא שלה ייפתח מתחת לשולחן. הכפתור ״מבשלים, שלב אחרי שלב״ מראה בכל פעם שלב אחד, באותיות גדולות.','Press a dish on the table and its full recipe opens below the table. The button “Cook it, step by step” shows one step at a time, in large letters.']})}`;
+}
+// The classic view: a plain menu. The recipes, with every ingredient and step, already stand below it as text.
+function classic(room,ctx,at){
+ const d=window.RECIPE_CONTENT,t=(a,b)=>ctx.lang==='he'?a:b,h=v=>esc(v[ctx.lang]);
+ room.innerHTML=`<h2>${t('התפריט','The menu')}</h2><p>${h(d.intro)}</p><p>${t('לחצו על מנה כדי לפתוח את המתכון שלה. המצרכים והשלבים כתובים מתחת לרשימה.','Press a dish to open its recipe. The ingredients and the steps are written below the list.')}</p><ul class="classic-list">${d.recipes.map(r=>`<li><a href="#recipe-${esc(r.id)}" data-recipe-jump="${esc(r.id)}"${r.id===at?' aria-current="true"':''}>${h(r.title)}</a><small>${h(r.course)}. ${r.minutes} ${t('דקות','minutes')}, ${h(r.servings)}. ${h(r.novelFoodLabel)}</small></li>`).join('')}</ul>`;
 }
 // The times a step states. For a range the first number is when to look, and the last is said beside it.
 function times(text,he){
@@ -20,8 +25,8 @@ function times(text,he){
 // One sentence to a line, word for word.
 const lines=text=>text.split(/(?<=\.)\s+(?=\S)/);
 function mount(el,ctx){
- const he=ctx.lang==='he',t=(a,b)=>he?a:b,data=window.RECIPE_CONTENT,page=el.closest('.inn-page')||document,links=[...el.querySelectorAll('[data-recipe-jump]')],cards=[...page.querySelectorAll('[data-recipe-card]')],abort=new AbortController(),on=(x,n,f,o)=>x.addEventListener(n,f,{signal:abort.signal,...o});
- function choose(id){if(!cards.some(c=>c.dataset.recipeCard===id))return;for(const c of cards)c.hidden=c.dataset.recipeCard===id?false:'until-found';for(const a of links){const now=a.dataset.recipeJump===id;a.classList.toggle('is-on',now);if(now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}guest(id)}
+ const he=ctx.lang==='he',t=(a,b)=>he?a:b,data=window.RECIPE_CONTENT,page=el.closest('.inn-page')||document,links=()=>[...el.querySelectorAll('[data-recipe-jump]')],cards=[...page.querySelectorAll('[data-recipe-card]')],abort=new AbortController(),on=(x,n,f,o)=>x.addEventListener(n,f,{signal:abort.signal,...o});
+ function choose(id){if(!cards.some(c=>c.dataset.recipeCard===id))return;for(const c of cards)c.hidden=c.dataset.recipeCard===id?false:'until-found';for(const a of links()){const now=a.dataset.recipeJump===id;a.classList.toggle('is-on',now);if(now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}guest(id)}
  function guest(id){const [who,w]=GUEST[id],img=el.querySelector('[data-it=guest]');el.querySelector('[data-it=says]').textContent=data.recipes.find(r=>r.id===id).novelFoodLabel[ctx.lang];if(img.src.includes('/'+who+'-s.'))return;img.srcset='';img.width=w;img.src=`/assets/cast/${who}-s.webp`;img.srcset=`/assets/cast/${who}-s.webp 1x, /assets/cast/${who}.webp 2x`;img.style.animation='none';void img.offsetWidth;img.style.animation=''}
  const fromHash=()=>{const id=(location.hash||'').match(/^#recipe-([\w-]+)$/)?.[1];if(id)choose(id);return id};
  choose(fromHash()||cards[0]?.dataset.recipeCard);if(fromHash())document.getElementById('recipe-'+fromHash())?.scrollIntoView({block:'start',behavior:'instant'});
@@ -30,7 +35,9 @@ function mount(el,ctx){
  // The browser's own search in the page opens the recipe that holds the words.
  for(const c of cards)on(c,'beforematch',()=>choose(c.dataset.recipeCard));
  // Arrow keys walk along the table.
- on(el,'keydown',e=>{const i=links.indexOf(e.target.closest('[data-recipe-jump]')),n=i<0?null:{ArrowRight:i+(he?-1:1),ArrowLeft:i+(he?1:-1),Home:0,End:links.length-1}[e.key];if(n!=null&&links[n]){e.preventDefault();links[n].focus()}});
+ on(el,'keydown',e=>{const now=e.target.closest('[data-recipe-jump]'),row=now?[...now.closest('nav,ul').querySelectorAll('[data-recipe-jump]')]:[],i=row.indexOf(now),n=i<0?null:{ArrowRight:i+(he?-1:1),ArrowLeft:i+(he?1:-1),Home:0,End:row.length-1}[e.key];if(n!=null&&row[n]){e.preventDefault();row[n].focus()}});
+
+ const bar=ViewBar.mount(el,{stage:el.querySelector('.it'),classic:room=>classic(room,ctx,cards.find(c=>!c.hidden)?.dataset.recipeCard)});
 
  /* ---- cooking ---- */
  let box=null,recipe=null,at=0,timers=[],tick=0,lock=null,sound=false,audio=null,opener=null;
@@ -80,7 +87,7 @@ function mount(el,ctx){
  on(page,'click',e=>{const b=e.target.closest('[data-recipe-cook]');if(!b)return;const r=data.recipes.find(x=>x.id===b.dataset.recipeCook);if(!r)return;if(!box)build();if(recipe!==r){recipe=r;at=0;timers=[]}opener=b;draw();box.showModal();q('.ck-body h3')?.focus({preventScroll:true});wake()});
  on(document,'visibilitychange',()=>{if(!document.hidden){wake();beat()}});
  label();
- return ()=>{abort.abort();clearInterval(tick);rest();audio?.close?.().catch?.(()=>{});box?.remove()};
+ return ()=>{bar();abort.abort();clearInterval(tick);rest();audio?.close?.().catch?.(()=>{});box?.remove()};
 }
-Piece('inn-table',{html,mount});
+Piece('inn-table',{html,mount,classic});
 })();

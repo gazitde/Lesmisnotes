@@ -39,3 +39,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .it *, .ck * { transition: none !important; animation: none !important; } }
 @media print { .ck { display: none !important; } }
+
+/* The bar stands between the table and the open recipe, so the recipe no longer climbs onto the table. */
+.piece-inn-table + .inn-recipes > .inn-recipe { margin-top: 0 !important; } .piece-inn-table .classic-list a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; margin-inline-start: -10px; border-radius: 10px; font-size: 1.15rem; font-weight: 700; } .piece-inn-table .classic-room { margin-top: 20px; }
+@media print { .piece-inn-table .classic-room { display: none; } }

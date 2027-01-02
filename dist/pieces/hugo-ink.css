@@ -20,6 +20,7 @@
   .ink-in { padding: 48px 20px 40px; } .ink-wall { justify-content: start; gap: 30px; margin: 26px -20px 0; padding: 8px 20px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; }
   .ink-frame { flex: none; width: min(82vw, calc(250px * var(--w) / var(--h))); scroll-snap-align: start; } .ink-words { margin-top: 12px; } .ink-words > div { grid-template-columns: minmax(0, 1fr); align-content: start; } .ink-frame b { margin-top: 18px; font-size: 1rem; }
 }
+.piece-hugo-ink .classic-list img { display: block; width: auto; max-width: min(100%, 620px); max-height: 460px; height: auto; margin-block: 4px 14px; } .piece-hugo-ink .classic-list a { display: inline-block; padding: 6px 0; margin-inline-end: 14px; }
 @media (scripting: none) { .ink-words > div { grid-area: auto; visibility: visible; margin-bottom: 26px; } }
 
 .hugo-read { padding-block: 72px 64px; }

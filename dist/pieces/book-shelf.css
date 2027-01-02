@@ -55,6 +55,10 @@
 .bs .chapter-progress progress { appearance: none; height: 12px; margin: 0; border: 0; border-radius: 9px; background: #ffffff2e; overflow: hidden; } .bs .chapter-progress progress::-webkit-progress-bar { background: #ffffff2e; } .bs .chapter-progress progress::-webkit-progress-value { background: linear-gradient(90deg, #e0343f, #ffb469); } .bs .chapter-progress progress::-moz-progress-bar { background: #ff8a5c; }
 .bs .chapter-progress-explanation { display: none; } .bs .chapter-progress-storage { grid-column: 1 / -1; color: #cdd7d9; font-size: .98rem; } .bs .chapter-progress-storage .text-button { color: var(--spot); }
 
+/* the plain contents */
+.piece-book-shelf .classic-room [hidden] { display: none; } .piece-book-shelf .classic-list [data-book] { padding-block: 6px; } .piece-book-shelf .classic-list ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.piece-book-shelf .classic-list ol a { display: grid; place-items: center; min-width: 48px; min-height: 44px; padding: 0 6px; border-radius: 8px; } .piece-book-shelf .classic-list ol [aria-current] { outline: 2px solid #b3202c; } .piece-book-shelf .classic-list > li > a, .piece-book-shelf [data-book] > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
 /* a volume opens like a book */
 @keyframes bs-left { from { transform: perspective(1500px) rotateY(82deg); } } @keyframes bs-right { from { transform: perspective(1500px) rotateY(-82deg); } } @keyframes bs-in { from { opacity: 0; } } @keyframes bs-up { from { transform: translateY(70px); opacity: 0; } }
 .is-opening .bs-pages::before { animation: bs-left .6s cubic-bezier(.3, .8, .3, 1) both; } .is-opening .bs-pages::after { animation: bs-right .6s cubic-bezier(.3, .8, .3, 1) both; } .is-opening .bs-pages > li { animation: bs-in .35s .3s both; } .is-opening .bs-title img { animation: bs-up .6s .2s cubic-bezier(.2, .9, .3, 1.15) both; }

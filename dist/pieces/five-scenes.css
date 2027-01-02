@@ -26,7 +26,7 @@
 }
 .fs .curtain-stop-content { padding: 0; } .fs .curtain-stop-content p { max-width: none; margin: 0 0 12px; font-size: 1.1rem; line-height: 1.6; color: #fff4e0; }
 .fs .curtain-stop-content .fs-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; } .fs .fs-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; color: #ffe3b6; }
-.fs .curtain-stop-content .source-caution { margin: 2px 0 0; font-size: .95rem !important; color: #ffc9bd; }
+.fs .curtain-stop-content .source-caution { margin: 2px 0 0; color: #ffc9bd; }
 .fs-years { display: flex; flex-wrap: wrap; gap: 8px 30px; margin: 4px 0 16px; padding: 0; list-style: none; } .fs-years b { display: block; font: 800 clamp(2.2rem, 3vw, 3.2rem)/1 LesMisSerif, Georgia, serif; } .fs-years li { font-size: 1.05rem; } .fs-years li:first-child b { color: #a9bac6; text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: #e0343f; } .fs-years li:last-child b { color: #ff9d8f; }
 .fs .safe-character-intros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0 0 12px; } .fs .safe-character-intros > div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid #ffffff38; } .fs .safe-character-intros dt { font-weight: 800; color: #ffd9a0; } .fs .safe-character-intros dd { margin: 0; line-height: 1.45; }
 /* Who sings, and who listens */
@@ -34,6 +34,7 @@
 .is-watch-the-scale[data-listener] .is-marius { filter: drop-shadow(0 0 30px #ffe0a08c); } .is-watch-the-scale[data-listener] .is-cosette { filter: brightness(.34); } .is-watch-the-scale .is-cosette { filter: drop-shadow(0 0 30px #ffe0a08c); }
 .fs-light { min-height: 48px; margin: 4px 0 10px; padding: 8px 24px; border: 2px solid #ffd9a0; border-radius: 30px; background: #0c1822; color: #fff4e0; font: inherit; font-weight: 700; cursor: pointer; } .fs-light[aria-pressed=true], .fs-light:hover { background: #ffd9a0; color: #221505; } .fs-light:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
+.piece-five-scenes .classic-list a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 24px; } .piece-five-scenes .classic-list dt { font-weight: 700; } .piece-five-scenes .classic-list dd { margin: 0 0 8px; }
 @media (max-width: 1180px) {
   html[dir=rtl] .fs { --near: 90deg; }
   .fs header { padding: 32px 18px 20px; }
