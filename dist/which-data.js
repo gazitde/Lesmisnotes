@@ -63,7 +63,7 @@ const PLACES=[
  {kind:'beside',q:['מסיבה שאתם לא מכירים בה אף אחד. ליד מי נעמדים?','A party where you know nobody. Who do you stand next to?'],a:[
   a('זו שלבד ליד הדלת','The one alone by the door','נעמדתם ליד מי שעמדה לבד','stood next to somebody who was on her own','fantine','היא תזכור את זה. תאמינו לי.','She’ll remember it. Believe me.','magloire'),
   a('זה שכולם צוחקים סביבו','The one everybody’s laughing with','נעמדתם איפה שצוחקים','stood where the laughing was','thenardiers','מקום מצוין. שם אף אחד לא מסתכל על הכיסים.','Excellent spot. Nobody there is minding their pockets.','courfeyrac'),
-  a('זה שלא מאמין לאף מילה','The one who doesn’t believe a word','בחרתם לעמוד ליד מי שלא מאמין לאף מילה','chose to stand by the one who didn’t believe a word','enjolras','אותו? תשאירו לי אותו לעשר דקות.','Him? Leave him to me for ten minutes.','grantaire'),
+  a('זה שלא מאמין לאף מילה','The one who doesn’t believe a word','בחרתם לעמוד ליד מי שלא מאמין לאף מילה','chose to stand by the one who didn’t believe a word','enjolras','אותו? הוא לא מאמין בכלום. אני מאמין בשביל שנינו.','Him? He believes in nothing. I believe enough for both of us.','grantaire'),
   a('זה שמדבר עם העציץ','The one talking to the plant','נעמדתם ליד מי שדיבר עם העציץ','stood next to the one talking to a plant','cosette','ומה העציץ ענה?','And what did the plant say?','mabeuf')]},
  {kind:'beside',q:['רכבת, וארבעה מקומות פנויים. ליד מי יושבים?','A train with four free seats. Who do you sit next to?'],a:[
   a('הילד שנוסע לבד','The boy travelling alone','ישבתם ליד הילד שנסע לבד','sat next to a boy who was travelling alone','valjean','תשאלו אותו אם יש לו כסף לדרך חזרה.','Ask him if he has the fare home.','gervais'),
