@@ -17,13 +17,11 @@ const exposed = `window.__review = {
   primeVisit() {
     P.choose({ functional: false, analytics: false, media: false });
     checked = ['stars', 'prayer'];
-    quizRun = Q.select(Q.start(R.quiz, 'story', 5), 2);
-    quizInitialized = true;
     sourceSearch = 'gutenberg'; sourceTopic = 'all'; sourceLimit = 24;
     save('barricade-listening', JSON.stringify(checked));
-    save('barricade-quiz-run', JSON.stringify(quizRun));
+    save('barricade-quiz-run', JSON.stringify(window.QuizEngine.select(window.QuizEngine.start(R.quiz, 'story', 5), 2)));
   },
-  visit() { return { checked, quizRun, sourceSearch, sourceTopic,
+  visit() { return { checked, sourceSearch, sourceTopic,
     functional: P.allowed('functional'),
     memoryQuiz: P.get('barricade-quiz-run'),
     memoryChecks: P.get('barricade-listening'), spoiler }; },
@@ -57,7 +55,7 @@ function boot(language = 'en', route = 'home') {
   };
   ctx.window = ctx; ctx.scrollTo = () => {}; ctx.addEventListener = () => {};
   vm.createContext(ctx);
-  for (const name of ['research', 'extras', 'quiz-engine', 'seo', 'policies', 'privacy',
+  for (const name of ['research', 'extras', 'quiz-engine', 'quiz-more', 'seo', 'policies', 'privacy',
     'site-config', 'analytics', 'places-data', 'places', 'recipes-data', 'recipes', 'search']) {
     vm.runInContext(fs.readFileSync(path.join(repo, `dist/${name}.js`), 'utf8'), ctx);
   }

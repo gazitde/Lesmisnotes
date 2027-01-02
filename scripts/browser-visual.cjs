@@ -85,13 +85,13 @@ const dir=path.join(process.env.SEARCH_ARTIFACT_DIR||'test-results','visual');
    }
    if(route==='quiz'){
     if(await page.locator('[data-action="quiz-change"]').count())await page.locator('[data-action="quiz-change"]').first().click();
-    await page.locator('[data-quiz-length="5"]').click();await page.locator('[data-action="quiz-start"]').click();
-    check(await page.locator('.quiz-question-heading').count()>0,`Quiz question visible ${lang} ${width}`);
+    if(!await page.locator('[data-quiz-length="5"]').count())await page.locator('[data-action="quiz-pick"]').click();await page.locator('[data-quiz-length="5"]').click();await page.locator('[data-action="quiz-start"]').click();
+    check(await page.locator('#quiz-question-title').count()>0,`Quiz question visible ${lang} ${width}`);
     check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),`Quiz question fits ${lang} ${width}`);
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(dir,`${lang}-quiz-question-${width}.png`),fullPage:true});
     for(let i=0;i<5;i++){await page.locator('[data-quiz-option]').first().click();await page.locator('[data-action="quiz-next"]').click();}
-    check(await page.locator('.result-main').count()>0,`Quiz result visible ${lang} ${width}`);
+    check(await page.locator('.qz-score').count()>0,`Quiz result visible ${lang} ${width}`);
     check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),`Quiz result fits ${lang} ${width}`);
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(dir,`${lang}-quiz-result-${width}.png`),fullPage:true});

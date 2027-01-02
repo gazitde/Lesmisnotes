@@ -296,13 +296,11 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 .story-figures { float: inline-end; width: 320px; height: 236px; margin: 0 0 14px; margin-inline-start: 34px; padding: 16px 10px 10px; border-radius: 20px; overflow: hidden; background: radial-gradient(70% 80% at 50% 70%, var(--c), transparent), linear-gradient(#0c1822 74%, #1f3a49 88%, #0c1822 88.4%); }
 .story-chapter::after { content: ''; display: block; clear: both; }
 .premise-figure { height: 220px; margin-bottom: 18px; padding: 14px 8px 12px; overflow: hidden; border-radius: 18px; background: radial-gradient(70% 80% at 50% 70%, var(--c), transparent), linear-gradient(#0c1822 74%, #1f3a49 88%, #0c1822 88.4%); }
-.quiz-track:has(.figure-group) { min-height: 178px; } .track-emblem:has(.figure-group) { display: block; height: 156px; inset-block: auto 8px; top: auto; width: auto; } .track-emblem .figure-group { height: 100%; }
-.quiz-reaction { float: inline-end; height: 130px; margin-inline-start: 18px; } .quiz-explanation::after { content: ''; display: block; clear: both; }
-.badge-art .figure-group { height: 230px; }
+
 @media (max-width: 860px) {
   .scene-stage { height: 200px; }
   .story-figures { float: none; width: 100%; height: 200px; margin-inline: 0; }
-  .track-emblem:has(.figure-group) { height: 112px; }
+
 }
 @media (prefers-reduced-motion: reduce) { .scene-stage .cast-figure { animation: none; } }
 
@@ -409,7 +407,5 @@ html[dir=rtl] .sewers-call { --lamp-x: 38%; }
 @media (max-width: 680px) { .main .home-page .home-memory { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 16px; gap: 0 12px; } .main .home-page .home-memory:has(.saved-pages[open]) { flex-wrap: wrap; } .home-page .home-memory > *, .home-page .home-memory .text-button { flex: none; white-space: nowrap; } .home-page .home-memory .memory-resume-grid { flex-wrap: nowrap; } .home-page .home-memory .text-button { margin: 0; } .home-page .home-memory .saved-pages li { white-space: normal; } .home-page .home-memory h2, .home-page .home-memory .memory-resume-grid > a > span { display: none; } }
 .which-why { margin: 0 0 10px; color: #ffe3bd; font-size: 1.05rem; line-height: 1.5; max-width: 46ch; } .which-why b { color: #ffc46b; font-weight: 600; }
 .door-missed { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: #dbe5eb; } .door-book .door-missed .text-button { min-width: 44px; min-height: 44px; color: #ffd9ae; text-decoration: underline; text-underline-offset: 4px; }
-.quiz-setup .memory-line { color: #3f5160; } .quiz-setup .memory-line .text-button { color: #8f2b22; }
-.quiz-play .quiz-explanation .quiz-who { color: #a1351f; }
 
 .which-about { padding-top: 34px; } .which-about h2 + p { margin-top: 6px; } .which-names { display: flex; flex-wrap: wrap; gap: 4px 20px; } .which-names a { display: inline-flex; align-items: center; min-height: 44px; color: #0b2c56; } .which-about h2 { color: #0b2c56; }
