@@ -21,7 +21,7 @@ const FILMS={
 const film=id=>FILMS[id]||{set:'theatre',as:'film',cast:{}};
 const LINE=['fantine','eponine','valjean','javert','cosette','marius','enjolras','thenardiers'],START='screen-2012';
 const FEMALE=['fantine','eponine','cosette'];
-let now=START,role='valjean';
+let now=START,role='valjean',picked='';
 
 const tool=ctx=>{const i=ctx.lang==='he'?0:1,t=(he,en)=>i?en:he,h=v=>esc(typeof v==='object'&&v?v[ctx.lang]:v),x=p=>esc(p[i]);return {i,t,h,x,lang:ctx.lang,ctx}};
 const fig=(id,sizes)=>`<img src="/assets/cast/${id}-s.webp" srcset="/assets/cast/${id}-s.webp ${SIZE[id][0]}w, /assets/cast/${id}.webp ${Math.round(SIZE[id][0]*2.13)}w" sizes="${sizes}" width="${SIZE[id][0]}" height="${SIZE[id][1]}" alt="" loading="lazy" decoding="async">`;
@@ -38,24 +38,28 @@ function links(ids,T){const m=new Map([...(T.ctx.R.sources||[])].map(s=>[s.id,s]
 function card(s,T){const R=T.ctx.R,fam=R.screenFamilies.families.find(f=>f.id===R.screenFamilyMap[s.id]),trailer=s.trailerId&&R.trailers.items.find(x=>x.youtubeId===s.trailerId),out=(url,label)=>`<a class="rl-watch" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ${tab(T)}</a>`;
  return `<article class="screen-card" id="${esc(s.id)}" tabindex="-1"><p class="rl-base"><b>${esc(s.year)}</b><span class="screen-family">${T.h(fam?.label)}</span></p><h3>${T.h(s.title)}</h3><p class="format">${T.h(s.format)}</p><p>${T.h(s.summary)}</p><p class="lens"><b>${T.t('למה לשים לב','What to watch for')}</b> ${T.h(s.lens)}</p>${s.filmOnlyNote?`<aside class="screen-film-note"><h4>${T.h(s.filmOnlyNote.title)}</h4><p>${T.h(s.filmOnlyNote.body)}</p></aside>`:''}${s.watchUrl?`<p class="screen-watch">${out(s.watchUrl,T.t('לעמוד הצפייה הרשמי','Official viewing page'))} <small>${T.h(s.watchNote)}</small></p>`:''}${trailer?`<p class="screen-watch">${out(trailer.url,T.t('הטריילר הרשמי · STUDIOCANAL','Official trailer · STUDIOCANAL'))}</p>`:''}<details class="source-disclosure"><summary>${T.t('מקורות','Sources')}</summary><div class="source-links">${links([...s.sourceIds,...(s.filmOnlyNote?.sourceIds||[])],T)}</div></details></article>`}
 
-Piece('reel',{
+// The classic view: year by year, with every name we have. The cards stay open under it.
+function list(ctx,c={}){const T=tool(ctx),{t,h}=T,V=window.ViewBar,R=ctx.R,kind=s=>R.screenFamilyMap[s.id];
+ return `<h2>${t('הגרסאות לפי שנה','By year')}</h2>${V.chips('kind',t('מאיפה זה בא','Where it comes from'),[['',t('הכול','All')],...R.screenFamilies.families.map(f=>[f.id,h(f.label)])],'')}${V.pick('role',t('לפי תפקיד','By role'),[['',t('כל התפקידים','Every role')],...Object.keys(ROLES).map(r=>[r,T.x(ROLES[r])])],c.role||'')}<ul class="classic-list">${R.adaptations.map(s=>{const f=film(s.id),who=Object.keys(ROLES).filter(r=>player(s.id,r,T));return `<li data-row="${s.id}" data-kind="${kind(s)}" data-role="${who.join(' ')}"><b>${esc(s.year)} · ${h(s.title)}</b><small>${h(s.format)}</small><div>${f.with?player(s.id,'valjean',T):who.map(r=>`${T.x(ROLES[r])}: <b>${T.x(f.cast[r])}</b>`).join(' · ')}</div><div class="classic-go"><a href="#${s.id}">${t('לפרטים ולמקורות','Details and sources')}</a></div></li>`}).join('')}</ul>`}
+Piece('reel',{list,
  html(ctx){const T=tool(ctx),films=ctx.R.adaptations||[];if(!films.length)return '';if(!films.some(f=>f.id===now))now=films[0].id;
   return `<section class="rl" id="screen-grid" tabindex="-1" aria-labelledby="rl-title"><header class="rl-head"><h2 id="rl-title"><span data-rl-ask>${ask(role,T)}</span> <span data-rl-who>${T.x(ROLES[role])}</span>?</h2><div class="rl-faces" role="group" aria-label="${T.t('בחירת תפקיד','Choose a role')}">${Object.keys(ROLES).map(r=>`<button type="button" data-rl-role="${r}" aria-pressed="${r===role}" aria-label="${T.x(ROLES[r])}"><img src="/assets/cast/${r}-face.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></header>
   <div class="rl-screen">${picture(now,T)}</div><p class="rl-credit">${credit(now,T)}</p>
-  <div class="rl-film-strip"><nav class="rl-strip" aria-label="${T.t('הגרסאות לפי שנה','The versions by year')}" tabindex="-1"><ol>${films.map(s=>frame(s,T)).join('')}</ol></nav><p class="rl-key">${T.t('צללית: אין לנו שם לתפקיד הזה.','A dark figure: we have no name for that role.')}</p></div>
+  <div class="rl-film-strip"><nav class="rl-strip" aria-label="${T.t('הגרסאות לפי שנה','The versions by year')}" tabindex="-1"><ol>${films.map(s=>frame(s,T)).join('')}</ol></nav><p class="rl-key">${T.t('צללית: אין לנו שם לתפקיד הזה.','A dark figure: we have no name for that role.')}</p></div>${window.ViewBar.html({lang:T.lang,how:['לחצו על שנה בסרט הצילום כדי לראות את הגרסה ואת הפרטים שלה. לחיצה על פנים למעלה מראה מי שיחק את אותו תפקיד בכל גרסה.','Press a year on the strip of film to see that version and its details. Press a face above to see who played that role in each version.']})}
   <div class="rl-cards">${films.map(s=>card(s,T)).join('')}</div><p class="rl-sr" role="status"></p></section>`},
 
  mount(el,ctx){const T=tool(ctx),films=ctx.R.adaptations||[],$=s=>el.querySelector(s),all=s=>[...el.querySelectorAll(s)],strip=$('.rl-strip');if(!strip)return;
   const off=new AbortController(),on=(n,t,f,o)=>n.addEventListener(t,f,{signal:off.signal,...o}),rtl=()=>getComputedStyle(el).direction==='rtl',calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute('data-still'),say=$('[role=status]');
   let held=false,tick=0,drag=null,late=0;
   const wanted=()=>{const id=location.hash.slice(1);return films.some(f=>f.id===id)?id:''};
-  function cards(){for(const a of all('.screen-card'))if(a.id===now)a.removeAttribute('hidden');else a.setAttribute('hidden','until-found')}
+  function cards(){const plain=window.ViewBar.on();for(const a of all('.screen-card'))if(plain?!$(`[data-row="${a.id}"]`)?.hidden:a.id===now)a.removeAttribute('hidden');else a.setAttribute('hidden','until-found')}
   // How far the frame is from the middle of the strip.
   const gap=a=>{const s=strip.getBoundingClientRect(),b=a.getBoundingClientRect();return b.left+b.width/2-s.left-s.width/2};
   function centre(smooth){const a=$(`[data-rl-film="${now}"]`);held=false;strip.scrollBy({left:gap(a),behavior:smooth&&!calm()?'smooth':'instant'})}
-  function show(id,how){if(id!==now){now=id;const s=$('.rl-screen');s.innerHTML=picture(now,T);s.classList.remove('is-new');void s.offsetWidth;s.classList.add('is-new');$('.rl-credit').innerHTML=credit(now,T);for(const a of all('[data-rl-film]'))if(a.dataset.rlFilm===now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');cards();if(how!=='mute'){const f=films.find(f=>f.id===id);clearTimeout(late);late=setTimeout(()=>{say.textContent=`${f.year}. ${f.title[ctx.lang]}`},500)}}if(how!=='pull')centre(how!=='mute')}
+  function show(id,how){if(id!==now){now=id;const s=$('.rl-screen');s.innerHTML=picture(now,T);s.classList.remove('is-new');void s.offsetWidth;s.classList.add('is-new');$('.rl-credit').innerHTML=credit(now,T);for(const a of all('[data-rl-film]'))if(a.dataset.rlFilm===now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');cards();mark();if(how!=='mute'){const f=films.find(f=>f.id===id);clearTimeout(late);late=setTimeout(()=>{say.textContent=`${f.year}. ${f.title[ctx.lang]}`},500)}}if(how!=='pull')centre(how!=='mute')}
+  const mark=()=>{for(const r of all('[data-row]'))r.setAttribute('aria-current',r.dataset.row===now)};
   function follow(who){role=who;for(const b of all('[data-rl-role]'))b.setAttribute('aria-pressed',String(b.dataset.rlRole===role));$('[data-rl-ask]').textContent=ask(role,T);$('[data-rl-who]').textContent=ROLES[role][T.i];$('.rl-credit').innerHTML=credit(now,T);for(const a of all('[data-rl-film]')){const n=player(a.dataset.rlFilm,role,T);a.querySelector('[data-rl-puppet]').innerHTML=fig(role,'70px');a.querySelector('.rl-cell').classList.toggle('is-empty',!n);a.querySelector('.rl-who').innerHTML=n||`<span class="rl-sr">${T.t('אין לנו שם','no name on record')}</span>`}}
-  on(el,'click',e=>{const a=e.target.closest('[data-rl-film]');if(a){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(!drag?.moved)show(a.dataset.rlFilm);return}const r=e.target.closest('[data-rl-role]');if(r)follow(r.dataset.rlRole)});
+  on(el,'click',e=>{const a=e.target.closest('[data-rl-film]');if(a){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(!drag?.moved)show(a.dataset.rlFilm);return}const r=e.target.closest('[data-rl-role]');if(r)follow(picked=r.dataset.rlRole)});
   on(el,'keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||e.altKey||e.metaKey||e.ctrlKey)return;const list=[...(e.target.closest('.rl-strip,.rl-faces,.rl-screen')?.querySelectorAll('a,button')||[])],i=list.indexOf(e.target.closest('a,button'));if(i<0)return;const next=list[i+(rtl()?-d:d)];if(!next)return;e.preventDefault();next.focus({preventScroll:true});next.click()});
   // Pulling the film: whatever passes the middle is on the screen.
   for(const t of ['touchmove','wheel'])on(strip,t,()=>{held=true},{passive:true});
@@ -65,11 +69,13 @@ Piece('reel',{
   on(window,'pointerup',()=>{if(!drag)return;drag.done=true;strip.classList.remove('is-pulled');if(drag.moved){centre(true);setTimeout(()=>{drag=null},0)}else drag=null});
   for(const a of all('.screen-card'))on(a,'beforematch',()=>show(a.id,'mute'));
   // A link to one film lands on the screen above its card, also when the browser itself scrolls to the card.
-  const land=id=>{const a=document.getElementById(id),r=$('.rl');a.style.scrollMarginTop=Math.max(110,Math.round(a.getBoundingClientRect().top-r.getBoundingClientRect().top)+84)+'px';a.focus({preventScroll:true});r.scrollIntoView({block:'start',behavior:'instant'})};
+  const land=id=>{const a=document.getElementById(id),r=$('.rl');if(window.ViewBar.on()){a.removeAttribute('hidden');a.focus({preventScroll:true});a.scrollIntoView({block:'start',behavior:'instant'});return}a.style.scrollMarginTop=Math.max(110,Math.round(a.getBoundingClientRect().top-r.getBoundingClientRect().top)+84)+'px';a.focus({preventScroll:true});r.scrollIntoView({block:'start',behavior:'instant'})};
   on(window,'hashchange',()=>{const id=wanted();if(id){show(id,'mute');land(id)}});
   const wide=new ResizeObserver(()=>centre(false));wide.observe(strip);
-  el.classList.add('is-live');const id=wanted();if(id)show(id,'mute');cards();centre(false);
+  el.classList.add('is-live');const id=wanted();if(id)show(id,'mute');
+  const bar=window.ViewBar.mount(el,{stage:['.rl-head','.rl-screen','.rl-credit','.rl-film-strip'].map($),get:()=>({role:picked}),set:c=>{picked=c.role;if(picked)follow(picked);cards();centre(false)},classic(room,c){room.innerHTML=list(ctx,c);const got=window.ViewBar.sift(room,null,cards);room.onclick=e=>{const r=e.target.closest('[data-row]');if(r)show(r.dataset.row,'mute')};return {get:()=>({role:got.role}),ready(){cards();mark()}}}});
+  cards();centre(false);
   if(id)land(id);
-  return ()=>{off.abort();wide.disconnect();clearTimeout(late);cancelAnimationFrame(tick)}}
+  return ()=>{bar();off.abort();wide.disconnect();clearTimeout(late);cancelAnimationFrame(tick)}}
 });
 })();

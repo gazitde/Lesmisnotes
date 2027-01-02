@@ -35,4 +35,15 @@ window.ViewBar={on,
 };
 // Filter chips for a classic list: one choice out of a few. items: [[value,label,count]]
 window.ViewBar.chips=(name,label,items,chosen)=>`<fieldset class="classic-chips"><legend>${label}</legend>${items.map(([v,text,n])=>`<label><input type="radio" name="${name}" value="${v}"${v===chosen?' checked':''}><span>${text}${n==null?'':` <small>${n}</small>`}</span></label>`).join('')}</fieldset>`;
+// A choice from a longer list, in the same words and look. items: [[value,label]]
+window.ViewBar.pick=(name,label,items,chosen)=>`<label class="classic-find">${label}<select name="${name}">${items.map(([v,text])=>`<option value="${v}"${v===chosen?' selected':''}>${text}</option>`).join('')}</select></label>`;
+// Filters at work: every field of the room is matched with the data- attribute of its name on the rows, and "find" with their words. Returns what is chosen.
+window.ViewBar.sift=(room,said,after)=>{const got={},plain=s=>s.toLowerCase().replace(/[׳’'״"]/g,'').trim();
+ const go=()=>{let n=0;for(const f of room.querySelectorAll('input,select'))if(f.type!=='radio'||f.checked)got[f.name]=f.value;
+  for(const r of room.querySelectorAll('[data-row]')){const ok=Object.entries(got).every(([k,v])=>!v||(k==='find'?plain(r.textContent).includes(plain(v)):(r.dataset[k]||'').split(' ').includes(v)));r.hidden=!ok;if(ok)n++}
+  for(const g of room.querySelectorAll('[data-group]'))g.hidden=!g.querySelector('[data-row]:not([hidden])');
+  const line=room.querySelector('.classic-count');if(line)line.textContent=said(n);after?.(got)};
+ room.addEventListener('input',go);go();return got};
+// To one row, also when a filter has hidden it.
+window.ViewBar.reach=row=>{if(!row)return;row.hidden=false;const g=row.closest('[data-group]');if(g)g.hidden=false;row.setAttribute('tabindex','-1');row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:'instant'})};
 })();

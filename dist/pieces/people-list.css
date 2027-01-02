@@ -1,0 +1,6 @@
+/* The classic view of the map of characters. */
+.piece-people-list { padding-block: 10px 4px; }
+.piece-people-list summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; } .piece-people-list .source-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.piece-people-list .insight-bridges { margin: 10px 0; }
+/* The names of the colours on the map, large enough to read on a phone. */
+.characters-page .relationship-explorer .graph-legend { font-size: 1rem; }

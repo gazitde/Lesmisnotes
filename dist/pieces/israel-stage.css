@@ -83,7 +83,7 @@
 .is-singers img { width: auto; height: 86%; object-fit: contain; object-position: bottom; } .is-singers img + img { margin-inline-start: -14px; } .is-singers:has(img + img) img { height: 74%; }
 .is-listen h3 { margin: 0 0 8px; font: 800 1.35rem/1.3 LesMisSerif, Georgia, serif; text-wrap: balance; } .is-listen li p { max-width: 42ch; margin: 0 0 16px; font-size: 1.05rem; line-height: 1.6; }
 .is-radio { max-width: 860px; margin: 44px auto 0; padding-top: 26px; border-top: 1px solid #ffffff33; }
-.is-listen .is-radio .reading-card { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--cream); transform: none !important; } .is-radio .reading-card p { margin: 0 0 8px; line-height: 1.65; } .is-radio a, .is-radio summary { color: var(--spot) !important; } .is-radio small { color: #dccabd; font-size: .95rem; } .is-radio .reading-sources { border-color: #ffffff33; }
+.is-listen .is-radio .reading-card { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--cream); transform: none !important; } .is-radio .reading-card p { margin: 0 0 8px; line-height: 1.65; } .is-radio a, .is-radio summary { color: var(--spot) !important; } .is-radio small { color: #dccabd; font-size: 1rem; } .is-radio .reading-sources { border-color: #ffffff33; }
 
 /* Three translators, three covers. */
 .is-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px clamp(30px, 6vw, 90px); padding-block: clamp(40px, 5vw, 76px); } .is-words > section { scroll-margin-top: 110px; } .is-words > :is(.israel-books, .button-row) { grid-column: 1 / -1; }
@@ -122,3 +122,6 @@ html[dir=rtl] .is-shelf label > span { border-radius: 10px 4px 4px 10px; backgro
 }
 @media (forced-colors: active) { .is-dial :checked + span, .is-shelf :checked + span, .is-figure [aria-pressed=true] { outline: 3px solid Highlight; } .is-dial label > span::before { border-color: CanvasText; } }
 @media print { [data-pick] { display: block !important; } .is-stage { display: none; } }
+/* In the classic view every year's text and every translation are open under the table. */
+html[data-view=classic] .israel-page :is(.is-book, .is-haifa) { display: block; } html[data-view=classic] .israel-page section.is-tale { display: grid; } html[data-view=classic] .is-tale + .is-tale { margin-top: 40px; }
+.israel-page .classic-table th[scope=row] { width: 34%; font-weight: 400; }

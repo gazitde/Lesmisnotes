@@ -72,4 +72,9 @@ html[dir=rtl] .sc-scale { --d: -1; } .sc-scale[data-tilt=a] { --t: 1; } .sc-scal
  .sc-pick { min-height: 64px; } .sc-pick .sc-weight { width: 44px; } .piece-scales .reflection { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
  .idea-door > details > summary { min-height: 200px !important; align-items: end; } .idea-door .door-scene .cast-figure { top: 14px; height: 210px; } .idea-door .door-scene .cast-figure:nth-of-type(2) { inset-inline-end: 34%; } .idea-door .door-scene .cast-figure:nth-of-type(3) { inset-inline-end: 6%; } .idea-door .door-scene::after, html[dir=ltr] .idea-door .door-scene::after { background: linear-gradient(#0c151d1a 20%, #0c151de6 66%); } .idea-door-copy { width: auto; margin: 0 16px; padding: 92px 0 18px; }
 }
+/* The bar, and the classic view: the questions as a list, then the whole dilemma as plain text. */
+.piece-scales .vb-line { color: var(--cream); } .piece-scales .view-bar { padding-bottom: 18px; } .piece-scales .classic-room { width: min(1040px, 100% - 32px); } .piece-scales .classic-room button:focus-visible { outline-color: #b3202c; } .piece-scales:has(.classic-room) { padding-top: 18px; }
+.piece-scales:has(.classic-room) :is(.dilemma-tabs, .sc-scale, .sc-weight) { display: none !important; } .piece-scales:has(.classic-room) .dilemma-room { display: block; max-width: 1040px; margin-inline: auto; }
+.piece-scales:has(.classic-room) .perspectives { display: grid; gap: 26px; margin-top: 26px; } .piece-scales:has(.classic-room) .perspective { display: block; } .piece-scales:has(.classic-room) .perspective > :is(p, details) { display: block; margin: 8px 0 0; } .piece-scales:has(.classic-room) .perspective h3 { margin: 0; }
+.piece-scales:has(.classic-room) .sc-pick { min-height: 44px; padding: 0; border: 0; background: none; color: #ffd9a0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .piece-scales *, .idea-door * { animation: none !important; transition: none !important; } }

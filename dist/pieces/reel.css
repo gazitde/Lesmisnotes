@@ -46,16 +46,16 @@ html[lang=he] .rl-with { font-family: LesMisHebrew, Arial, sans-serif; }
 .rl-credit { display: none; }
 .rl-cards { position: relative; grid-area: 2 / 4; }
 .rl-film-strip { position: relative; grid-area: 3 / 1 / 4 / 6; }
-.rl .screen-card { display: block; background: none !important; box-shadow: none !important; border: 0 !important; transform: none !important; padding: 0 !important; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--cream); transform: none; scroll-margin-top: 110px; outline: 0; }
+.rl .screen-card { display: block; background: none !important; box-shadow: none !important; border: 0 !important; transform: none !important; padding: 0 !important; border-radius: 0; color: var(--cream); scroll-margin-top: 110px; outline: 0; }
 .rl .screen-card + .screen-card:not([hidden]) { margin-top: 40px; } .piece-reel.is-live .screen-card { margin-top: 0 !important; }
 .rl-base { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 10px; } .rl-base b { color: var(--spot); font: 700 clamp(3.4rem, 5vw, 5rem)/.85 LesMisSerif, Georgia, serif; }
 .rl .screen-family { padding: 6px 14px; border: 0; border-radius: 99px; background: #fff4e0; color: #14212c; font-size: 1rem; font-weight: 700; }
 .rl .screen-card h3 { margin: 0 0 4px; color: #fff; font-size: 1.6rem; line-height: 1.2; }
 .rl .screen-card p { margin: 0 0 12px; color: #f2e8d6; font-size: 1.0625rem; line-height: 1.6; } .rl .screen-card .format { text-transform: none; letter-spacing: 0; margin-bottom: 10px; color: #d8cbb3; font-size: 1rem; }
-.rl .screen-card .lens { margin: 0 0 12px; padding: 0 0 0 0; border: 0; } .rl .screen-card .lens b { display: block; color: var(--spot); }
+.rl .screen-card .lens { margin: 0 0 12px; padding: 0; border: 0; } .rl .screen-card .lens b { display: block; color: var(--spot); }
 .rl .screen-film-note { margin: 0 0 12px; padding: 12px 16px; border: 0; border-radius: 14px; background: #ffffff14; } .rl .screen-film-note h4 { margin: 0 0 2px; color: #fff; font-size: 1.0625rem; } .rl .screen-film-note p { margin: 0; font-size: 1rem; }
 .rl .rl-watch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fff; font-weight: 700; text-underline-offset: 4px; }
-.rl .screen-watch small { display: block; color: #d8cbb3; font-size: .95rem; }
+.rl .screen-watch small { display: block; color: #d8cbb3; font-size: 1rem; }
 .rl .source-disclosure { margin: 0; border: 0; background: none; color: #f2e8d6; } .rl .source-disclosure summary { min-height: 44px; color: #f2e8d6; } .rl .source-links a { color: #fff; }
 
 /* The strip: sprocket holes above and below, and a bright gate in the middle. */
@@ -73,7 +73,7 @@ html[lang=he] .rl-with { font-family: LesMisHebrew, Arial, sans-serif; }
 .rl-who { display: grid; align-content: center; min-height: 46px; padding-top: 4px; font-size: 1.0625rem; line-height: 1.2; }
 .rl-strip a:hover .rl-set { opacity: .85; } .rl-strip a:focus-visible { outline-offset: -5px; }
 .rl-strip [aria-current] .rl-cell { box-shadow: 0 0 0 4px var(--spot), 0 0 40px #ffcf7e99; } .rl-strip [aria-current] .rl-set { opacity: 1; } .rl-strip [aria-current] .rl-who { color: #fff; font-weight: 700; } .rl-strip [aria-current] .rl-year { color: var(--spot); }
-.rl .rl-key { max-width: none; margin: 12px 24px 0; text-align: center; color: #cfc3ae; font-size: .95rem; }
+.rl .rl-key { max-width: none; margin: 12px 24px 0; text-align: center; color: #cfc3ae; font-size: 1rem; }
 
 /* Less room: the strip comes straight under the screen, and the card below it. */
 @media (max-width: 1280px), (max-height: 820px) {
@@ -94,7 +94,11 @@ html[lang=he] .rl-with { font-family: LesMisHebrew, Arial, sans-serif; }
 }
 @media (max-width: 380px) { .rl-faces { flex-wrap: wrap; width: 220px; margin-inline: auto; gap: 8px; } .rl-faces button { flex: 0 0 48px; } }
 @media (prefers-reduced-motion: reduce) { .rl *, .rl-screen.is-new .rl-film { animation: none; transition: none; } }
-html[data-contrast] .rl :is(p, small, span, b) { color: #fff; } html[data-contrast] .rl .screen-family { color: #14212c; }
+html[data-contrast] .rl :is(p, small, span, b):not(:where(.classic-room *)) { color: #fff; } html[data-contrast] .rl .screen-family { color: #14212c; }
+
+/* The bar under the strip, and the classic view above the open cards. */
+.rl .view-bar { grid-area: 4 / 1 / 5 / 6; } .rl .vb-line { color: var(--cream); } .rl:has(.classic-room) { display: block; } .rl .classic-room { width: min(1040px, 100% - 32px); } .rl .classic-room h2 { color: #172b3b; font-size: 1.6rem; } .rl .classic-room :is(a, button):focus-visible { outline-color: #b3202c; }
+.rl:has(.classic-room) .rl-cards { width: min(1040px, 100% - 40px); margin: 20px auto 0; padding: 0; } .piece-reel.is-live .rl:has(.classic-room) .screen-card { margin-top: 44px !important; }
 
 /* The rest of the page. */
 .film-stage-answer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 48px; align-items: center; margin: 0 0 44px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
@@ -110,7 +114,7 @@ html[data-contrast] .rl :is(p, small, span, b) { color: #fff; } html[data-contra
 .screen-more > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; font-weight: 700; } .screen-page > .screen-more { margin: 0 0 34px; } .screen-more .screen-lineage { margin: 8px 0 0; padding: 0; border: 0; background: none; } .screen-more .screen-lineage h2 { display: none; }
 @media (max-width: 680px) { .compare-open { display: block; } .compare-open dl { margin-bottom: 14px; } .compare-rows .compare-names { width: 100%; } .compare-rows summary { gap: 2px 12px; } }
 .screen-page .special-events-door { flex-wrap: nowrap; gap: 18px; min-height: 340px; margin: 0 0 30px !important; } .screen-page .special-events-door > div { flex: 0 0 auto; }
-.screen-gallery-invitation small { font-size: .9375rem; }
+.screen-gallery-invitation small { font-size: 1rem; }
 .screen-page .screen-gallery-invitation { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 30px; max-width: none; margin: 0 0 18px; padding: 24px 28px; } .screen-gallery-invitation > :is(.eyebrow, h2, p) { grid-column: 1; margin: 0; } .screen-gallery-invitation > .eyebrow { display: none; } .screen-gallery-invitation > .btn { grid-area: 2 / 2 / 4; } .screen-gallery-invitation > details { grid-column: 1 / -1; }
 .screen-page :is(.screen-gallery-invitation, .acquisition-next) h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.2; } .screen-page .screen-availability { max-width: 90ch; margin: 0 0 18px; }
 @media (max-width: 680px) { .screen-page .special-events-door { gap: 14px; } .screen-page .special-events-door > div { flex: 0 1 auto; } .screen-page .screen-gallery-invitation { display: block; padding: 20px 18px; } .screen-gallery-invitation > .btn { margin-top: 12px; } }

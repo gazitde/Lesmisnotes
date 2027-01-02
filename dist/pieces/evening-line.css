@@ -63,7 +63,7 @@
 .ev-who { margin: 10px 0 0; color: #ffdcb0; font-size: 1.125rem; font-weight: 700; } .ev-card :is(.ev-note, .journey-first-scene p) { margin: 12px 0 0; color: #fbf1df; font-size: 1.125rem; line-height: 1.6; } .ev-card .first-scene-question { font-weight: 700; }
 .ev .journey-first-scene { padding: 0; margin: 0; background: none; border: 0; }
 .ev-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.ev-go a { display: inline-flex; min-height: 56px; padding: 8px 24px; border-radius: 30px; text-decoration: none; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; } .ev-go small { display: block; font-size: .9375rem; font-weight: 400; }
+.ev-go a { display: inline-flex; min-height: 56px; padding: 8px 24px; border-radius: 30px; text-decoration: none; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; } .ev-go small { display: block; font-size: 1rem; font-weight: 400; }
 .ev-open { flex-direction: column; justify-content: center; background: #fff4e0; color: #16090b; } .ev-open:hover { background: #fff; } .ev-watch { align-items: center; gap: 12px; border: 2px solid #fff4e0aa; color: #fff; } .ev-watch:hover { background: #ffffff1f; } .ev-watch i { width: 0; height: 0; border-block: 9px solid #0000; border-left: 14px solid currentColor; }
 .ev-step { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; } .ev-step button { min-height: 48px; padding: 6px 18px; border: 0; border-radius: 24px; background: #3a1417; color: #fff; font: inherit; font-weight: 700; cursor: pointer; } .ev-step button:hover { background: #5b1b1f; } .ev-step :disabled { opacity: .45; cursor: default; }
 
@@ -72,7 +72,7 @@
 .ev.is-story::before { background: url(/assets/sets/curtain.webp) 0 0 / auto 100% no-repeat, url(/assets/sets/curtain.webp) 100% 0 / auto 100% no-repeat; opacity: 0; } .ev.is-story::after { background: none; }
 .is-story .ev-song a { min-height: 400px; } .is-story .ev-chain { gap: 1px; } .is-story .ev-chain > span + span::before { content: ''; position: absolute; top: -3px; left: 50%; width: 2px; height: 5px; background: #fff4e0aa; }
 .is-story.is-one [data-ev-face], .is-story.is-one .ev-many { opacity: .3; } .is-story.is-one .ev-chain .is-who { z-index: 1; opacity: 1; transform: scale(1.22); } .is-story.is-one .is-who img { border-color: var(--who); box-shadow: 0 0 14px var(--who); } .is-story .ev-song [aria-current] { background: linear-gradient(#ffffff24, #ffffff0a); }
-.ev-note-open { margin: 6px 32px 0; text-align: center; color: #dccfb8; font-size: .9375rem; }
+.ev-note-open { margin: 6px 32px 0; text-align: center; color: #dccfb8; font-size: 1rem; }
 
 /* Narrower: the row rolls under one fixed light. */
 @media (max-width: 1240px) {
