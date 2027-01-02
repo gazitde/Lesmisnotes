@@ -7,7 +7,7 @@ function boot(language){
  const app={innerHTML:'',addEventListener(k,f){callbacks[k]=f}},disk={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
  const ctx={console,URLSearchParams,document:{documentElement:{},title:'',addEventListener(){},getElementById:id=>id==='app'?app:node(id),querySelectorAll:()=>[],querySelector:()=>({focus(){},select(){},setAttribute(){},addEventListener(){}})},localStorage:disk,sessionStorage:disk,location:{pathname:`/${language}/home/`,search:'',hash:'',origin:'https://example.test'},history:{state:null},setTimeout:()=>1,clearTimeout(){}};
  ctx.history.pushState=ctx.history.replaceState=(state,_,href)=>{const u=new URL(href,ctx.location.origin);Object.assign(ctx.location,{pathname:u.pathname,search:u.search,hash:u.hash});ctx.history.state=state};ctx.window=ctx;ctx.scrollTo=()=>{};ctx.addEventListener=(k,f)=>callbacks[k]=f;vm.createContext(ctx);
- for(const f of ['research','extras','quiz-engine','seo','policies','privacy','site-config','analytics','places-data','places','recipes-data','recipes'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8'),ctx);
+ for(const f of ['research','extras','quiz-engine','seo','policies','privacy','site-config','analytics','places-data','places','recipes-data','recipes','pieces','pieces/reel'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8'),ctx);
  const expose='window.__screenCountTest={navigate,screenCollectionCount};})();';vm.runInContext(fs.readFileSync('dist/app.js','utf8').replace(/\}\)\(\);\s*$/,expose),ctx);
  return {ctx,app,api:ctx.__screenCountTest};
 }
@@ -23,7 +23,7 @@ for(const language of ['en','he'])test(`Screen collection counts follow data on 
   assert(!app.innerHTML.includes(language==='en'?'nine selected screen versions':'תשע גרסאות נבחרות למסך'));
   api.navigate('screen',language);
   assert(app.innerHTML.includes(count+(language==='en'?' selected stops in film':' תחנות נבחרות בקולנוע')));
-  assert(app.innerHTML.includes(count+(language==='en'?' adaptation landmarks':' תחנות בעיבודים')));
+  assert.equal((app.innerHTML.match(/data-rl-film=/g)||[]).length,count,'Every adaptation has its frame on the strip');
   assert.equal((app.innerHTML.match(/class="screen-card"/g)||[]).length,count);
  }
 });
