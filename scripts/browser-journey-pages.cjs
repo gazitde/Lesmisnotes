@@ -23,8 +23,8 @@ for(const {width,height} of [{width:390,height:844},{width:500,height:844},{widt
  check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chapter no horizontal overflow');
  await p.goto(`${base}/${lang}/musical-journey/`);check(await p.locator('.musical-journey-orientation').count()===1,'Safe orientation');check(await p.locator('#show-slide').count()===0,'Full scene hidden before consent');check(await p.locator('a[href="https://www.youtube.com/watch?v=5vnlCwsoKCs"]').count()===1,'Approved official opening excerpt');
  await settleLayout(p);
- const entryBounds=await p.evaluate(()=>{const gate=document.querySelector('.journey-open').getBoundingClientRect(),section=document.getElementById('musical-journey').getBoundingClientRect();return {left:gate.left,right:gate.right,parentLeft:section.left,parentRight:section.right}});
- check(Math.abs(entryBounds.left-entryBounds.parentLeft)<=1&&Math.abs(entryBounds.right-entryBounds.parentRight)<=1,'Closed entry aligns with both section edges '+JSON.stringify(entryBounds));
+ const entryBounds=await p.evaluate(()=>{const gate=document.querySelector('.journey-open').getBoundingClientRect(),column=document.querySelector('.evening-below'),pad=getComputedStyle(column),box=column.getBoundingClientRect(),section={left:box.left+parseFloat(pad.paddingLeft),right:box.right-parseFloat(pad.paddingRight)};return {left:gate.left,right:gate.right,parentLeft:section.left,parentRight:section.right}});
+ check(Math.abs(entryBounds.left-entryBounds.parentLeft)<=1&&Math.abs(entryBounds.right-entryBounds.parentRight)<=1,'Closed entry aligns with both edges of its column '+JSON.stringify(entryBounds));
  check(await p.locator('[data-opening-preview] iframe').count()===0,'No opening iframe before choice');
  await p.locator('[data-opening-preview]>summary').click();
  // Native details toggle is queued asynchronously; wait for its observable result, not click completion.

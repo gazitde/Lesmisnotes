@@ -58,7 +58,7 @@ const dir=path.join(process.env.SEARCH_ARTIFACT_DIR||'test-results','visual');
   if(!await page.locator('[data-action="spoilers"]').evaluate(e=>e.classList.contains('on'))){await page.locator('[data-action="spoilers"]').click();if(await page.locator('[data-action="confirm-spoilers"]').isVisible())await page.locator('[data-action="confirm-spoilers"]').click();}
   for(const route of ['story','characters','compare','ideas','musical','musical-journey','novel','novel-journey','after','quiz','israel']){
    await page.goto(base+'/'+lang+'/'+route+'/');
-   for(const action of ['novel-open','after-open','show-open','director-open']){const e=page.locator(`[data-action="${action}"]`);if(await e.count())await e.first().click();}
+   for(const action of ['novel-open','after-open','show-open','director-open']){const e=page.locator(`[data-action="${action}"]`);if(!await e.count())continue;const door=page.locator('details[data-idea-door]:not([open])').filter({has:e});if(await door.count())await door.locator('> summary').click();await e.first().click();}
    await page.evaluate(()=>document.fonts.ready);
    if(route==='musical'){await page.locator('#musical-genesis > summary').click();await page.locator('.composition-notebook > summary').click();}
    if(route==='israel'){let credits=0;for(const y of ['1987','2016']){await page.locator('#israel-year-'+y).check();credits+=await page.locator('[data-israel-id^="cast-"]:visible').count()}check(credits===15,`All selective Israeli cast credits visible ${lang} ${width}`);}

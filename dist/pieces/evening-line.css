@@ -1,0 +1,100 @@
+/* The evening as one line of stage lights, in front of a closed curtain until the story is opened. */
+.ev { --c-valjean: #ffcf6b; --c-javert: #7b9dff; --c-fantine: #ff9bc0; --c-cosette: #7ce3d6; --c-thenardiers: #d6cf5c; --c-marius: #a5d2ff; --c-eponine: #ff9c62; --c-enjolras: #ff6a6e; --c-gavroche: #96e07f; --c-bishop: #cfa6ff; --c-crowd: #ffeccb; --c-none: #ffeccb;
+ position: relative; isolation: isolate; overflow: hidden; outline: 0; color: var(--cream); background: #0b0507; scroll-margin-top: 84px; }
+.c-valjean { --c: var(--c-valjean); } .c-javert { --c: var(--c-javert); } .c-fantine { --c: var(--c-fantine); } .c-cosette { --c: var(--c-cosette); } .c-thenardiers { --c: var(--c-thenardiers); } .c-marius { --c: var(--c-marius); } .c-eponine { --c: var(--c-eponine); } .c-enjolras { --c: var(--c-enjolras); } .c-gavroche { --c: var(--c-gavroche); } .c-bishop { --c: var(--c-bishop); } .c-crowd { --c: var(--c-crowd); } .c-none { --c: var(--c-none); }
+.ev::before { content: ''; position: absolute; z-index: -2; inset: 0; background: url(/assets/sets/curtain.webp) 50% 100% / auto 880px repeat-x, url(/assets/sets/curtain.webp) calc(50% + 440px) 100% / auto 880px repeat-x; }
+.ev::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#0b0507 120px, #0b0507d9 190px, #0b050773 380px, #0b05073d 70%, #0b050759), radial-gradient(90% 70% at 50% 60%, #0000, #0b0507a6); }
+.ev-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ev :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ev-head { display: flex; align-items: end; justify-content: space-between; gap: 16px 40px; width: min(1800px, 100% - 64px); margin: 0 auto; padding-top: 30px; }
+.ev-head h2 { margin: 0; color: #fff; font-size: clamp(1.9rem, 2.9vw, 3rem); line-height: 1.1; } .ev-head p { margin: 8px 0 0; color: #f3e6d0; font-size: 1.125rem; line-height: 1.5; }
+.ev-faces { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+.ev-faces button { min-width: 56px; height: 56px; padding: 0; overflow: hidden; border: 3px solid color-mix(in srgb, var(--c, #ffeccb) 55%, #0b0507); border-radius: 28px; background: #2a1a1c; color: #fff4e0; font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1; cursor: pointer; transition: transform .2s; }
+.ev-faces button:first-child { padding-inline: 18px; }
+.ev-faces img { display: block; width: 50px; height: 50px; transform: translateY(2px); }
+.ev-faces button:first-child[aria-pressed=true] { background: #fff4e0; color: #16090b; } .ev-faces [aria-pressed=true] { border-color: var(--c, #ffeccb); background: color-mix(in srgb, var(--c, #ffeccb) 45%, #2a1a1c); box-shadow: 0 0 0 3px #0b0507, 0 0 0 5px #fff; } .ev-faces button:hover { transform: translateY(-2px); }
+
+/* The rig: a bar across the stage, and a lamp for every song. */
+.ev-rig { position: relative; margin-top: 18px; outline: 0; }
+.ev-row { display: flex; align-items: start; }
+.ev-act { min-width: 0; } .ev-act h3 { margin: 0; padding-inline: 12px; color: #f3e6d0; font-size: 1rem; line-height: 1.5; }
+.ev-act ol { margin: 0; padding: 0; list-style: none; }
+.ev-song a { color: var(--cream); text-decoration: none; }
+/* Before the script, and without it: the whole list, readable. */
+.piece:not(.is-live) .ev-row { display: block; width: min(1200px, 100% - 48px); margin: 0 auto 24px; } .piece:not(.is-live) .ev-act ol { columns: 300px; } .piece:not(.is-live) .ev-song a { display: flex; align-items: center; gap: 12px; min-height: 44px; } .piece:not(.is-live) .ev-chain span + span, .piece:not(.is-live) .ev-many, .piece:not(.is-live) .ev-step, .piece:not(.is-live) .ev-faces { display: none; } .piece:not(.is-live) .ev-chain img { width: 36px; height: 36px; } .piece:not(.is-live) .ev-no { min-width: 1.6em; color: var(--c); font-weight: 700; } .piece:not(.is-live) .ev-chain { order: 3; }
+
+.is-live .ev-row { padding-inline: 16px; }
+.is-live .ev-act { flex: var(--n) 1 0; } .is-live .ev-act ol { position: relative; display: flex; }
+.is-live .ev-act ol::before { content: ''; position: absolute; top: 4px; inset-inline: 0; height: 12px; border-radius: 3px; background: repeating-linear-gradient(115deg, #0000 0 12px, #6b6e74 12px 15px, #0000 15px 27px), linear-gradient(#9da1a8 0 2px, #3a3d43 2px 10px, #1c1e22 10px); }
+.ev-break { align-self: stretch; flex: 0 0 64px; display: grid; align-content: start; justify-items: center; margin: 24px 0 0; } .ev-break span { padding-top: 10px; color: #f3e6d0; font-size: .9375rem; white-space: nowrap; }
+.is-live .ev-song { flex: 1 1 0; min-width: 0; } .is-live .ev-song a { position: relative; display: grid; justify-items: center; align-content: start; min-height: 128px; padding: 12px 0 8px; border-radius: 0 0 10px 10px; user-select: none; -webkit-user-drag: none; touch-action: pan-x pan-y; cursor: grab; }
+.ev-rig.is-held a { cursor: grabbing; }
+.is-live .ev-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ev-lamp { display: none; } .is-live .ev-lamp { position: relative; display: block; width: 26px; height: 34px; border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg, #16181b, #565a61 42%, #1b1d21); clip-path: polygon(26% 0, 74% 0, 74% 26%, 100% 40%, 100% 100%, 0 100%, 0 40%, 26% 26%); }
+.is-live .ev-lamp::after { content: ''; position: absolute; inset: auto 1px 0; height: 9px; border-radius: 50% / 60%; background: var(--c); }
+.ev-song a::before { content: ''; } .is-live .ev-song a::before { position: absolute; top: 40px; width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(closest-side, var(--c), #0000); opacity: .34; transition: opacity .25s, transform .25s; pointer-events: none; }
+.is-live .ev-no { position: relative; margin-top: 5px; color: #fff; font: 700 1.0625rem/1.2 LesMisSerif, Georgia, serif; }
+.ev-chain { display: grid; justify-items: center; } .is-live .ev-chain { position: relative; margin-top: 4px; }
+.is-live .ev-chain > span { position: relative; display: block; width: min(38px, 2.1vw); min-width: 26px; aspect-ratio: 1; }
+.is-live .ev-chain > span:first-child img { border-color: var(--c); } .is-live .ev-chain img { display: block; width: 100%; height: 100%; border: 2px solid #fff4e088; border-radius: 50%; background: #33262a; }
+.ev-crowd { display: block; width: 100%; fill: #ffeccb; } .ev-many { display: grid !important; place-items: center; }
+.is-live .ev-song a:hover::before { opacity: .7; }
+.is-live .ev-song [aria-current]::before { opacity: 1; transform: scale(1.35); } .is-live .ev-song [aria-current] .ev-no { padding: 0 7px; border-radius: 9px; background: #fff; color: #16090b; } .is-live .ev-song [aria-current] .ev-chain > span:first-child { transform: scale(1.16); }
+.is-live .ev-song .ev-chain > span { transition: transform .2s; }
+.is-out a::before { opacity: 0 !important; } .is-out .ev-lamp::after { background: #4b3f38 !important; } .is-out .ev-chain, .is-out .ev-no { opacity: .32; }
+.is-one [data-ev-face] { transition: none; }
+
+/* The stage in front of the curtain. */
+.ev-stage { position: relative; height: clamp(560px, 100svh - 300px, 700px); margin-top: -124px; } .ev-rig { z-index: 1; } .ev:not(.is-story) .ev-rig { pointer-events: none; } .ev:not(.is-story) .ev-rig a { pointer-events: auto; }
+.ev-floor { position: absolute; z-index: -1; inset: auto 0 0; height: 118px; background: linear-gradient(#0b0507cc, #0000 30%), url(/assets/sets/theatre.webp) 50% 100% / max(100%, 1100px) auto; filter: brightness(1.7); }
+.ev-spot { position: absolute; inset: 0 auto 0 0; width: 0; transform: translateX(var(--x, 50vw)); transition: transform .45s cubic-bezier(.3, .8, .3, 1); pointer-events: none; }
+.ev-beam { position: absolute; top: 0; bottom: 66px; left: -270px; width: 540px; background: linear-gradient(color-mix(in srgb, var(--c) 85%, #0000), color-mix(in srgb, var(--c) 26%, #0000)); clip-path: polygon(48.5% 0, 51.5% 0, 100% 100%, 0 100%); transform-origin: 50% 0; transform: skewX(var(--skew, 0deg)); opacity: .55; mix-blend-mode: screen; -webkit-mask: linear-gradient(#000 82%, #0000 99%); mask: linear-gradient(#000 82%, #0000 99%); }
+.ev-pool { position: absolute; bottom: 30px; left: -270px; width: 540px; height: 74px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 90%, #fff), color-mix(in srgb, var(--c) 45%, #0000) 60%, #0000); opacity: .8; transform: translateX(var(--lean, 0px)); mix-blend-mode: screen; }
+.ev-figs { position: absolute; bottom: 52px; left: 0; display: flex; justify-content: center; width: 0; transform: translateX(var(--lean, 0px)); }
+.ev-cast { display: flex; align-items: end; justify-content: center; gap: 6px; } .ev-cast img { display: block; width: auto; max-width: none; height: clamp(330px, 100svh - 500px, 470px); filter: drop-shadow(0 16px 12px #0009); animation: ev-in .35s ease-out; }
+.ev-cast .p-thenardiers { height: clamp(270px, 100svh - 610px, 370px); } .ev-cast .p-gavroche { height: clamp(270px, 100svh - 620px, 360px); } .n-4 img { height: clamp(290px, 100svh - 600px, 380px); margin-inline: -8px; }
+@keyframes ev-in { from { opacity: 0; transform: translateY(14px); } }
+.ev-gobo { display: grid; place-items: center; flex: none; width: 300px; height: 300px; margin-bottom: 50px; border-radius: 50%; background: radial-gradient(closest-side, #fff8e6 60%, #ffeccb 88%, #ffeccb55 92%, #0000); color: #7c1310; font: 700 11rem/1 LesMisSerif, Georgia, serif; animation: ev-in .3s ease-out; }
+.ev-side { position: absolute; inset-block: auto 40px; width: min(620px, 40%); }
+.ev-stage .ev-side { inset-inline: auto max(32px, (100% - 1800px) / 2); } .ev-stage[data-side="2"] .ev-side { inset-inline: max(32px, (100% - 1800px) / 2) auto; }
+.ev-card { min-height: 330px; padding: 26px 30px 22px; border-radius: 22px; background: #16090be0; animation: none; }
+.ev-where { margin: 0 0 8px; color: #ffdcb0; font-size: 1.0625rem; } .ev-card h3 { margin: 0; color: #fff; font-family: LesMisSerif, Georgia, serif; font-size: clamp(2rem, 2.9vw, 3.3rem); line-height: 1.1; text-wrap: balance; }
+.ev-en { margin: 6px 0 0; color: #f3e6d0; font-size: 1.125rem; text-align: start; } html[dir=rtl] .ev-en { text-align: right; }
+.ev-who { margin: 10px 0 0; color: #ffdcb0; font-size: 1.125rem; font-weight: 700; } .ev-card :is(.ev-note, .journey-first-scene p) { margin: 12px 0 0; color: #fbf1df; font-size: 1.125rem; line-height: 1.6; } .ev-card .first-scene-question { font-weight: 700; }
+.ev .journey-first-scene { padding: 0; margin: 0; background: none; border: 0; }
+.ev-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.ev-go a { display: inline-flex; min-height: 56px; padding: 8px 24px; border-radius: 30px; text-decoration: none; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; } .ev-go small { display: block; font-size: .9375rem; font-weight: 400; }
+.ev-open { flex-direction: column; justify-content: center; background: #fff4e0; color: #16090b; } .ev-open:hover { background: #fff; } .ev-watch { align-items: center; gap: 12px; border: 2px solid #fff4e0aa; color: #fff; } .ev-watch:hover { background: #ffffff1f; } .ev-watch i { width: 0; height: 0; border-block: 9px solid #0000; border-left: 14px solid currentColor; }
+.ev-step { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; } .ev-step button { min-height: 48px; padding: 6px 18px; border: 0; border-radius: 24px; background: #3a1417; color: #fff; font: inherit; font-weight: 700; cursor: pointer; } .ev-step button:hover { background: #5b1b1f; } .ev-step :disabled { opacity: .45; cursor: default; }
+
+/* With the story open the curtain is drawn to the sides, and the faces hang under their lights. */
+.ev.is-story { background: radial-gradient(80% 90% at 50% 0, #20364a, #0b141c 75%); padding-bottom: 22px; }
+.ev.is-story::before { background: url(/assets/sets/curtain.webp) 0 0 / auto 100% no-repeat, url(/assets/sets/curtain.webp) 100% 0 / auto 100% no-repeat; opacity: 0; } .ev.is-story::after { background: none; }
+.is-story .ev-song a { min-height: 400px; } .is-story .ev-chain { gap: 1px; } .is-story .ev-chain > span + span::before { content: ''; position: absolute; top: -3px; left: 50%; width: 2px; height: 5px; background: #fff4e0aa; }
+.is-story.is-one [data-ev-face], .is-story.is-one .ev-many { opacity: .3; } .is-story.is-one .ev-chain .is-who { z-index: 1; opacity: 1; transform: scale(1.22); } .is-story.is-one .is-who img { border-color: var(--who); box-shadow: 0 0 14px var(--who); } .is-story .ev-song [aria-current] { background: linear-gradient(#ffffff24, #ffffff0a); }
+.ev-note-open { margin: 6px 32px 0; text-align: center; color: #dccfb8; font-size: .9375rem; }
+
+/* Narrower: the row rolls under one fixed light. */
+@media (max-width: 1240px) {
+ .ev-head { width: auto; margin-inline: 24px; align-items: start; flex-direction: column; } .ev-faces { justify-content: start; }
+ .is-live .ev-rig { pointer-events: auto; overflow: auto hidden; scrollbar-width: none; } .is-live .ev-rig::-webkit-scrollbar { display: none; } .is-live .ev-row { width: max-content; padding-inline: calc(50vw - 26px); } .is-live .ev-act { flex: none; } .is-live .ev-song { flex: none; width: 52px; } .is-live .ev-song a { min-height: 122px; } .is-live .ev-chain > span { width: 42px; }
+ .ev-break { flex-basis: 90px; } .is-story .ev-song a { min-height: 420px; }
+ .ev-stage { height: auto; margin-top: -96px; display: grid; grid-template-rows: 470px auto; } .ev-spot { inset: 0 auto auto 0; height: 470px; } .ev-floor { inset: 370px 0 auto; height: 104px; }
+ .ev-stage .ev-side, .ev-stage[data-side="2"] .ev-side { grid-row: 2; position: static; width: min(760px, 100% - 32px); margin: 0 auto 24px; display: grid; } .ev-card { min-height: 290px; }
+ .ev-cast img, .n-4 img { height: 330px; } .ev-cast .p-thenardiers, .ev-cast .p-gavroche { height: 280px; }
+}
+@media (max-width: 600px) {
+ .ev-head { margin-inline: 16px; padding-top: 24px; gap: 14px; } .ev-head p { font-size: 1rem; } .ev-faces { gap: 6px; } .ev-faces button { min-width: 48px; width: 48px; height: 48px; } .ev-faces button:first-child { width: auto; padding-inline: 14px; } .ev-faces img { width: 42px; height: 42px; }
+ .ev-stage { grid-template-rows: 360px auto; } .ev-spot { height: 360px; } .ev-floor { inset: 282px 0 auto; height: 82px; } .ev-figs { bottom: 30px; } .ev-beam { left: -180px; width: 360px; bottom: 40px; } .ev-pool { left: -180px; width: 360px; bottom: 12px; height: 54px; }
+ .ev-cast img { height: 232px; } .ev-cast .p-thenardiers, .ev-cast .p-gavroche { height: 200px; } .n-4 img { height: 200px; margin-inline: -5px; } .ev-cast { gap: 0; } .ev-gobo { width: 180px; height: 180px; font-size: 6.4rem; margin-bottom: 26px; }
+ .ev-card { padding: 20px 18px; min-height: 300px; } .ev-go a { width: 100%; box-sizing: border-box; padding-inline: 20px; } .ev-step button { flex: 1; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .ev *, .ev *::before { animation: none !important; transition: none !important; } }
+html[data-contrast] .ev-card { background: #000; } html[data-contrast] .ev :is(p, small, h3) { color: #fff; } html[data-contrast] .ev-open small { color: #16090b; }
+@media (forced-colors: active) { .ev-song [aria-current] { outline: 2px solid; } }
+
+/* The rest of the page. */
+.musical-journey-page .musical-journey-body { padding-top: 0; } .evening-below { padding-top: 34px; }
+.musical-journey-page .journey-open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 34px; align-items: start; margin: 0 0 14px; }
+.musical-journey-page .evening-below .journey-entry-choice { margin: 0; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; } .musical-journey-page .evening-below .musical-opening-preview { margin: 0 !important; }
+@media (max-width: 800px) { .musical-journey-page .journey-open { grid-template-columns: minmax(0, 1fr); } }

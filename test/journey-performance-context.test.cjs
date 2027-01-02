@@ -11,7 +11,7 @@ function boot(lang='en',spoiler=false){
  c.external=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
  c.bookmarkControl=()=>'';c.top=()=>'';c.selectedReading=()=>null;c.musicFormPrimer=()=>'';c.sourceDisclosure=()=>'';c.banner=()=>'<p>spoilers on</p>';
  c.route='musical-journey';c.OPENINGS={};c.openingSize=()=>'mid';c.openingScene=()=>'';c.showJourney=()=>c.musicalJourneyHebrewPick('one-day-more')+['bring-him-home','dreamed-dream','empty-chairs'].map(id=>c.musicalJourneyPerformanceComparison(id)).join('');
- c.readingHref=(kind,key)=>'/'+c.lang+'/musical-journey/?focus='+kind+':'+key;for(const name of ['journeySongbook','journeyFirstScene','safeMusicalPreview','hebrewRadioPerformance','musicalJourneyHebrewPick','musicalJourneyPerformanceComparison','musicalJourneyOrientation','musicalJourneyOpening','musicalJourneyPage'])vm.runInContext(functionSource(name),c);
+ c.readingHref=(kind,key)=>'/'+c.lang+'/musical-journey/?focus='+kind+':'+key;vm.runInContext(read('pieces'),c);c.Piece=c.window.Piece;vm.runInContext(read('pieces/evening-line'),c);c.piece=name=>c.window.PieceStage.slot(name,{lang:c.lang,route:c.route,spoiler:c.spoiler,R:c.R});for(const name of ['safeMusicalPreview','hebrewRadioPerformance','musicalJourneyHebrewPick','musicalJourneyPerformanceComparison','musicalJourneyOrientation','musicalJourneyOpening','musicalJourneyPage'])vm.runInContext(functionSource(name),c);
  return c;
 }
 for(const lang of ['he','en']){
