@@ -37,3 +37,20 @@ test('sharing uses no outside script, no counter and only known analytics values
  const allowed=fs.readFileSync('dist/analytics.js','utf8').match(/share: \{ content_type: \[([^\]]*)\]/)[1];
  for(const f of ['app','door','which','world','sewers'])for(const m of fs.readFileSync(`dist/${f}.js`,'utf8').matchAll(/ShareBar\??\.?\.html\(\{kind:'([a-z_]+)'|shareBar\('([a-z_]+)'/g))assert.ok(allowed.includes(`'${m[1]||m[2]}'`),m[0]);
 });
+// The plain drawing, for a browser without WebGL: the real functions, with a pen that refuses anything that is not a number.
+function plain(){const fine=(...a)=>{for(const x of a)if(typeof x==='number')assert.ok(Number.isFinite(x))};let drawn=0;
+ const pen=()=>new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4).fill(128)}),createRadialGradient:(...a)=>{fine(...a);return {addColorStop(){}}},createLinearGradient:(...a)=>{fine(...a);return {addColorStop(){}}},drawImage:(...a)=>{fine(...a);drawn++}},{get:(o,k)=>o[k]||fine,set:(o,k,v)=>{fine(v);return true}});
+ const x={console,Math,Map,Set,Proxy,document:{createElement:()=>({getContext:pen})}};x.window=x;vm.createContext(x);for(const f of ['sewers-data','sewers-views','sewers'])vm.runInContext(fs.readFileSync(`dist/${f}.js`,'utf8'),x);return {W:x.Sewers,V:x.SEWER_VIEWS,canvas:{getContext:pen,width:390,height:844},drawn:()=>drawn}}
+const shot=(v,o={})=>({win:[.3,1],pan:[.5,.5],lamp:[0,.2,-3],lampC:[7,4.6,2.4],pat:[.2,.3,-15],patC:[30,9,4],tm:2,amb:1,water:v.water,walk:.4,shade:1,open:v.open||0,quake:0,slope:v.slope[0],wet:1,sway:[0,0],mir:0,wc:[.5,.5],flow:[0,99,0,0],gate:v.gate||[0,0,1,1],gon:v.gate?2:0,gth:0,lk:.34,puffs:[.5,.5,.05,.5,0,0,1,0],eyes:[.3,.3,1,.6,.3,.5,0,0,0],rings:[0,0,0,0,0,0],drop:[0,0,0],flm:[.04,1,1],...o});
+test('without WebGL every station can still be drawn, and the light still comes from the hand',()=>{
+ const {W,V,canvas,drawn}=plain(),R=W.flat(canvas);assert.ok(R.flat&&!R.gl.isContextLost());
+ for(const [id,view] of Object.entries(V)){const before=drawn();const d=new Float32Array(176*99).fill(6);for(const o of [{},{mir:1,shade:.3},{shade:2,gth:1.2,quake:.5}])R.draw({id,d,view,im:{naturalWidth:1408,naturalHeight:3168}},shot(view,o));assert.ok(drawn()>before+6,id)}
+ const view=V.fork,s={view,d:new Float32Array(176*99).fill(7),n:Float32Array.from({length:176*99*3},(_,i)=>i%3===2?1:0)},at=(a,x,y)=>a[(Math.round(y*98)*176+Math.round(x*175))*4],light=new Uint8ClampedArray(176*99*4),mud=new Uint8ClampedArray(176*99*4);
+ W.shine(s,shot(view,{lamp:[-1.5,0,-4],patC:[0,0,0]}),light,mud);assert.ok(at(light,.3,.4)>at(light,.8,.4)+20,'Brighter where the lantern is');W.shine(s,shot(view,{lamp:[1.5,0,-4],patC:[0,0,0]}),light,mud);assert.ok(at(light,.7,.4)>at(light,.2,.4)+20,'And it moves with it');
+ W.shine(s,shot(view,{lampC:[0,0,0],patC:[0,0,0]}),light,mud);assert.ok(Math.max(...light.filter((_,i)=>i%4<3))<10,'Dark without it');
+ const wet=w=>{W.shine(s,shot(view,{water:w}),light,mud);return mud.filter((v,i)=>i%4===3&&v>0).length};assert.ok(wet(1.8)>wet(view.water)*1.3,'The mud rises');
+});
+test('whoever cannot play stays at the door, and the ending is opened only by asking',()=>{
+ const s=fs.readFileSync('dist/sewers.js','utf8'),start=s.slice(s.indexOf('async function start('),s.indexOf('async function preview('));assert.ok(!/reading_\(\)/.test(start));assert.match(start,/if\(!S\.R\)\{sorry\(\);return\}/);assert.match(s,/isContextLost\(\)\)\{plainer\(\);return\}/);assert.match(s,/k==='read'\)reading_\(\)/);
+ for(const f of s.matchAll(/\.focus\(([^)]*)\)/g))assert.equal(f[1],'{preventScroll:true}');assert.match(fs.readFileSync('dist/sewers.css','utf8'),/\.sw-stage \{[^}]*overflow: clip;/);
+});
