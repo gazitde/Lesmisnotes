@@ -1,0 +1,58 @@
+/* The evening on a clock. --start is the minute the show starts, --m the minutes since then. */
+.ec { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 70px; align-items: center; padding: 54px max(24px, calc(50vw - 800px)) 30px; background: #0a1420; color: var(--cream, #fff4e0); outline-offset: -4px; scroll-margin-top: 70px; }
+.ec-night { position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0a142000 50%, #0a1420 92%), linear-gradient(#0a1420b8, #0a1420c9), url(/assets/sets/night.webp) 50% 60% / cover; }
+.ec-side { grid-column: 1; grid-row: 1; } .ec-clock { grid-column: 2; grid-row: 1; }
+.ec-side h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; color: inherit; }
+.ec-answer { margin: 4px 0 6px; font: 800 clamp(2.4rem, 4vw, 4.2rem)/1.05 LesMisHebrew, LesMisSerif, Georgia, serif; color: var(--spot, #ffd9a0); text-wrap: balance; } .ec .fact-runtime p { max-width: none; } .ec .fact-runtime p + p { margin: 0; font-size: 1.1rem; }
+
+.ec-plan { display: flex; flex-wrap: wrap; gap: 12px 34px; align-items: center; margin: 24px 0 18px; padding: 16px 0; border-block: 1px solid #ffffff38; font-size: 1.15rem; }
+.ec-plan > * { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; } .ec-set { display: flex; align-items: center; gap: 10px; } .ec-plan output { min-width: 2.9em; font-size: 2rem; font-weight: 800; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; color: #fff; } .ec-plan .ec-to { color: var(--spot, #ffd9a0); } html[lang=en] .ec-plan output { min-width: 4.4em; }
+.ec-plan button { flex: none; width: 46px; height: 46px; padding: 0; border: 2px solid #ffd9a0; border-radius: 50%; background: #0c1822; color: #fff4e0; font: 700 1.6rem/1 Arial, sans-serif; cursor: pointer; } .ec-plan button:hover { background: #ffd9a0; color: #221505; } .ec-plan button[aria-disabled=true] { opacity: .45; cursor: default; }
+.ec button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.ec-moments { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ec-moment label { position: relative; display: block; } .ec-moment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ec-moment label span { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 50px; padding: 4px 18px; border-radius: 12px; }
+.ec-moment b { font-size: 1.2rem; } .ec-moment time { font-size: 1.1rem; font-variant-numeric: tabular-nums; color: #ffe3b6; }
+.ec-moment label:hover span { background: #ffffff1a; } .ec-moment :checked + span { background: #ffd9a0; color: #221505; } .ec-moment :checked + span time { color: inherit; font-weight: 800; } .ec-moment :focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.ec-more { padding: 10px 18px 16px; line-height: 1.55; } .ec-more ul { margin: 0; padding-inline-start: 1.1em; } .ec-more li { margin: 0 0 4px; } .ec-more p, .ec-more h3 { max-width: none; margin: 0 0 6px; } .ec-more h3 { font-size: 1rem; color: var(--spot, #ffd9a0); } .ec-more [class^=fact-] { background: none !important; }
+@supports selector(:has(*)) { .ec-moment:not(:has(:checked)) .ec-more { display: none; } }
+.ec-sources { display: flex; flex-wrap: wrap; gap: 0 20px; } .ec .ec-sources a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; color: #ffe3b6; }
+
+/* The clock */
+.ec-clock { position: relative; justify-self: center; width: min(100%, 680px); aspect-ratio: 1; user-select: none; filter: drop-shadow(0 26px 40px #000a); }
+.ec-clock svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: none; cursor: grab; } .ec[data-drag] .ec-clock svg { cursor: grabbing; }
+.ec-rim { fill: none; stroke: #c9974a; stroke-width: 8; } .ec-face { fill: none; stroke: #f4e7cc; stroke-width: 42; pointer-events: stroke; }
+.ec-tick { stroke: #c9974a; stroke-width: 1.2; } .ec-tick.is-five { stroke: #6d4a1c; stroke-width: 2.4; }
+.ec-clock text { font: 800 21px LesMisSerif, Georgia, serif; text-anchor: middle; fill: #1a2433; }
+.ec-evening { transform-origin: 50% 50%; transform: rotate(calc(var(--start) * .5deg - 90deg)); transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+.ec-arc { fill: none; stroke-width: 9; transform-origin: 50% 50%; transform: rotate(calc(var(--from) * .5deg)); } .is-doors { stroke: #8ea4b5; } .is-show { stroke: #d3202f; } .ec-arc.is-break { stroke: #ffd9a0; }
+.ec-hour, .ec-minute { transform-origin: 50% 50%; transition: transform .9s cubic-bezier(.4, 0, .2, 1); } .ec[data-drag] :is(.ec-hour, .ec-minute) { transition: none; }
+.ec-hour { transform: rotate(calc((var(--start) + var(--m)) * .5deg)); fill: #d3202f; stroke: #fff4e0; stroke-width: 2.5; } .ec-minute { transform: rotate(calc((var(--start) + var(--m)) * 6deg)); fill: #1a2433; }
+.ec-digits { position: absolute; inset: auto 0 14%; margin: auto; width: max-content; padding: 6px 20px; border-radius: 30px; background: #0a1420e0; color: #fff; font-size: 1.7rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; pointer-events: none; }
+
+/* What you would see if the clock were a window */
+.ec-window { position: absolute; inset: 12%; border-radius: 50%; overflow: hidden; background: #0a0f16; }
+.ec-stage, .ec-street { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; background: url(/assets/sets/theatre.webp) 50% 92% / auto 128%; } .ec-street { gap: 2%; padding-bottom: 17%; background: linear-gradient(#0a142000 60%, #0a142099), url(/assets/sets/night.webp) 50% 92% / auto 125%; }
+.ec-stage { gap: 1%; padding-bottom: 20%; } .ec-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(50% 42% at 50% 74%, #ffdf9e73, #0000); }
+.ec-window img { position: relative; width: auto; height: 52%; filter: drop-shadow(0 12px 8px #000a); }
+.ec-drape { position: absolute; inset: 0; } .ec-drape i { position: absolute; inset-block: -3% 9%; width: 56%; background: url(/assets/sets/curtain.webp) 50% 100% / 108% 104%; transition: transform 1s cubic-bezier(.5, 0, .2, 1); } .ec-drape i:first-child { left: -3%; } .ec-drape i:last-child { right: -3%; }
+.ec[data-now=start] .ec-drape i:first-child, .ec[data-now=end] .ec-drape i:first-child { transform: translateX(-84%); } .ec[data-now=start] .ec-drape i:last-child, .ec[data-now=end] .ec-drape i:last-child { transform: translateX(84%); }
+.ec-crowd { --u: 1px; position: absolute; inset: auto 0 0; height: 24%; background: radial-gradient(calc(19 * var(--u)) calc(24 * var(--u)) at 50% 48%, #0b1119 96%, #0000), radial-gradient(calc(42 * var(--u)) calc(58 * var(--u)) at 50% 116%, #0b1119 96%, #0000); background-size: calc(88 * var(--u)) 100%; background-position: 50% 0; transition: transform .8s; }
+.ec[data-now=break] .ec-crowd { transform: translateY(45%); }
+.ec-street { opacity: 0; transition: opacity .8s; } .ec[data-now=end] .ec-street { opacity: 1; }
+
+.ec-strip { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 22px; border-top: 1px solid #ffffff38; }
+.ec-strip article { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 34px; align-items: center; } .ec-strip h3 { margin: 0; font-size: 1.5rem; color: inherit; } .ec-strip h3 b { margin-inline-start: 6px; color: var(--spot, #ffd9a0); } .ec-strip p { max-width: none; margin: 0; line-height: 1.5; } .ec-strip .ec-sources { grid-column: 2; }
+.ec-strip button { min-height: 48px; padding: 8px 24px; border: 2px solid #ffd9a0; border-radius: 30px; background: none; color: #fff4e0; font: inherit; font-weight: 700; cursor: pointer; } .ec-strip button:hover { background: #ffd9a0; color: #221505; }
+.ec-scope { font-size: .95rem; color: #d8cdb7; }
+
+@media (max-width: 1000px) {
+  .ec { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding: 30px 18px 24px; }
+  .ec-clock { align-self: center; width: min(100%, 420px); } .ec-side { display: contents; } .ec-side > * { order: 2; } .ec-side h2, .ec .fact-runtime { order: 0; } .ec .fact-runtime { margin-top: -14px; } .ec-clock { order: 1; } .ec-strip { order: 3; }
+  .ec-plan { margin: 0; gap: 10px 26px; } .ec-strip article { grid-template-columns: minmax(0, 1fr); } .ec-strip .ec-sources { grid-column: 1; } .ec-strip button { justify-self: start; }
+  .ec-digits { font-size: 1.35rem; } .ec-crowd { --u: .62px; }
+  .ec-moment label span { padding-inline: 12px; } .ec-more { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ec * { transition: none !important; } }
+.ec[data-now=break] .ec-minute { opacity: 0; }
