@@ -38,3 +38,11 @@ test('the things and the people of the moments have pictures, and the pictures a
  const css=fs.readFileSync('dist/which.css','utf8');for(const Q of W.sets)for(const q of Q)for(const a of q.a){if(q.kind==='pick')assert(css.includes('.is-'+a[3].at+' { background-position'),a[3].at);if(q.kind==='beside')assert(fs.existsSync(`dist/assets/cast/${a[3].at}-s.webp`))}
  assert(fs.statSync('dist/assets/set/which-things.webp').size<60000);
 });
+
+test('the person who answers from the dark is named, every person to stand beside has a name, and the line waits', () => {
+ const fs=require('node:fs'),path=require('node:path'),src=fs.readFileSync(path.join(__dirname,'../dist/which.js'),'utf8'),data=fs.readFileSync(path.join(__dirname,'../dist/which-data.js'),'utf8');
+ const aside=src.slice(src.indexOf('const ASIDE={'),src.indexOf('};',src.indexOf('const ASIDE={')));
+ const beside=[...data.matchAll(/\{kind:'beside'[\s\S]*?\]\}/g)].map(m=>m[0]).join('\n'),ids=new Set([...beside.matchAll(/,'([a-z]+)'\)/g)].map(m=>m[1]));
+ assert.ok(ids.size>=9);for(const id of ids)assert.ok(aside.includes(id+':['),id);
+ assert.match(src,/which-voice/);assert.doesNotMatch(src,/timer=setTimeout\(\(\)=>paint/);
+});
