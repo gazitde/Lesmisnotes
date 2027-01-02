@@ -301,7 +301,7 @@ html[dir=rtl] .character-profile-top { background: radial-gradient(520px 420px a
 /* Dishes, letters and small group portraits. */
 .contact-postmark { float: inline-end; width: 96px; height: 96px; margin: 0; margin-inline-start: 18px; border: 0; border-radius: 50%; background: url(/assets/cast/gavroche-face.webp) center / 100% no-repeat, radial-gradient(circle at 50% 35%, #7f9a5f, #33452b); transform: none; }
 .map-invitation-art img { width: 100%; height: auto; }
-@media (max-width: 680px) { .explore-menu#explore-menu { max-height: calc(100dvh - 290px); min-height: 260px; } .explore-menu#explore-menu a { padding-block: 9px; } }
+@media (max-width: 680px) { .explore-menu#explore-menu { max-height: calc(100dvh - 342px); min-height: 260px; } .explore-menu#explore-menu a { padding-block: 9px; } }
 /* The pair */
 /* ---- Share: one bar everywhere ---- */
 .share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; } .share-bar > b { flex: 0 0 100%; font-size: 1.05rem; line-height: 1.4; }
