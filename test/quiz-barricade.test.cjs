@@ -110,6 +110,10 @@ test('a right answer to Javert’s question closes the hole he looks through, an
   // Missed again: he stays where he is.
   const no=boot(lang);no.act('quiz-start');no.play([true,false,true,true]);no.reply(false);assert.match(no.html(),/is-peer/);assert.doesNotMatch(no.html(),/is-late|qz-shut/)}
 });
+test('the line that says the hole is filled comes when it has closed, and the plain page tells in words all that stands and all that is missing',()=>{
+ const css=fs.readFileSync(dist('quiz.css'),'utf8'),delay=Number(css.match(/#qz-shut \{[^}]*animation: qz-tell [\d.]+s ([\d.]+)s/)[1]),close=css.match(/animation: qz-close ([\d.]+)s ([\d.]+)s/).slice(1).map(Number);assert(delay>=close[0]+close[1],'After the hole');
+ for(const lang of ['he','en']){const h=boot(lang);h.act('quiz-start');h.play([true,false,true]);h.reply(false);const at=lang==='he'?0:1,r=h.run(),thing=h.Things.assign(h.C,r),line=plain(h.html().match(/<p class="sr-only qz-standing">(.*?)<\/p>/)?.[1]||'');h.act('quiz-next');const now=plain(h.html().match(/<p class="sr-only qz-standing">(.*?)<\/p>/)[1]);for(const id of r.ids.slice(0,4))assert(now.includes(h.T[thing[id]][1][at].replace(/&/g,'&amp;')),now);assert(!line)}
+});
 test('Javert has at least eight lines and says all of them before one comes back, also after the page was closed',()=>{
  const {ASKS,SHUT}=one.S;assert(ASKS.length>=8);assert(SHUT.length>=4);for(const lang of ['he','en']){const k=lang==='he'?0:1;let kept={};const said=[];
   for(let g=0;g<ASKS.length*2;g++){const h=boot(lang,kept);h.act('quiz-start');if(g%4===3){h.play([true,false]);h.act('quiz-start')}h.play([true,g%2===0,true,true]);const line=ASKS.find(x=>plain(h.html()).includes(x[k]));assert(line,'He speaks');said.push(line[k]);h.reply(true);assert(JSON.parse(h.kept.get(SEEN))._javert===g+1);h.act('quiz-next');kept=Object.fromEntries(h.kept)}

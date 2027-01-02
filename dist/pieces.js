@@ -35,4 +35,7 @@ window.ViewBar={on,
 };
 // Filter chips for a classic list: one choice out of a few. items: [[value,label,count]]
 window.ViewBar.chips=(name,label,items,chosen)=>`<fieldset class="classic-chips"><legend>${label}</legend>${items.map(([v,text,n])=>`<label><input type="radio" name="${name}" value="${v}"${v===chosen?' checked':''}><span>${text}${n==null?'':` <small>${n}</small>`}</span></label>`).join('')}</fieldset>`;
+// For a scene that can itself be read plainly, like a game: the same thing stays on the page, and its own styles under html[data-view=classic] make it plain.
+// stage() gives the scene; change() is told after every move from one view to the other.
+window.ViewBar.same=(el,stage,change=()=>{})=>{let first=true;const end=window.ViewBar.mount(el,{get:()=>0,set(){change();const top=stage()?.getBoundingClientRect().top;if(top<70)window.scrollBy(0,top-90)},classic(room){return {get:()=>0,ready(){room.className='';stage()?.before(room);if(!first)change()}}}});first=false;return end};
 })();
