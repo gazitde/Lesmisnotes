@@ -10,8 +10,8 @@
     ideas: { he: 'דילמות', en: 'Dilemmas' }
   };
   const COPY = {
-    he: { open: 'חיפוש באתר', title: 'מה מסקרן אתכם?', label: 'חיפוש במדריך', placeholder: 'דמות, שיר, מקום או שאלה…', close: 'סגירת החיפוש', clear: 'ניקוי החיפוש', filters: 'סינון לפי נושא', local: 'החיפוש פועל כאן בדפדפן. השאילתות אינן נשמרות או נשלחות.', safe: 'ספוילרים מוסתרים. החיפוש אינו משתמש בפרטי עלילה נעולים.', spoilers: 'ספוילרים פתוחים. אזורי הקריאה הנפרדים נפתחים לפי הבחירות שלכם.', start: 'חפשו גם בתוך ההסברים, ההיסטוריה והמתכונים.', examples: 'אפשר להתחיל כאן', empty: 'לא נמצאו תוצאות בבחירה הזאת.', help: 'נסו פחות מילים, איות אחר או נושא אחר. אפשר לחפש בעברית ובאנגלית.', unavailable: 'החיפוש המקומי לא נטען. אפשר להמשיך דרך מפת האתר.', retry: 'לנסות שוב', sitemap: 'למפת האתר', count: n => n === 1 ? '1 תוצאה' : `${n} תוצאות`, showing: (n, total) => `מוצגות ${n} מתוך ${total} תוצאות`, more: 'עוד תוצאות', locked: 'פרטי העלילה נפתחים רק לפי בחירת הספוילרים שלכם.', titleOnly: 'התאמה בשם. המשיכו לעמוד כדי לקרוא לפי בחירת הספוילרים שלכם.', keyboard: 'Tab למעבר בין האפשרויות. חץ למטה לתוצאות. Escape לסגירה.', otherLanguage: 'התאמה בשפה השנייה', aliasMatch: 'שם חלופי', destinations: 'יעדים מרכזיים', allTopics: n => `חיפוש בכל הנושאים (${n})`, noneAvailable: 'אין כרגע תוכן לחיפוש בנושא הזה.', prompt: 'הקלידו מילה או שתיים כדי להתחיל.' },
-    en: { open: 'Search the guide', title: 'What are you curious about?', label: 'Search this guide', placeholder: 'A character, song, place or question…', close: 'Close search', clear: 'Clear search', filters: 'Filter by topic', local: 'Search runs in your browser. Queries are never stored or sent.', safe: 'Spoilers are hidden. Search does not use locked plot details.', spoilers: 'Spoilers are on. Separate reading areas still follow your choices.', start: 'Search inside the explanations, history and recipes, too.', examples: 'Try a starting point', empty: 'No results in this selection.', help: 'Try fewer words, a different spelling or another topic. Hebrew and English both work.', unavailable: 'Local search could not load. You can still use the site map.', retry: 'Try again', sitemap: 'Open the site map', count: n => n === 1 ? '1 result' : `${n} results`, showing: (n, total) => `Showing ${n} of ${total} results`, more: 'More results', locked: 'Plot details open only according to your spoiler choice.', titleOnly: 'Name match. Continue to the page to read according to your spoiler choice.', keyboard: 'Tab through the controls. Down arrow moves to results. Escape closes.', otherLanguage: 'Matched in the other language', aliasMatch: 'Also known as', destinations: 'Explore the guide', allTopics: n => `Search all topics (${n})`, noneAvailable: 'There is no searchable content in this topic yet.', prompt: 'Type a word or two to start.' }
+    he: { open: 'חיפוש באתר', title: 'מה מסקרן אתכם?', label: 'חיפוש במדריך', placeholder: 'דמות, שיר, מקום או שאלה…', close: 'סגירת החיפוש', clear: 'ניקוי החיפוש', filters: 'סינון לפי נושא', local: 'החיפוש פועל כאן בדפדפן. השאילתות אינן נשמרות או נשלחות.', safe: 'ספוילרים מוסתרים. החיפוש אינו משתמש בפרטי עלילה נעולים.', spoilers: 'ספוילרים פתוחים. אזורי הקריאה הנפרדים נפתחים לפי הבחירות שלכם.', start: 'חפשו גם בתוך ההסברים, ההיסטוריה והמתכונים.', examples: 'אפשר להתחיל כאן', empty: 'לא נמצאו תוצאות בבחירה הזאת.', corrected: 'לא מצאנו בדיוק את זה. אלה התוצאות עבור', partial: 'אין עמוד עם כל המילים. אלה הכי קרובים.', answer: 'תשובה קצרה', help: 'נסו פחות מילים, איות אחר או נושא אחר. אפשר לחפש בעברית ובאנגלית.', unavailable: 'החיפוש המקומי לא נטען. אפשר להמשיך דרך מפת האתר.', retry: 'לנסות שוב', sitemap: 'למפת האתר', count: n => n === 1 ? '1 תוצאה' : `${n} תוצאות`, showing: (n, total) => `מוצגות ${n} מתוך ${total} תוצאות`, more: 'עוד תוצאות', locked: 'פרטי העלילה נפתחים רק לפי בחירת הספוילרים שלכם.', titleOnly: 'התאמה בשם. המשיכו לעמוד כדי לקרוא לפי בחירת הספוילרים שלכם.', keyboard: 'Tab למעבר בין האפשרויות. חץ למטה לתוצאות. Escape לסגירה.', otherLanguage: 'התאמה בשפה השנייה', aliasMatch: 'שם חלופי', destinations: 'יעדים מרכזיים', allTopics: n => `חיפוש בכל הנושאים (${n})`, noneAvailable: 'אין כרגע תוכן לחיפוש בנושא הזה.', prompt: 'הקלידו מילה או שתיים כדי להתחיל.' },
+    en: { open: 'Search the guide', title: 'What are you curious about?', label: 'Search this guide', placeholder: 'A character, song, place or question…', close: 'Close search', clear: 'Clear search', filters: 'Filter by topic', local: 'Search runs in your browser. Queries are never stored or sent.', safe: 'Spoilers are hidden. Search does not use locked plot details.', spoilers: 'Spoilers are on. Separate reading areas still follow your choices.', start: 'Search inside the explanations, history and recipes, too.', examples: 'Try a starting point', empty: 'No results in this selection.', corrected: 'No exact match. Showing results for', partial: 'Nothing has all of those words. These come closest.', answer: 'Short answer', help: 'Try fewer words, a different spelling or another topic. Hebrew and English both work.', unavailable: 'Local search could not load. You can still use the site map.', retry: 'Try again', sitemap: 'Open the site map', count: n => n === 1 ? '1 result' : `${n} results`, showing: (n, total) => `Showing ${n} of ${total} results`, more: 'More results', locked: 'Plot details open only according to your spoiler choice.', titleOnly: 'Name match. Continue to the page to read according to your spoiler choice.', keyboard: 'Tab through the controls. Down arrow moves to results. Escape closes.', otherLanguage: 'Matched in the other language', aliasMatch: 'Also known as', destinations: 'Explore the guide', allTopics: n => `Search all topics (${n})`, noneAvailable: 'There is no searchable content in this topic yet.', prompt: 'Type a word or two to start.' }
   };
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Geresh/apostrophes join transliterated names; other punctuation separates words.
@@ -154,6 +154,7 @@
   };
   const routeKinds = { event: 'special-events', character: 'characters', story: 'story', novel: 'novel', part: 'novel', book: 'novel', chapter:'novel', recording:'musical', adaptation:'screen', song: 'musical', atlas: 'map', history: 'history', context: 'history', author: 'hugo', recipe: 'recipes', dilemma: 'ideas', hugo: 'hugo', craft: 'musical', israel: 'israel', watch: 'watch', extra: 'after' };
   function hrefFor(doc, lang) {
+    if (doc.to) return `/${lang}${doc.to}`;
     if (doc.kind === 'characterdetail') return `/${lang}/characters/?focus=${encodeURIComponent('character:'+doc.key)}`;
     if (doc.kind === 'character' && doc.route === 'character-'+doc.key) return `/${lang}/character-${encodeURIComponent(doc.key)}/`;
     if (doc.kind === 'city') return `/${lang}/world/${encodeURIComponent(doc.key)}/`;
@@ -162,7 +163,7 @@
     const destination=['part','book','chapter'].includes(doc.kind)?'novel-journey':doc.kind==='song'&&!((root.EXTRA_CONTENT?.musical||root.RESEARCH?.musical)?.spotlight?.songs||[]).some(s=>s.id===doc.key)?'musical-journey':doc.route;
     return `/${lang}/${destination}/` + (routeKinds[doc.kind] ? `?focus=${encodeURIComponent(doc.kind + ':' + doc.key)}` : '');
   }
-  function sourceBundle() { return { research: root.RESEARCH, extra: root.EXTRA_CONTENT, places: root.PLACE_CONTENT, recipes: root.RECIPE_CONTENT, metadata: root.SITE_METADATA }; }
+  function sourceBundle() { return { research: root.RESEARCH, extra: root.EXTRA_CONTENT, places: root.PLACE_CONTENT, recipes: root.RECIPE_CONTENT, metadata: root.SITE_METADATA, data: root.SITE_SEARCH_DATA }; }
   // Explicit field selection is intentional. Never recursively index source records:
   // they also contain hidden outcomes, quiz answers, editorial notes and credit URLs.
   function buildIndex(input = sourceBundle(), permissions = {}) {
@@ -246,8 +247,72 @@
       const allowed = spoilers || s.spoilerLevel < 2;
       add('dilemma', s.id, 'ideas', 'ideas', s.title, allowed ? pair(s.vignette,s.contextParagraphs,spoilers?pair(s.deepening?.title,s.deepening?.paragraphs):'', ...(s.perspectives || []).map(p => pair(p.title, p.argument, p.challenge)), s.askYourself) : '', [], !allowed);
     }
+    // Without the guide itself there is nothing to search: the short answers alone would pass for the whole index.
+    const D = out.length ? input.data : null;
+    for (const item of D?.sections || []) if (!item.s || spoilers) { add('section', item.id, '', item.c, asPair(item.t), asPair(item.b)); out[out.length - 1].to = item.to; out[out.length - 1].destination = pair(destinationOf(item.to, input)); }
+    (D?.answers || []).forEach((item, i) => { add('answer', i, '', item.c, asPair(item.q), asPair(item.a)); const doc = out[out.length - 1]; doc.to = item.to; doc.destination = pair(destinationOf(item.to, input)); doc.phrases = item.k.split('|').map(k => [...new Set(normalize(k).split(' '))].filter(Boolean)); });
+    for (const [id, names] of Object.entries(D?.songs || {})) { const doc = out.find(d => d.kind === 'song' && d.key === id); if (doc) doc.heard = names.map(normalize); }
     if(after)for(const s of R.hugoExtras?.stories||[])add('extra',s.id,'after','story',s.title,pair(s.kicker,s.paragraphs));
     return out;
+  }
+  const asPair = value => ({ he: value[0], en: value[1] });
+  function destinationOf(to, input) { const route = to.split('/')[1]; return DESTINATIONS[route] || input.labels?.[route] || input.metadata?.pages?.[route]?.title || ''; }
+  // ---- Words as people type them ----
+  // Question words and the title of the work say nothing about what is being looked for. They are dropped only beside other words.
+  const STOP = new Set('של את מה מי מיהו מיהי זה זאת זו הוא היא הם איך האם למה מדוע איפה היכן מתי כמה על עם יש אין אני אתם אתה לי לנו גם או כל עלובי החיים עלובי החיים באתר רוצה אפשר the a an is are was were be do does did of in on at to for and or with what who whom whose where when why how which it its this that i my me you your can could should les mis miserables musical about from there any tell show find please s'.split(' '));
+  const HEBREW_LEAD = /^(?:[ושכ]?(?:מה|כש|[בהלמ])|ו)(?=[א-ת]{3})|^[ושכ]?[שכ](?=[א-ת]{4})/;
+  // The word itself, then the word without Hebrew leading letters (ב, ה, ול, של...) or an English plural.
+  function forms(term) {
+    const list = [term];
+    if (/^[א-ת]/.test(term)) { let rest = term; for (let i = 0; i < 2; i++) { const lead = rest.match(HEBREW_LEAD); if (!lead) break; rest = rest.slice(lead[0].length); list.push(rest); } }
+    else if (/^[a-z]{5,}s$/.test(term)) list.push(term.slice(0, -1));
+    return list;
+  }
+  const small = term => STOP.has(term) || STOP.has(term.replace(/^[ושכ]/, ''));
+  // One letter added, dropped, changed or swapped; two in long words.
+  function closeEnough(a, b) {
+    const limit = Math.min(a.length, b.length) >= 8 ? 2 : 1;
+    if (Math.abs(a.length - b.length) > limit) return 0;
+    let before = [], row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) {
+        next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+      }
+      before = row; row = next;
+    }
+    return row[b.length] <= limit ? row[b.length] : 0;
+  }
+  const vocabularies = new WeakMap(), SLIPS = new Set(['cosset', 'cossette', 'קוסט']);
+  // names: words in titles, other names and answer phrases, the only safe targets for a correction. text: every word on the site.
+  function vocabulary(index) {
+    let found = vocabularies.get(index);
+    if (!found) {
+      found = { names: new Map(), text: new Set() };
+      for (const doc of index) {
+        const weight = doc.kind === 'character' ? 9 : doc.kind === 'performance' ? 0 : 1;
+        for (const lang of LANGS) { for (const word of doc.search[lang].title.split(' ')) { found.text.add(word); if (weight && word.length > 3) found.names.set(word, (found.names.get(word) || 0) + weight); } for (const word of doc.search[lang].body.split(' ')) found.text.add(word); }
+        for (const word of [...(doc.aliasTokens || []), ...(doc.phrases || []).flat()]) { found.text.add(word); if (word.length > 3 && !SLIPS.has(word)) found.names.set(word, (found.names.get(word) || 0) + weight); }
+      }
+      vocabularies.set(index, found);
+    }
+    return found;
+  }
+  function correct(index, term) {
+    if (small(term)) return null;
+    const words = vocabulary(index), known = root.SITE_SEARCH_DATA?.spellings || {};
+    for (const form of forms(term)) if (Object.hasOwn(known, form)) return known[form];
+    if (forms(term).some(form => words.text.has(form)) || term.length < 4 || /\d/.test(term)) return null;
+    // Part of a longer word somewhere on the site is not a slip.
+    if (index.some(doc => LANGS.some(lang => doc.search[lang].title.includes(term) || doc.search[lang].body.includes(term)))) return null;
+    let best = null, bestRank = Infinity;
+    for (const form of forms(term)) if (form.length > 3) for (const [word, weight] of words.names) {
+      const distance = closeEnough(form, word); if (!distance) continue;
+      const rank = distance * 20 + (form[0] === word[0] ? 0 : 8) + (form === term ? 0 : 3) - Math.min(9, weight);
+      if (rank < bestRank) { best = word; bestRank = rank; }
+    }
+    return best;
   }
   // A date's day or year must not match the middle of a different number.
   // Keep ordinary text substring matching and ordinal forms such as 5th.
@@ -277,34 +342,58 @@
     }
     const terms = queryTerms(query), phrase = normalize(query).slice(0, 180);
     if (!terms.length) return { results: [], total: 0 };
-    const hits = [];
+    // What was typed, word for word, then the same question without small words, leading letters and slips of the keyboard.
+    const fixes = new Map(terms.map(term => [term, correct(index, term)]).filter(([, fixed]) => fixed));
+    const spelled = terms.flatMap(term => fixes.has(term) ? fixes.get(term).split(' ') : [term]);
+    const loose = spelled.filter(term => !small(term)), wanted = [...new Set(loose.length ? loose : spelled)];
+    const said = new Set(spelled.flatMap(forms)), fixedPhrase = spelled.join(' ');
+    const words = wanted.map(term => forms(term)), hits = [], near = [];
     for (const doc of index) {
       if (doc.kind === 'chapter' || category !== 'all' && doc.category !== category) continue;
       const chosen = doc.search[lang], other = doc.search[lang === 'he' ? 'en' : 'he'];
-      let score = 0, matched = true;
-      for (const term of terms) {
-        const scores = [fieldScore(chosen.title, term, 30, 24, 16), fieldScore(other.title, term, 27, 21, 14),
-          doc.aliasTokens?.has(term) ? 31 : termIndex(doc.aliasSearch, term) >= 0 ? 14 : 0,
-          fieldScore(chosen.body, term, 7, 5, 2), fieldScore(other.body, term, 6, 4, 1)];
-        const best = Math.max(...scores); if (!best) { matched = false; break; } score += best;
+      // A word with its leading letters taken off has to match as a word, not inside another one.
+      const termScore = (term, typed) => { const start = typed || term.length > 3 ? 1 : 0, inside = typed ? 1 : 0; return Math.max(fieldScore(chosen.title, term, 30, 24 * start, 16 * inside), fieldScore(other.title, term, 27, 21 * start, 14 * inside),
+        doc.aliasTokens?.has(term) ? 31 : typed && termIndex(doc.aliasSearch, term) >= 0 ? 14 : 0,
+        fieldScore(chosen.body, term, 7, 5 * start, 2 * inside), fieldScore(other.body, term, 6, 4 * start, inside)); };
+      const bonus = (text, count) => (chosen.title === text || other.title === text ? 95 : termIndex(chosen.title, text) >= 0 || termIndex(other.title, text) >= 0 ? 40 : 0)
+        + (doc.aliasPhrases?.includes(text) ? 100 : 0)
+        // Tight multi-word phrases beat incidental matches scattered through an essay.
+        + (count > 1 && (termIndex(chosen.body, text) >= 0 || termIndex(other.body, text) >= 0) ? 16 : 0)
+        // A bare song name leads to its guide before individual performance choices.
+        + (doc.kind === 'song' && ((SAFE_SONG_NAMES[doc.key] || []).some(title => title.split(/[·/]/).some(part => normalize(part) === text))) ? 210 : 0);
+      let score = 0;
+      const exact = terms.map(term => termScore(term, true));
+      if (exact.every(Boolean)) score = terms.reduce((sum, term, i) => sum + (wanted.includes(term) ? exact[i] : 0), 0) + bonus(phrase, terms.length);
+      const bare = wanted.join(' '), relaxed = words.map(list => Math.max(...list.map((form, i) => termScore(form, i === 0) * (i ? .9 : 1))));
+      const covered = relaxed.filter(Boolean).length;
+      if (covered === words.length) {
+        const single = words.length === 1 ? Math.max(...words[0].map(form => bonus(form, 1))) : 0;
+        score = Math.max(score, relaxed.reduce((a, b) => a + b) + Math.max(bonus(fixedPhrase, spelled.length), bonus(bare, wanted.length), single));
       }
-      if (!matched) continue;
-      if (chosen.title === phrase || other.title === phrase) score += 95;
-      else if (termIndex(chosen.title, phrase) >= 0 || termIndex(other.title, phrase) >= 0) score += 40;
-      if (doc.aliasPhrases?.includes(phrase)) score += 100;
-      // Tight multi-word phrases beat incidental matches scattered through an essay.
-      if (terms.length > 1 && (termIndex(chosen.body, phrase) >= 0 || termIndex(other.body, phrase) >= 0)) score += 16;
-      // A bare song name leads to its guide before individual performance choices.
-      if(doc.kind==='song'&&(SAFE_SONG_NAMES[doc.key]||[]).some(title=>title.split(/[·/]/).some(part=>normalize(part)===phrase)))score+=210;
-      if (doc.category === 'pages') score -= 10;
-      hits.push({ doc, score, href: hrefFor(doc, lang) });
+      if (doc.heard?.some(name => (' ' + fixedPhrase + ' ').includes(' ' + name + ' ') || (' ' + phrase + ' ').includes(' ' + name + ' '))) score = Math.max(score, 0) + 190;
+      if (doc.phrases) {
+        // The answer whose phrase covers most of the question wins.
+        const fit = Math.max(0, ...doc.phrases.map(list => list.every(word => said.has(word) || forms(word).some(form => said.has(form))) ? 112 + 14 * list.length + (list.length >= wanted.length ? 24 : 0) : 0));
+        score = Math.max(score, fit);
+      }
+      if (score) { if (doc.category === 'pages' && !doc.phrases) score -= 10; hits.push({ doc, score, href: hrefFor(doc, lang) }); }
+      else if (words.length > 1 && covered && covered * 2 >= words.length && relaxed.some(value => value >= 20)) near.push({ doc, score: relaxed.reduce((a, b) => a + b), href: hrefFor(doc, lang) });
     }
-    hits.sort((a, b) => b.score - a.score || a.doc.title[lang].localeCompare(b.doc.title[lang], lang));
-    return { results: hits.slice(0, Math.max(0, limit)), total: hits.length };
+    // Some of the words only: shown when nothing has all of them, and said so.
+    const partial = !hits.length && near.length > 0, asked = wanted.length < terms.length && hits.some(hit => hit.score >= 100);
+    // Under a question with a clear answer, pages that only mention one of its words in passing are noise.
+    const list = partial ? near : asked ? hits.filter(hit => hit.score >= 20) : hits;
+    list.sort((a, b) => b.score - a.score || (a.doc.kind === 'section') - (b.doc.kind === 'section') || a.doc.title[lang].localeCompare(b.doc.title[lang], lang));
+    const extra = {}; if (fixes.size && list.length) {
+      const shown = list.slice(0, 5).flatMap(hit => hit.doc.title[lang].split(/[\s·:,/]+/));
+      extra.corrected = terms.map(term => fixes.has(term) ? shown.find(word => normalize(word) === fixes.get(term)) || fixes.get(term) : term).join(' ');
+    } if (partial) extra.partial = true;
+    return { results: list.slice(0, Math.max(0, limit)), total: list.length, ...extra };
   }
   function matchRanges(text, query) {
     const value = folded(text, true), ranges = [];
-    for (const term of queryTerms(query)) {
+    const asked = queryTerms(query), telling = asked.filter(term => !small(term));
+    for (const term of telling.length ? telling : asked) {
       let at = termIndex(value.text, term), guard = 0;
       while (at >= 0 && guard++ < 50) {
         const start = value.positions[at]?.[0], end = value.positions[at + term.length - 1]?.[1];
@@ -349,7 +438,10 @@
   function resultsHTML(result, query, lang) {
     const c = COPY[lang];
     if (!result.total) return `<div class="site-search-empty"><h3>${c.empty}</h3><p>${c.help}</p><a href="/${lang}/sitemap/" data-site-search-result>${c.sitemap}</a></div>`;
-    return `<ul class="site-search-list">${result.results.map(({ doc }) => {
+    const notice = result.corrected ? `<p class="site-search-notice">${esc(c.corrected)} <bdi>${esc(result.corrected)}</bdi></p>` : result.partial ? `<p class="site-search-notice">${esc(c.partial)}</p>` : '';
+    if (result.corrected) query = result.corrected;
+    return `${notice}<ul class="site-search-list">${result.results.map(({ doc }) => {
+      if (doc.kind === 'answer') return `<li class="is-answer"><a data-site-search-result href="${esc(hrefFor(doc, lang))}" data-result-category="${esc(doc.category)}"><span class="site-search-category">${esc(c.answer)}</span><h3 dir="auto">${highlight(doc.title[lang], query)}</h3><p dir="auto">${highlight(doc.body[lang], query)}</p><span class="site-search-arrow" aria-hidden="true">${lang === 'he' ? '←' : '→'}</span></a></li>`;
       const preview = resultPreview(doc, query, lang), destination = doc.destination?.[lang] || '', categoryLabel = CATEGORIES[doc.category][lang];
       return `<li><a data-site-search-result href="${esc(hrefFor(doc, lang))}" data-result-category="${esc(doc.category)}"><span class="site-search-category">${esc(categoryLabel)}${doc.locked ? ` · ${lang === 'he' ? 'פרטי עלילה באישור' : 'Plot details by consent'}` : ''}</span><h3 dir="auto">${highlight(doc.title[lang], query)}</h3>${destination && destination !== doc.title[lang] && destination !== categoryLabel ? `<span class="site-search-breadcrumb" dir="auto">${esc(destination.replace(/\s*[|·]\s*LesMisNotes.*$/, ''))}</span>` : ''}${preview.alternateTitle ? `<span class="site-search-match" lang="${lang === 'he' ? 'en' : 'he'}" dir="auto">${highlight(preview.alternateTitle, query)}</span>` : ''}${preview.alias ? `<span class="site-search-match">${esc(c.aliasMatch)}: <bdi>${highlight(preview.alias, query)}</bdi></span>` : ''}${preview.lang !== lang ? `<span class="site-search-language">${esc(c.otherLanguage)}</span>` : ''}<p lang="${preview.lang}" dir="auto">${snippet(preview.text, query)}</p><span class="site-search-arrow" aria-hidden="true">${lang === 'he' ? '←' : '→'}</span></a></li>`;
     }).join('')}</ul>${result.results.length < result.total ? `<button class="btn secondary site-search-more" data-site-search-more>${c.more}</button>` : ''}`;
@@ -360,6 +452,16 @@
   function button(lang = 'he') { return `<button type="button" class="site-search-trigger" data-site-search-open aria-haspopup="dialog" aria-controls="site-search-dialog" aria-label="${COPY[lang].open}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8"/></svg><span>${lang === 'he' ? 'חיפוש' : 'Search'}</span></button>`; }
   let context = { lang: 'he', spoiler: false, novelConsent: false, afterConsent: false }, panel = null, installed = false;
   let query = '', category = 'all', limit = 12, timer = null, composing = false, returnFocus = null, cached = null, cacheKey = '';
+  // Answers and the background pages come in their own file, asked for when the search first opens. Without it everything else still works.
+  let dataAsked = false;
+  function bringData() {
+    if (root.SITE_SEARCH_DATA || dataAsked) return;
+    const own = root.document.querySelector('script[src^="/search.js"]'); if (!own?.getAttribute || !root.document.head?.appendChild) return;
+    dataAsked = true; const script = root.document.createElement('script'); script.src = own.getAttribute('src').replace('/search.js', '/search-data.js');
+    script.onload = () => { cached = null; if (panel?.open && !composing) renderResults(); };
+    script.onerror = () => { script.remove(); dataAsked = false; };
+    root.document.head.appendChild(script);
+  }
   function getIndex() {
     const key = `${context.spoiler === true}:${context.novelConsent === true}:${context.afterConsent === true}`;
     if (!cached || key !== cacheKey) { cached = buildIndex(sourceBundle(), context); cacheKey = key; }
@@ -379,7 +481,7 @@
       const index = getIndex();
       if (!index.length) throw new Error('empty-index');
       if (!normalize(query)) {
-        target.innerHTML = `<div class="site-search-start"><h3>${c.start}</h3><p>${c.prompt}</p><div class="site-search-examples" role="group" aria-label="${c.examples}">${(lang === 'he' ? ['ולז׳אן', '24601', 'On My Own', '1832', 'טחינה'] : ['Valjean', '24601', 'On My Own', '1832', 'tahini']).map(q => `<button type="button" data-site-search-example="${esc(q)}" dir="auto">${esc(q)}</button>`).join('')}</div><a href="/${lang}/sitemap/" data-site-search-result>${c.sitemap}</a>${destinationsHTML(lang)}</div>`;
+        target.innerHTML = `<div class="site-search-start"><h3>${c.start}</h3><p>${c.prompt}</p><div class="site-search-examples" role="group" aria-label="${c.examples}">${(lang === 'he' ? ['כמה זמן זה נמשך?', 'חיפה', '24601', 'On My Own', 'כמה עלה לחם?'] : ['How long is it?', 'Where is it playing?', '24601', 'On My Own', 'What did bread cost?']).map(q => `<button type="button" data-site-search-example="${esc(q)}" dir="auto">${esc(q)}</button>`).join('')}</div><a href="/${lang}/sitemap/" data-site-search-result>${c.sitemap}</a>${destinationsHTML(lang)}</div>`;
         status.textContent = ''; return;
       }
       const result = search(index, query, { lang, category, limit });
@@ -400,7 +502,7 @@
     if (!panel || root.document.querySelector('dialog[open]') && !panel.open) return;
     returnFocus = opener || root.document.activeElement;
     panel.innerHTML = panelHTML(); panel.lang = context.lang; panel.dir = context.lang === 'he' ? 'rtl' : 'ltr';
-    if (!panel.open) { panel.showModal(); measure('search_open'); } renderResults(); input()?.focus();
+    if (!panel.open) { panel.showModal(); measure('search_open'); } bringData(); renderResults(); input()?.focus();
   }
   function close(restore = true) {
     clearTimeout(timer); if (!panel?.open) return;
@@ -464,8 +566,16 @@
     const match = new URLSearchParams(searchString || '').get('focus')?.match(/^([a-z]+):([A-Za-z0-9_-]{1,80})$/);
     return match && routeKinds[match[1]] === route ? { kind: match[1], key: match[2] } : null;
   }
+  // Results can lead to one item on a page: a name, a price, a year, a section.
+  const ANCHOR = /^#(?:(?:name|legend|person|word|price|year|scene|cast|book)-[a-z0-9-]+|before-practical|seat-advice|show-calendar-title|haifa-season|watch-before-booking|at-home|cameri-1987|revival-1999|habima-2016|hebrew-words|read-in-hebrew|film-versus-stage)$/;
+  function landOnAnchor() {
+    const hash = root.location?.hash || '', element = ANCHOR.test(hash) && root.document.getElementById?.(hash.slice(1)); if (!element) return;
+    if (element.matches?.('details.legend')) element.open = true;
+    element.setAttribute('tabindex', '-1'); element.focus({ preventScroll: true }); element.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
   function focusTarget(target) {
-    if (!target || !root.document?.querySelector) return;
+    if (!root.document?.querySelector) return;
+    if (!target) { landOnAnchor(); return; }
     const featuredSong = (root.EXTRA_CONTENT?.musical || root.RESEARCH?.musical)?.spotlight?.songs?.some(s => s.id === target.key);
     const key = target.key, selector = { event: '#' + key, part:'#reader-part-panel', chapter:'#reader-chapter-'+key, book: '#reading-book-panel', recording: '#recording-'+key, adaptation: '#adaptation-'+key, character: context.spoiler ? '#character-detail' : '#character-intro-' + key, story: '#story-' + key, novel: `[data-novel-event="${key}"]`, song: context.spoiler ? '#show-current-title' : featuredSong ? '#spotlight-title' : '#musical-journey', atlas: '#place-detail', history: `[data-history-event="${key}"]`, context: `[data-history-context="${key}"]`, author: `[data-hugo-date="${key}"]`, recipe: '#recipe-' + key, dilemma: '#dilemma-content', hugo: `[data-hugo-section="${key}"]`, craft: `[data-craft-id="${key}"]`, israel: `[data-israel-id="${key}"]`, watch: `[data-watch-id="${key}"]`, extra: key==='collection'?'#hugo-extra-stories':'#extra-story-'+key }[target.kind];
     const element = selector && (root.document.querySelector(selector)||(target.kind==='chapter'?root.document.querySelector('#reading-book-panel'):null)); if (!element) return;

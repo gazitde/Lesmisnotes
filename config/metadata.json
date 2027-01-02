@@ -31,12 +31,12 @@
     },
     "before": {
       "title": {
-        "he": "לפני שרואים את עלובי החיים: מדריך למחזמר בלי ספוילרים",
+        "he": "לפני המחזמר עלובי החיים: כמה זמן, מאיזה גיל ומי נגד מי",
         "en": "Before seeing Les Misérables: a spoiler-free musical guide"
       },
       "description": {
-        "he": "מי הם ולז׳אן וז׳אבר ומה כדאי לשמוע בפתיחה? היכרות בלי ספוילרים, קישור לעדכון מתיאטרון חיפה ומידע על משך ההצגה, גיל ומושבים בלונדון.",
-        "en": "Meet the characters and learn what to listen for without spoiling the ending. Find Haifa Theatre updates and London running time, age guidance and seating tips."
+        "he": "בלי ספוילרים: כמה זמן נמשך המחזמר (בלונדון כשעתיים ו־50 דקות), מאיזה גיל, איפה לשבת, מי הם ולז׳אן וז׳אבר ומה ידוע על חיפה.",
+        "en": "No spoilers: the running time (about 2 hours 50 minutes in London), age guidance, where to sit, who is who and what to listen for on the night."
       },
       "shareCard": {
         "heading": {
@@ -103,7 +103,7 @@
       },
       "description": {
         "he": "בחרו במלווה הקריאה הממוקד, או פתחו בנפרד רענון של הרומן המלא. מסלול הקריאה הראשי כולל 333 פרקים וכל 365 הפרקים זמינים עם ההרחבות.",
-        "en": "Enter the focused chapter companion, or separately open a recap of the complete novel. The main reading route has 333 chapters; all 365 are available with optional essays."
+        "en": "Follow Victor Hugo’s novel with a chapter-by-chapter companion to all 365 chapters, or open a full recap, ending included, when you are ready for spoilers."
       },
       "shareCard": {
         "heading": {
@@ -180,7 +180,7 @@
       },
       "description": {
         "he": "מי הם ז׳אן ולז׳אן, ז׳אבר, פנטין, קוזט, אפונין וגברוש? הכירו את דמויות עלובי החיים בספר ובמחזמר, עם דפים אישיים, מפת קשרים ושליטה בספוילרים.",
-        "en": "Who are Jean Valjean, Javert, Fantine, Cosette, Éponine and Gavroche? Meet the Les Misérables characters through individual guides and a spoiler-aware relationship map."
+        "en": "Who are Jean Valjean, Javert, Fantine, Cosette, Éponine and Gavroche? A page for each character and a relationship map, with spoilers hidden until you choose."
       },
       "shareCard": {
         "heading": {
@@ -445,7 +445,7 @@
       },
       "description": {
         "he": "מפה גאוגרפית של תשעה מקומות אמיתיים מן הרומן, לצד אטלס סיפור מאויר של צרפת ופריז. תצלומים, הקשר היסטורי וספוילרים לבחירה.",
-        "en": "Explore nine real places named in the novel on a geographic map, alongside an illustrated France and Paris story atlas. Photographs, historical context and optional spoilers."
+        "en": "Nine real places named in the novel on a geographic map, beside an illustrated story atlas of France and Paris. Photographs, history and optional spoilers."
       },
       "shareCard": {
         "heading": {
@@ -869,7 +869,7 @@
     "world": {
       "title": {
         "he": "עלובי החיים בעולם: גלובוס של ההפקות, איפה מוצג עכשיו ואיפה הוצג",
-        "en": "Les Misérables around the world: a globe of productions, now and since 1980"
+        "en": "Les Misérables around the world: a globe of productions since 1980"
       },
       "description": {
         "he": "לונדון, מדריד, אוסלו, פריז, חיפה 2027 ועוד עשרות ערים: סובבו את הגלובוס, בדקו איפה המחזמר מוצג עכשיו, וסמנו איפה ראיתם אותו.",
@@ -907,7 +907,7 @@
       },
       "description": {
         "he": "מלווה ממוקד לפרק שבו אתם קוראים: תקצירים, הקשרים, מעבר בין פרקים ושמירת התקדמות לפי בחירה. 333 פרקים במסלול הראשי וכל 365 הפרקים עם ההרחבות.",
-        "en": "A focused companion to your current chapter: summaries, context, chapter navigation and optional saved progress. 333 chapters on the main path, all 365 with optional essays."
+        "en": "A companion to the chapter you are reading: a short summary, background and saved progress. 333 chapters on the main path, all 365 with Hugo’s essays."
       },
       "shareCard": {
         "heading": {

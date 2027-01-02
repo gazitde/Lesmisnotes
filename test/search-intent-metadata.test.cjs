@@ -31,7 +31,7 @@ for(const lang of ['en','he'])test(`${lang}: character hub names its subject and
  assert.equal((directory.match(/class="profile-directory-role"/g)||[]).length,10);
  for(const p of profiles)assert(directory.includes(`href="/${lang}/character-${p.id}/"><span>${escape(p.name[lang])}</span> <span class="profile-directory-role">${escape(p.role[lang])}</span></a>`));
  assert(html.indexOf('id="relationship-map"')<html.indexOf('class="profile-directory"'),'Map remains the primary view');
- const history=read(lang,'history');assert(history.includes(`<h1>${lang==='he'?'עלובי החיים:<br>ההיסטוריה האמיתית.':'Les Misérables:<br>the real history.'}</h1>`));
+ const history=read(lang,'history');assert(history.includes(`<h1>${lang==='he'?'עלובי החיים: <br>ההיסטוריה האמיתית.':'Les Misérables: <br>the real history.'}</h1>`));
  for(const date of ['1789','1832'])assert(metadata.pages.history.description[lang].includes(date));
  assert(history.includes('class="historical-outcome"'));assert(history.includes('data-action="enable-spoilers"'));assert(!history.includes('class="history-outcome-reflection"'),'Historical outcome stays gated');
 });

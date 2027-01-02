@@ -39,7 +39,10 @@ for(const lang of ['en','he']){const r=result('5 June',lang);check(r.results[0].
 for(const [id,queries]of [['valjean',['Jean-Valjean','Jean–Valjean','Jean Valjean',"ז'אן ולז'אן",'זָ׳אן וַלְזָ׳אן']],['bishop',['Charles-François-Bienvenu Myriel','Charles François Bienvenu Myriel','שארל-פרנסואה-ביאנוונו מיריאל']],['eponine',['Éponine','Éponine','EPONINE','אפונין']],['thenardiers',['Monsieur Thenardier','Madame Thénardier','טנארדייה','תנרדייה']],['marius',['Marius Pontmercy','מריוס פונמרסי']],['cosette',['Cossette','Cosset','קוסט']]])for(const q of queries)for(const lang of ['en','he']){const r=result(q,lang);check(r.results[0]?.doc.id==='character:'+id,'Reviewed name punctuation/alias '+q);check(r.results[0].href===`/${lang}/character-${id}/`,'Actual profile destination '+q);}
 for(const q of ['Javert’s Soliloquy',"Javert's Soliloquy",'Javert‘s Soliloquy'])check(result(q).results[0]?.doc.id==='song:javert-soliloquy','Apostrophe song alias '+q);
 // Real leaks: these only matched context-specific Book prompts before the fix.
-for(const q of ['Marius alive','Marius rescue','ז׳אבר שבוי','marriage arrangements'])check(result(q).total===0,'No spoiler-off Book outcome match/count '+q);
+// A search may still offer the plain character page, marked as a partial match. It must be word for word what a nonsense second word gives,
+// so neither the results nor their number can confirm an outcome.
+for(const [q,nonsense] of [['Marius alive','Marius zzzq'],['Marius rescue','Marius zzzq'],['ז׳אבר שבוי','ז׳אבר זזזק'],['marriage arrangements',null]]){const r=result(q),ids=x=>x.results.map(h=>h.doc.id).join();
+ check(nonsense?r.partial===true&&!r.corrected&&r.total===result(nonsense).total&&ids(r)===ids(result(nonsense)):r.total===0,'No spoiler-off Book outcome match/count '+q);}
 for(const q of ['Javert prisoner','Javert release'])check(!ids(q).some(id=>id.startsWith('book:')),'No spoiler-off Book outcome result '+q);
 // Mutate protected source fields. A byte-identical safe index proves no effect on
 // titles, snippets, totals or ranking, including actual profile modules.

@@ -21,3 +21,5 @@ dist/profile-readers/
 test-results/
 playwright-report/
 public-dist/
+dist/search-data.js
+dist/llms.txt

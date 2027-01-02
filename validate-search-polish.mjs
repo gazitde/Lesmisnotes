@@ -43,7 +43,9 @@ check(safe.filter(d => d.kind === 'song').length === 37, '37 reviewed song-name 
 check(!JSON.stringify(safe.filter(d => d.kind === 'song')).match(/Fantine’s Death|Fantine's Death|Javert’s Suicide|Javert's Suicide|Valjean releases Javert|התאבדותו|משחרר את ז׳אבר/), 'Outcome-bearing headings absent from safe song records');
 check(full.some(d => d.id === 'song:valjean-forgiven'), 'Existing fully consented song remains available');
 for (const q of ['Cosset', 'Cossette', 'Cosette', 'קוזט', 'קוסט']) for (const lang of ['he', 'en']) check(results(q, lang).results[0]?.doc.id === 'character:cosette', 'Curated Cosette variant ranks first ' + q);
-for (const q of ['Cozzete', 'Coesettte', 'xyzcossetxyz']) check(!results(q).results.some(h => h.doc.id === 'character:cosette'), 'No unrestricted fuzzy/typo search ' + q);
+// A slip of a letter or two is corrected only out loud: the visitor is told which name the results are for.
+{ const r = S.search(typeof safe !== 'undefined' ? safe : full, 'Coesettte', { lang: 'en' }); check(!r.total || !!r.corrected, 'A corrected spelling is always declared'); }
+for (const q of ['Cozzete', 'xyzcossetxyz']) check(!results(q).results.some(h => h.doc.id === 'character:cosette'), 'No unrestricted fuzzy/typo search ' + q);
 const probe = structuredClone(source);
 for (const c of probe.extra.chapterCompanion.chapters) { c.title = { en: 'HIDDENCHAPTERTITLE', he: 'סודכותרתפרק' }; c.summary = { en: 'HIDDENCHAPTERSUMMARY', he: 'סודתוכןפרק' }; c.url += '#HIDDENCHAPTERURL'; }
 for (const s of probe.extra.musical.songentries) if (!probe.extra.musical.spotlight.songs.some(x => x.id === s.id)) {

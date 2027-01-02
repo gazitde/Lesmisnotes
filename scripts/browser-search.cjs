@@ -13,7 +13,7 @@ await page.locator('[data-action="privacy-reject"]').first().click();
 await page.locator('[data-site-search-open]').click();
 check(await page.locator('#site-search-dialog').evaluate(e=>e.open),'Search opens');
 check(await page.locator('#site-search-input').evaluate(e=>document.activeElement===e),'Input gets focus');
-await search('24601');check(await page.locator('.site-search-list h3').first().innerText()==='Jean Valjean','Alias gives character first');
+await search('24601');check((await page.locator('.site-search-list li').first().innerText()).includes('24601')&&await page.locator('.site-search-list li:not(.is-answer) h3').first().innerText()==='Jean Valjean','Alias gives a short answer, then the character first');
 check(!(await page.locator('#site-search-results').innerText()).includes('guardian'),'No protected biography in safe results');
 await page.keyboard.press('ArrowDown');check(await page.locator('.site-search-list a').first().evaluate(e=>document.activeElement===e),'ArrowDown focuses first result');
 await page.keyboard.press('ArrowUp');check(await page.locator('#site-search-input').evaluate(e=>document.activeElement===e),'ArrowUp returns to input');

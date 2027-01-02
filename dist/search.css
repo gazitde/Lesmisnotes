@@ -21,3 +21,5 @@
 .site-search-match{display:block;font-size:.88rem;line-height:1.6;color:#253d61;margin-bottom:7px}.site-search-language{display:block;font-size:.74rem;color:#596883;margin-bottom:3px}
 .site-search-destinations{margin-top:22px;padding-top:17px;border-top:1px solid var(--line,#d7e0f0)}.site-search-destinations>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}.site-search-destinations a{display:flex;align-items:center;min-height:44px;line-height:1.5;font-size:.9rem;color:var(--navy,#00265e);overflow-wrap:anywhere}.site-search-dialog .site-search-list a{overflow-wrap:anywhere}
 @media(max-width:380px){.site-search-destinations>div{grid-template-columns:1fr;gap:2px}.site-search-breadcrumb{font-size:.78rem}}
+.site-search-list .is-answer a{background:#fff6e0;border-inline-start:4px solid #cf1b32;padding-inline-start:14px}.site-search-list .is-answer .site-search-category{color:#8f1224}.site-search-list .is-answer p{font-size:1rem;color:#22324d}.site-search-notice{margin:0 0 12px;font-size:.92rem;color:#314e77}.site-search-notice bdi{font-weight:700}
+.site-search-dialog[dir=rtl] input:placeholder-shown{direction:rtl;text-align:right}

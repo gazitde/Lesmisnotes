@@ -259,7 +259,7 @@ html[dir=rtl] .character-profile-top { background: radial-gradient(520px 420px a
 html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMisHebrew, Arial, sans-serif; } .which-page h2:focus { outline: 0; }
 .which-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .which-answers button { min-height: 62px; padding: 12px 20px; border: 1px solid #ffffff45; border-radius: 18px; background: #0c1822b8; color: #fff; font: inherit; font-size: 1.08rem; line-height: 1.4; cursor: pointer; transition: transform .15s, background .15s; }
-.which-answers button:hover { background: #fff4e0; color: #172b3b; transform: translateY(-2px); } .which-answers button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.which-answers button:hover { background: #fff4e0; color: #172b3b; } .which-answers button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .which-back { margin-top: 14px; min-height: 44px; border: 0; background: none; color: #ffd9ae; font: inherit; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 .which-row { list-style: none; margin: auto 0 0; padding: 40px 0 26px; display: flex; justify-content: center; align-items: flex-end; }
 .which-row li { flex: 0 1 118px; min-width: 0; display: flex; justify-content: center; }
@@ -441,3 +441,5 @@ html[dir=rtl] .sewers-call { --lamp-x: 38%; }
 .door-missed { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: #dbe5eb; } .door-book .door-missed .text-button { min-width: 44px; min-height: 44px; color: #ffd9ae; text-decoration: underline; text-underline-offset: 4px; }
 .quiz-setup .memory-line { color: #3f5160; } .quiz-setup .memory-line .text-button { color: #8f2b22; }
 .quiz-play .quiz-explanation .quiz-who { color: #a1351f; }
+
+.which-about { padding-top: 34px; } .which-about h2 + p { margin-top: 6px; } .which-names { display: flex; flex-wrap: wrap; gap: 4px 20px; } .which-names a { display: inline-flex; align-items: center; min-height: 44px; color: #0b2c56; } .which-about h2 { color: #0b2c56; }
