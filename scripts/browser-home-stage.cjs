@@ -18,7 +18,7 @@ for(const lang of ['he','en'])for(const width of [1920,1366,1024,768,390,320]){
  check(await page.locator('.home-cast a[href*="character-"]').count()===10,'Ten characters '+name);for(const r of ['musical-journey','story','israel','special-events','before'])check(await page.locator('.home-about-musical a[href*="/'+r+'/"]').count()===1,r+' is one click away '+name);
  await page.goto(base+'/'+lang+'/musical-journey/');check(await page.locator('[data-songbook-stop]').count()===38,'All songs listed '+name);
  check(await page.locator('#show-slide').count()===0,'Plot still closed '+name);
- await page.locator('[data-songbook-stop=stars]').click();check(await page.locator('#show-current-title').isVisible(),'One click opens the song '+name);check((await page.locator('#show-slide').innerText()).includes('Stars'),'The right song opens '+name);
+ await page.locator('[data-songbook-stop=stars]').click();check(await page.locator('#show-slide').count()===0&&(await page.locator('.ev-card').innerText()).includes('Stars'),'A light shows its song first '+name);await page.locator('.ev-open').click();check(await page.locator('#show-current-title').isVisible(),'One more click opens it '+name);check((await page.locator('#show-slide').innerText()).includes('Stars'),'The right song opens '+name);
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Journey fits '+name);
  await page.goBack();check(await page.locator('main').isVisible(),'Back works '+name);
  await page.goto(base+'/'+lang+'/home/');if(await page.locator('.menu-btn').isVisible())await page.locator('.menu-btn').click();

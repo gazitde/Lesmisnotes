@@ -12,13 +12,13 @@ for(const p of W.CHARACTER_PROFILES.profiles)for(const lang of ['en','he'])test(
   for(const output of [html,staticHTML]){assert(output.includes(esc(f.text[lang])));assert(output.includes(f.source.url));}
  }
  assert(html.includes('profile-source-warning'));
- for(const id of p.safeSongIds){assert(p.songIds.includes(id));assert(R.musical.songentries.some(s=>s.id===id));assert(html.includes('focus='+encodeURIComponent('song:'+id)));}
+ for(const id of p.safeSongIds){assert(p.songIds.includes(id));assert(R.musical.songentries.some(s=>s.id===id));assert(staticHTML.includes('focus='+encodeURIComponent('song:'+id)));}
  assert(!html.includes('profile-full-prose'));
  for(const search of ['?reader=','?reader=bad','?reader=p1-b1-c1','?reader='+p.firstAppearance.chapterId,'?reader=p5-b9-c6&view=full']){
-  const reader=P.page({...args,search,spoiler:true});assert(!reader.includes('profile-safe-context'));assert(!reader.includes('profile-safe-music'));
+  const reader=P.page({...args,search,spoiler:true});assert(!reader.includes('profile-safe-context'));assert(!reader.includes('ti-songs'));
   for(const f of p.safeFacts)assert(!reader.includes(esc(f.text[lang])));
  }
- const shell=fs.readFileSync(`dist/profile-readers/${lang}/${p.id}.html`,'utf8');assert(!shell.includes('profile-safe-context'));
+ const shell=fs.readFileSync(`dist/profile-readers/${lang}/${p.id}.html`,'utf8');assert(!shell.includes('profile-safe-context'));assert(!shell.includes('data-piece'),'The scene of ties never reaches a reader');
 });
 test('durable listening descriptions and English canonical policy',()=>{
  const m=JSON.parse(fs.readFileSync('config/metadata.json')).pages.listening;

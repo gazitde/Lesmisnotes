@@ -75,27 +75,6 @@ html[lang=he] .stage-songs b { text-align: right; }
 .home-page .home-discovery { margin-top: 52px; }
 .home-page .home-memory { margin-top: 30px; }
 
-/* ---- The journey: every song is in view, the opening scene beside it ---- */
-.journey-open { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 40px; align-items: start; }
-.journey-songbook h2, .journey-first-scene h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.25; color: var(--editorial-ink); }
-.songbook-note { margin: 0 0 6px; max-width: 66ch; line-height: 1.75; color: var(--editorial-muted); }
-.journey-songbook h3 { margin: 26px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--editorial-ink); font-size: 1.15rem; }
-.journey-songbook ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 34px; }
-.journey-songbook li { break-inside: avoid; }
-.journey-songbook li a { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 48px; padding: 7px 4px; border-bottom: 1px solid var(--editorial-rule); color: var(--editorial-ink); text-decoration: none; line-height: 1.4; }
-.journey-songbook li span { color: #955c49; font-family: LesMisSerif,Georgia, serif; font-variant-numeric: tabular-nums; }
-.journey-songbook li b { font-weight: 600; }
-.journey-songbook li a:hover { background: #ede7da; }
-.journey-songbook li a:hover b { text-decoration: underline; text-underline-offset: 4px; }
-.journey-side { display: grid; gap: 22px; }
-.journey-first-scene { padding: 26px 28px; background: #172b3b; color: #f3ecdd; }
-.journey-first-scene h2 { color: #fff7e8; font-size: 1.5rem; }
-.journey-first-scene p { margin: 0 0 12px; line-height: 1.75; }
-.journey-first-scene .first-scene-kicker { color: #e6bd95; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
-.journey-first-scene .first-scene-question { margin: 0; padding-top: 12px; border-top: 1px solid #ffffff2e; font-weight: 700; }
-.musical-journey-page .journey-side .musical-opening-preview { margin: 0; padding: 14px 18px; border: 1px solid var(--editorial-rule); background: var(--editorial-surface); }
-.musical-journey-page .journey-side .journey-entry-choice h2 { font-size: 1.35rem; margin: 0 0 8px; }
-.musical-journey-page .journey-side .journey-entry-choice p { margin: 0 0 16px; line-height: 1.7; }
 .musical-journey-page .journey-listening-start { margin-top: 34px; }
 .journey-listening-start .journey-value-taste { padding: 8px 0 18px; border: 0; max-width: 78ch; }
 
@@ -111,9 +90,6 @@ html[lang=he] .stage-songs b { text-align: right; }
   .nav-item { justify-content: space-between; border-bottom: 1px solid var(--editorial-rule); }
   .header .nav .nav-hub { flex: 1; text-align: start; font-size: 1rem; padding: 12px 2px; }
   .header .nav .nav-group-button { width: 44px; min-width: 44px; }
-  .journey-open { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .journey-side { display: contents; }
-  .journey-first-scene { order: -1; }
 }
 @media (max-width: 760px) {
   .home-page { padding-top: 12px; }
@@ -138,8 +114,6 @@ html[lang=he] .stage-songs b { text-align: right; }
   .home-novel { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 38px -18px 0; }
   .home-novel-art { height: 190px; }
   .home-novel > div:last-child { padding: 24px 18px 28px; }
-  .journey-songbook ol { columns: 1; }
-  .journey-first-scene { padding: 20px; }
 }
 .stage-face { clip-path: circle(43%); }
 .home-about-musical li a { align-content: start; }
@@ -151,5 +125,4 @@ html[lang=he] .stage-songs b { text-align: right; }
   .now-play { border-top: 1px solid CanvasText; }
 }
 /* A link to one song: its own button comes first, before the list. */
-.journey-open.has-target .journey-entry-choice { order: -2; }
 @media (max-width: 680px) { .relationship-graph .graph-connections { padding-inline: 18px; } }

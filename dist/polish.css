@@ -389,8 +389,6 @@ html[lang=he] .interest-home .hero-copy h1{font-size:clamp(2.7rem,4.5vw,4.1rem)}
 .page-top.characters-top .page-top-tools{margin-bottom:0}
 .screen-branches .source-disclosure{margin-top:10px}
 @media(max-width:680px){.section.characters-page{padding-top:14px}.characters-page>.relationship-explorer{padding-top:0}.page-top.characters-top h1{font-size:1.9rem}}
-.ideas-contents{gap:8px;margin-block:14px 20px;padding-bottom:14px}
-.ideas-contents button{padding:8px 10px;font-size:.9rem;min-height:44px}
 @media(max-width:680px){.screen-section-jumps .btn{flex:1 1 calc(50% - 8px)}.screen-section-jumps .btn:last-child{flex-basis:100%}}
 @media(max-width:680px){.screen-card{grid-template-columns:minmax(0,1fr);gap:8px}.screen-card .year{justify-self:start;font-size:1.35rem;padding-top:7px;min-width:4ch}}
 
