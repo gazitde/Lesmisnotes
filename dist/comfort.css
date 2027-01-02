@@ -71,3 +71,4 @@ html[data-text] .header .brand-name { font-size: 1.35rem; }
 .classic-go { display: flex; flex-wrap: wrap; gap: 0 26px; } .classic-go a { display: inline-flex; align-items: center; min-height: 44px; } .classic-list > li[aria-current=true] { padding-inline: 12px; border-radius: 10px; font-weight: 400; }
 @media print { .view-bar { display: none; } }
 html[data-contrast] .vb-button { border-width: 2px; border-color: #000; color: #000; } html[data-contrast] .classic-room { color: #000; } html[data-contrast] .classic-room small { color: #000; }
+.classic-room [hidden] { display: none !important; }

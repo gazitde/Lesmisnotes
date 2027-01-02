@@ -55,3 +55,8 @@ test('clearing starts with this game alone, and the rest stays one button furthe
  let kept='{"done":{"1":1}}',cleared=0;D.use({load:()=>kept,save:v=>{kept=v},clear:()=>{kept=null;cleared++}});D.clear();assert.equal(cleared,1);assert.equal(Object.keys(D.saved().done).length,0);D.use({});
  assert.match(fs.readFileSync('dist/app.js','utf8'),/if\(eraseFromPanel\)document\.getElementById\('privacy-dialog'\)\.showModal\(\)/,'Cancelling goes back to where the question was asked');
 });
+
+test('the guest book shows faces, and the plain page counts the knocks in words',()=>{
+ const js=fs.readFileSync('dist/door-scene.js','utf8'),faces=js.match(/const FACE=\{([^}]*)\}/)[1].match(/[a-z]+/g),low=js.match(/LOW=\{([^}]*)\}/)[1].match(/[a-z]+/g);for(const k of faces){assert.ok(P[k],k);assert.ok(fs.existsSync(`dist/assets/cast/${k}-face.webp`),k)}for(const k of low)assert.ok(P[k]&&!faces.includes(k),k);for(const k of ['gavroche','enjolras'])assert.ok(faces.includes(k));
+ assert.match(D.page({lang:'he'}),/class="dr-sofar">עד עכשיו: דפיקה אחת\.</);assert.match(D.page({lang:'en'}),/class="dr-sofar">So far: one knock\.</);assert.match(fs.readFileSync('dist/door.css','utf8'),/data-view=classic\] \.dr-seat::after \{ content: attr\(aria-label\)/,'At the table every guest has a name');
+});

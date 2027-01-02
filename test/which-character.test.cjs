@@ -46,3 +46,11 @@ test('the person who answers from the dark is named, every person to stand besid
  assert.ok(ids.size>=9);for(const id of ids)assert.ok(aside.includes(id+':['),id);
  assert.match(src,/which-voice/);assert.doesNotMatch(src,/timer=setTimeout\(\(\)=>paint/);
 });
+
+test('whoever speaks is the one who steps forward, lit and in front of everybody, after any answer',()=>{
+ for(const [list,round] of rounds(1500,5)){const n=1+list[0]%8,a=list.slice(0,n),q=round[n-1],who=W.sets[q.v][q.s].a[a[n-1]][3].say[0],at=W.speaking(who,a,round),me=at[who];assert.equal(me.f,1);for(const c of W.cast)if(c!==who){assert(me.s>=at[c].s+.15,`${who} ${me.s}, ${c} ${at[c].s}`);assert(at[c].f<=.5)}assert(Math.abs(me.x)<=49)}
+});
+test('the classic view is the same game: the bar stands under the street, and nothing is asked for twice',()=>{
+ const code=fs.readFileSync('dist/which.js','utf8'),css=fs.readFileSync('dist/which.css','utf8');assert.match(code,/<\/section>\$\{window\.ViewBar\?\.html/);assert.match(code,/ViewBar\?\.same/);assert.match(css,/\[data-view=classic\] :is\(\.which-sky, \.which-row/);
+ for(const Q of W.sets)for(const q of Q)for(const a of q.a)assert(a[0].trim()&&a[1].trim(),'Every answer has words, also where the scene shows a thing or a person');
+});

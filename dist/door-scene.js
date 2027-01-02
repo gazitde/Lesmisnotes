@@ -6,7 +6,7 @@ let lang='he',root=null,S=null,snd=null,timers=[],seen=null;
 const t=(he,en)=>lang==='he'?he:en,T=x=>x[lang==='he'?0:1],esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=()=>window.DOOR_PEOPLE||{},R=()=>window.DOOR_ROOM||{},M=()=>window.DOOR_MORE||{},ASK=()=>window.DOOR_ASK||{},MEET=()=>window.DOOR_MEET||[];
 const MAX=4,TRIES=3,SEATS=9,ACTS=['listen','light','ask'];
-const still=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute?.('data-still');
+const plain=()=>!!window.ViewBar?.on(),still=()=>plain()||!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute?.('data-still');
 // With movement off there is nothing to wait for.
 const later=(f,ms)=>{if(still())f();else timers.push(setTimeout(f,ms))},hush=()=>{timers.forEach(clearTimeout);timers=[]};
 const $=s=>root?.querySelector(s);
@@ -15,6 +15,10 @@ const SMALL=w=>w.id==='gavroche'||w.id==='gervais'||w.id==='cosette'&&w.visit<2|
 const ART={valjean:1,cosette:1,joly:1,feuilly:1,bossuet:1,prouvaire:1,bahorel:1,combeferre:1,tholomyes:1,babet:1,cravatte:1,claquesous:1,boulatruelle:1,scaufflaire:1,labarre:1,hucheloup:1,gribier:1,barber:1,pontmercy:1,napoleon:1,baptistine:1,toussaint:1,favourite:1,innocente:1,centenarian:1,azelma:1,plutarque:1,victurnien:1,bougon:1,aunt:1};
 // Cosette comes as a child, and again as a young woman. Valjean has a stick, not the candlestick he has yet to be given.
 const pic=(id,visit=1,small=false)=>ART[id]&&!(id==='cosette'&&visit>1)?`/assets/guests/${id}.webp`:`/assets/cast/${id}${small?'-s':''}.webp`;
+
+// The round pictures of the guest book show a face: the face picture where there is one, and otherwise the puppet moved up to it. Little Cosette and Valjean with his stick keep their own.
+const FACE={gavroche:1,enjolras:1,thenardiers:1,bishop:1,eponine:1,fantine:1,marius:1,javert:1},LOW={cosette:1,gervais:1,azelma:1,centenarian:1};
+const plate=id=>FACE[id]?`<img class="is-face" src="/assets/cast/${id}-face.webp" width="400" height="400" alt="" loading="lazy" decoding="async">`:`<img${LOW[id]?' class="is-low"':''} src="${pic(id,1,true)}" alt="" loading="lazy" decoding="async">`;
 
 /* ---------- the riddle ---------- */
 function seeded(seed){seed=Math.abs(seed)||1;return()=>{seed=(seed*48271+11)%2147483647;return seed/2147483647}}
@@ -77,12 +81,15 @@ function word(){if(!S)return t('מישהו דופק…','Somebody is knocking…
 function names(){if(!S)return '<div class="dr-names"></div>';return `<div class="dr-names door-names" role="group" aria-label="${t('מי דופק?','Who is knocking?')}">${suspects(S.night).map(k=>{const no=S.wrong.includes(k)||S.out.includes(k);return `<button type="button" data-door-guess="${k}" class="${S.wrong.includes(k)?'is-wrong':S.out.includes(k)?'is-out':''}" ${no?'disabled':''}><b>${esc(name(k))}</b><small>${esc(T(P()[k].r))}</small></button>`}).join('')}</div>`}
 function scene(){const w=S?D.guest(S.night):null;return `<div class="dr-room" aria-hidden="true"><div class="dr-street"><img src="/assets/sets/night-t.webp" alt="" width="880" height="496"><i class="dr-rain"></i><i class="dr-rain is-near"></i></div><img class="dr-guest ${w&&SMALL(w)?'is-small':''}" ${w?`src="${pic(w.id,w.visit)}"`:'hidden'} alt=""><span class="dr-pane"><i></i></span><div class="dr-leaf"><img src="/assets/door/door.webp" alt="" width="546" height="1010" fetchpriority="high"></div><img class="dr-wall" src="/assets/door/room.webp" alt="" width="1760" height="992" fetchpriority="high"></div><div class="dr-dark" aria-hidden="true"></div><span class="dr-gap" aria-hidden="true"><i></i><i></i></span>`}
 const candle=()=>`<span class="dr-candle" style="--k:${S?S.knocks:1}" aria-hidden="true"><i></i><b></b></span>`;
+const HOW=['מקשיבים, מאירים או שואלים, ואז בוחרים שם. כל בירור עולה בדפיקה אחת, וכל ניחוש לא נכון בשתיים.','Listen, light the window or ask, then pick a name. Each way of finding out costs one knock, and each wrong name two.'];
+// How many knocks so far, for whoever does not see the candle burn down.
+const sofar=()=>S?t(`עד עכשיו: ${count(S.knocks)}.`,`So far: ${count(S.knocks)}.`):'';
 function page(o){lang=o.lang;if(!S&&!window.__PRERENDER_STATIC)begin(clampNight(NaN));
  return `<div class="dr-page door-page"><section class="dr-stage" data-at="${S?S.stage:'door'}" style="--k:${S?S.knocks:1}" aria-label="${t('מי בדלת?','Who’s at the door?')}">${scene()}
 <div class="dr-top"><h1>${t('מי בדלת?','Who’s at the door?')}</h1><p class="dr-night door-night">${S?esc(nightName(S.night)):''}</p><button type="button" class="dr-sound" data-door-sound aria-pressed="false" aria-label="${t('קול','Sound')}">${ICON.sound}</button></div>
-<div class="dr-play" ${S?.over?'hidden':''}><div class="dr-acts" role="group" aria-label="${t('לברר מי זה','Find out who it is')}">${candle()}${ACTS.map(act).join('')}<div class="dr-asks" role="group" aria-label="${t('מה לשאול?','What to ask?')}" hidden></div></div><div class="dr-heard" aria-live="polite">${says()}</div><div class="dr-sill"><p class="dr-word door-miss" role="status">${esc(word())}</p>${names()}</div></div>
+<div class="dr-play" ${S?.over?'hidden':''}><p class="dr-sofar">${sofar()}</p><div class="dr-acts" role="group" aria-label="${t('לברר מי זה','Find out who it is')}">${candle()}${ACTS.map(act).join('')}<div class="dr-asks" role="group" aria-label="${t('מה לשאול?','What to ask?')}" hidden></div></div><div class="dr-heard" aria-live="polite">${says()}</div><div class="dr-sill"><p class="dr-word door-miss" role="status">${esc(word())}</p>${names()}</div></div>
 <p class="dr-enter" aria-hidden="true"></p>
-<div class="dr-evening">${S?.over?table():''}</div></section>
+<div class="dr-evening">${S?.over?table():''}</div></section>${window.ViewBar?.html({lang,how:HOW})||''}
 <div class="dr-after">${S?.over?after():''}</div>${rules()}</div>`}
 function rules(){return `<section class="wrap dr-rules door-rules"><nav class="breadcrumb" aria-label="${t('נתיב ניווט','Breadcrumb')}"><ol><li><a href="/${lang}/home/">${t('בית','Home')}</a></li><li><span aria-current="page">${t('מי בדלת?','Who’s at the door?')}</span></li></ol></nav><h2>${t('איך משחקים','How it works')}</h2><p>${t('הבישוף לא נועל. כל לילה דופק מישהו אחר מ״עלובי החיים״, והוא אותו אחד אצל כולם.','The bishop never locks up. Every night somebody else from Les Misérables knocks, and it’s the same visitor for everyone.')}</p><ul><li>${t('אפשר להקשיב ליד הדלת, להרים את העששית לחלון ולבחור שאלה אחת. בכל פעם מגלים משהו אחר.','Listen at the door, lift the lantern to the window, pick one question. Each tells you something different.')}</li><li>${t('מנחשים מתי שרוצים. יש שלושה ניסיונות.','Guess whenever you like. You have three tries.')}</li><li>${t('מי שנכנס מתיישב ליד השולחן ונשאר. אורחים שמכירים מהספר מדברים ביניהם.','Whoever comes in sits down at the table and stays. Guests who know each other from the novel talk.')}</li><li>${t('אין ספוילרים. אחרי שהדלת נפתחת יש קישור לפרק שממנו באו הרמזים.','No spoilers. Once the door opens there’s a link to the chapter the clues came from.')}</li></ul><noscript><p>${t('כדי לשחק צריך JavaScript.','You need JavaScript to play.')}</p></noscript><div class="dr-memory">${memory()}</div></section>`}
 // Clearing starts with this game alone. Everything else the site remembers is one more button away.
@@ -102,13 +109,13 @@ function after(){const w=D.guest(S.night),facts=window.BookFacts?.(w.id)||[],tur
 <div class="dr-soon">${o.tease}<div class="door-share"><p class="door-grid" aria-label="${S.won?count(S.knocks):t('לא ניחשתם','Not guessed')}">${grid(S)}</p>${window.ShareBar?.html({kind:'daily_door',lang,path:`/${lang}/door/`,text:shareText(),tone:'dark'})||''}</div></div>
 ${guests()}${o.back?`<p class="dr-back-tonight">${o.back}</p>`:''}</div>`}
 function guests(){const b=S.book||[],left=D.missed().filter(n=>n!==S.night);if(!b.length&&!left.length)return '';const n=total()-b.length;
- return `<details class="door-book dr-book"><summary>${t('ספר האורחים שלכם','Your guest book')} <b>${b.length} ${t('מתוך','of')} ${total()}</b></summary>${b.length?`<ul>${b.map(k=>`<li><span class="dr-plate"><img src="${pic(k,1,true)}" alt="" loading="lazy" decoding="async"></span>${esc(name(k))}</li>`).join('')}${n>0?`<li class="is-empty"><span class="dr-plate" aria-hidden="true">?</span>${t(n===1?'עוד כיסא אחד ריק':`עוד ${n} כיסאות ריקים`,n===1?'One more empty chair':`${n} more empty chairs`)}</li>`:''}</ul>`:''}${left.length?`<p class="door-missed"><span>${t('לילות שעוד לא פתחתם:','Nights you haven’t opened yet:')}</span> ${left.slice(0,14).map(n=>`<button type="button" class="text-button" data-door-night="${n}" aria-label="${t('לילה','Night')} ${n}, ${esc(dateText(n))}">${n}</button>`).join(' ')}</p>`:''}</details>`}
+ return `<details class="door-book dr-book"><summary>${t('ספר האורחים שלכם','Your guest book')} <b>${b.length} ${t('מתוך','of')} ${total()}</b></summary>${b.length?`<ul>${b.map(k=>`<li><span class="dr-plate">${plate(k)}</span>${esc(name(k))}</li>`).join('')}${n>0?`<li class="is-empty"><span class="dr-plate" aria-hidden="true">?</span>${t(n===1?'עוד כיסא אחד ריק':`עוד ${n} כיסאות ריקים`,n===1?'One more empty chair':`${n} more empty chairs`)}</li>`:''}</ul>`:''}${left.length?`<p class="door-missed"><span>${t('לילות שעוד לא פתחתם:','Nights you haven’t opened yet:')}</span> ${left.slice(0,14).map(n=>`<button type="button" class="text-button" data-door-night="${n}" aria-label="${t('לילה','Night')} ${n}, ${esc(dateText(n))}">${n}</button>`).join(' ')}</p>`:''}</details>`}
 
 /* ---------- bringing it to life ---------- */
 const stage=()=>$('.dr-stage');
 function bump(cls,ms=700){const s=stage();if(!s)return;s.classList.remove(cls);void s.offsetWidth;s.classList.add(cls);setTimeout(()=>s.classList.remove(cls),ms)}
 function knock(twice){bump('is-knocking',520);snd?.knock();if(twice)later(()=>{bump('is-knocking',520);snd?.knock()},620)}
-function paint(){if(!root)return;const s=stage(),f=document.activeElement?.dataset;S.knocks=S.over?S.knocks:knocks(S);s.style.setProperty('--k',S.knocks);s.dataset.heard=S.heard.join(' ');$('.dr-heard').innerHTML=says();$('.dr-heard').scrollTop=9999;steady();$('.dr-word').textContent=word();$('.dr-word').classList.toggle('is-miss',!!S.miss);$('.dr-names').outerHTML=names();
+function paint(){if(!root)return;const s=stage(),f=document.activeElement?.dataset;S.knocks=S.over?S.knocks:knocks(S);s.style.setProperty('--k',S.knocks);s.dataset.heard=S.heard.join(' ');$('.dr-sofar').textContent=sofar();$('.dr-heard').innerHTML=says();$('.dr-heard').scrollTop=9999;steady();$('.dr-word').textContent=word();$('.dr-word').classList.toggle('is-miss',!!S.miss);$('.dr-names').outerHTML=names();
  for(const k of ACTS){const b=$('.dr-'+k);b.hidden=!helps().includes(k);const u=used(k);b.classList.toggle('is-used',u);u?b.setAttribute('aria-disabled','true'):b.removeAttribute('aria-disabled')}
  $('.dr-asks').innerHTML=notes();$('.dr-asks').hidden=!S.asking;$('.dr-ask').classList.toggle('is-open',S.asking);
  s.classList.toggle('is-lit',S.acts.includes('light'));fit();if(f?.doorGuess)$('.dr-names button:not(:disabled)')?.focus({preventScroll:true})}
@@ -158,12 +165,14 @@ function move(e){if(S?.over)return;if(!still())glow(e.clientX,e.clientY);if(!dra
 function up(){if(!drag)return;const d=drag;d.l.classList.remove('is-carried');d.l.style.translate='';if(!d.moved)drag=null;else setTimeout(()=>{if(drag===d)drag=null},60)}
 const keys=e=>{if(e.key==='Escape'&&S?.asking){e.stopPropagation();S.asking=false;paint();$('.dr-ask')?.focus({preventScroll:true})}};
 const hide=()=>{if(document.hidden)snd?.quiet()};
-let watch=null,sizes=null;
+// From the scene to the plain page and back: the same night, the same clues, the same table.
+function turn(){if(!S)return;hush();if(S.over){if(stage().dataset.at==='table'){centre();chat()}else{S.stage='table';sit(false)}}else{paint();if(!plain())arrive()}}
+let watch=null,sizes=null,unbar=null;
 function mount(el,o={}){cleanup();if(window.__PRERENDER_STATIC||!el.querySelector)return;root=el.querySelector('.dr-page');if(!root)return;D.use(o);begin(clampNight(NaN));const s=stage();s.dataset.at=S.stage;s.classList.add('is-live');const w=D.guest(S.night),g=$('.dr-guest');g.hidden=false;g.src=pic(w.id,w.visit);g.classList.toggle('is-small',SMALL(w));g.classList.toggle('is-flag',w.id==='enjolras');$('.dr-night').textContent=nightName(S.night);
  if(S.over){$('.dr-play').hidden=true;sit(false)}else{$('.dr-play').hidden=false;$('.dr-after').innerHTML='';$('.dr-evening').innerHTML='';paint();arrive()}
  root.addEventListener('click',click);s.addEventListener('dragstart',e=>e.preventDefault());s.addEventListener('scroll',steady);s.addEventListener('keydown',keys);s.addEventListener('pointerdown',down);s.addEventListener('pointermove',move);s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);document.addEventListener('visibilitychange',hide);
- if(window.IntersectionObserver){watch=new IntersectionObserver(l=>{seen=l[0].isIntersecting;s.classList.toggle('is-away',!seen)});watch.observe(s)}if(window.ResizeObserver){sizes=new ResizeObserver(()=>{if(S?.over)centre();else fit()});sizes.observe(s)}}
-function cleanup(){hush();watch?.disconnect();sizes?.disconnect();watch=sizes=null;document.removeEventListener?.('visibilitychange',hide);root?.removeEventListener?.('click',click);snd?.quiet();snd=null;drag=null;root=null;S=null}
+ if(window.IntersectionObserver){watch=new IntersectionObserver(l=>{seen=l[0].isIntersecting;s.classList.toggle('is-away',!seen)});watch.observe(s)}if(window.ResizeObserver){sizes=new ResizeObserver(()=>{if(S?.over)centre();else fit()});sizes.observe(s)}unbar=window.ViewBar?.same?.(root,stage,turn)}
+function cleanup(){hush();unbar?.();unbar=null;watch?.disconnect();sizes?.disconnect();watch=sizes=null;document.removeEventListener?.('visibilitychange',hide);root?.removeEventListener?.('click',click);snd?.quiet();snd=null;drag=null;root=null;S=null}
 
 /* ---------- sound, all of it made here, off until asked for ---------- */
 function sounds(){let c=null,out,on=false;

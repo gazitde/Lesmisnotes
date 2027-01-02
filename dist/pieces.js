@@ -50,4 +50,7 @@ window.ViewBar.sift=(room,said,after)=>{const got={},plain=s=>s.toLowerCase().re
  room.addEventListener('input',go);go();return got};
 // To one row, also when a filter has hidden it.
 window.ViewBar.reach=row=>{if(!row)return;row.hidden=false;const g=row.closest('[data-group]');if(g)g.hidden=false;row.setAttribute('tabindex','-1');row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:'instant'})};
+// For a scene that can itself be read plainly, like a game: the same thing stays on the page, and its own styles under html[data-view=classic] make it plain.
+// stage() gives the scene; change() is told after every move from one view to the other.
+window.ViewBar.same=(el,stage,change=()=>{})=>{let first=true;const end=window.ViewBar.mount(el,{get:()=>0,set(){change();const top=stage()?.getBoundingClientRect().top;if(top<70)window.scrollBy(0,top-90)},classic(room){return {get:()=>0,ready(){room.className='';stage()?.before(room);if(!first)change()}}}});first=false;return end};
 })();

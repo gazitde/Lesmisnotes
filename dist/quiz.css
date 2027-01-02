@@ -72,7 +72,7 @@
 .qz-plank:nth-child(even)::before { border-image-source: url(/assets/quiz/plank2.webp); transform: scaleX(-1) rotate(-.4deg); } .qz-plank:nth-child(3)::before { transform: rotate(.4deg); }
 .qz-plank:hover::before { filter: brightness(1.06) drop-shadow(0 0 10px #ffc877cc); } .qz-plank:active .qz-t { transform: translateY(1px); } .qz-plank:focus-visible { z-index: 1; outline: 3px solid #ffd9a0; outline-offset: 1px; border-radius: 10px; }
 .qz-t { max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; } .qz-t small { display: block; font-size: .88rem; font-weight: 600; } .qz-plank kbd { display: none; }
-.quiz-option .qz-t small { margin-top: 1px; color: #3d2412; line-height: 1.15; } .qz-title { unicode-bidi: isolate; display: inline-block; max-width: 100%; } #qz-shut { display: block; color: #ffe9d2; }
+.quiz-option .qz-t small { margin-top: 1px; color: #3d2412; line-height: 1.15; } .qz-title { unicode-bidi: isolate; display: inline-block; max-width: 100%; } #qz-shut { display: block; color: #ffe9d2; animation: qz-tell .45s 1.05s ease-out both; }
 .is-ask .quiz-option { animation: qz-lay .36s ease-out both; } .is-ask .quiz-option:nth-child(2) { animation-delay: .05s; } .is-ask .quiz-option:nth-child(3) { animation-delay: .1s; } .is-ask .quiz-option:nth-child(4) { animation-delay: .15s; }
 .qz-plank.is-main { max-width: 470px; margin-inline: auto; min-height: 58px !important; font-size: 1.25rem; } .qz-plank.is-main::before { filter: drop-shadow(0 4px 4px #000a) drop-shadow(0 0 14px #ffb45a73); }
 .qz-deck .qz-note { margin: 0 0 5px; color: #ffd9a0; font-size: 1.04rem; font-weight: 700; line-height: 1.35; } .was-wrong .qz-note { color: #ffe9d2; }
@@ -122,6 +122,8 @@
 @keyframes qz-lay { from { opacity: 0; transform: translateY(16px); } }
 @keyframes qz-fall-a { 20% { transform: rotate(3deg); } to { opacity: 0; transform: translate(-34px, 190px) rotate(-22deg); } }
 @keyframes qz-fall-b { 20% { transform: rotate(-3deg); } to { opacity: 0; transform: translate(34px, 170px) rotate(20deg); } }
+/* said when the hole has closed and the thing is in its place, not before */
+@keyframes qz-tell { from { opacity: 0; } }
 @keyframes qz-turn { to { transform: rotate(1turn); } }
 .is-away *, .is-away *::before, .is-away *::after { animation-play-state: paused !important; }
 html[data-still] .qz-fall { display: none; }
@@ -130,3 +132,21 @@ html[data-still] .qz-fall { display: none; }
 html[data-contrast] .qz-street img { filter: brightness(.28); } html[data-contrast] .qz-sky::before { background: #05090d; } html[data-contrast] .qz-plank::before { filter: none; background: #fff3dc; }
 @media (forced-colors: active) { .qz-plank { border: 2px solid ButtonText; } .qz-plank::before { border-image: none; } .qz-thing, .qz-gap { forced-color-adjust: none; } }
 @media print { .qz-stage { display: block; min-height: 0; } .qz-pile, .qz-street { display: none; } }
+
+.qz .vb-line { color: var(--cream); }
+
+/* ---- classic view: the same round as a plain page. What stands on the barricade and what is missing is said in words ---- */
+html[data-view=classic] .qz-stage { display: block; box-sizing: border-box; min-height: 0; max-width: 860px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 38px) 28px; overflow: visible; border-radius: 0 0 18px 18px; background: #fffdf8; color: #172b3b; text-align: start; } html[data-view=classic] .qz *, html[data-view=classic] .qz *::before, html[data-view=classic] .qz *::after { animation: none !important; transition: none !important; }
+html[data-view=classic] :is(.qz-street, .qz-dawn, .qz-pile, .qz-fall, .qz-face), html[data-view=classic] .qz-stage::before, html[data-view=classic] .qz-sky::before, html[data-view=classic] .qz-plank::before { display: none; }
+html[data-view=classic] .qz-top { position: relative; } html[data-view=classic] .qz-top .breadcrumb { display: block; padding: 0 0 12px; } html[data-view=classic] .qz-top .breadcrumb :is(a, span, li) { color: #172b3b; } html[data-view=classic] .qz-leave { top: -6px; z-index: 3; color: #172b3b; }
+html[data-view=classic] .qz-sky { padding: 0; } html[data-view=classic] .qz-sky > *, html[data-view=classic] .quiz-explanation > * { max-width: 62ch; margin-inline: 0; } html[data-view=classic] .qz-sky .qz-count { margin-inline-end: 44px; font-size: 1rem; }
+html[data-view=classic] .qz-stage .qz-sky :is(h1, h2, p, small, b, span), html[data-view=classic] .qz-stage :is(.qz-note, .qz-consent, #qz-shut, #share-feedback) { color: #172b3b; text-wrap: pretty; } html[data-view=classic] .qz-stage .qz-sky h2 { margin: 6px 0 16px; font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.35; } html[data-view=classic] .qz-stage .qz-sky h1 { margin: 8px 0 12px; font-size: clamp(1.9rem, 6vw, 2.6rem); }
+html[data-view=classic] .qz-sky .qz-asked { margin: 2px 0 8px; font-size: 1.05rem; } html[data-view=classic] .qz-sky .qz-voice { justify-content: flex-start; } html[data-view=classic] .qz-sky .qz-why { font-size: 1.2rem; line-height: 1.6; } html[data-view=classic] .was-right .quiz-right-answer::before { color: #12663f; } html[data-view=classic] .is-setup .qz-sky > p { max-width: 62ch; }
+html[data-view=classic] .qz-deck { width: auto; margin: 0; padding: 12px 0 0; } html[data-view=classic] .quiz-options { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html[data-view=classic] .qz-plank { display: block; min-height: 54px !important; max-width: none; margin: 0; padding: 11px 20px; border: 1.5px solid #172b3b; border-radius: 12px; background: #fff; color: #172b3b; font-size: 1.15rem; font-weight: 600; line-height: 1.35; text-align: start; } html[data-view=classic] .qz-plank:hover { background: #f3ead6; } html[data-view=classic] .qz-plank kbd { display: none; } html[data-view=classic] .quiz-option .qz-t small { color: #46535f; font-size: 1rem; }
+html[data-view=classic] .qz-plank.is-main { margin-top: 12px; background: #172b3b; color: #fff; font-weight: 700; } html[data-view=classic] .qz-plank.is-main:hover { background: #28465c; }
+html[data-view=classic] .qz-standing { position: static; width: auto; height: auto; margin: 16px 0 0; clip: auto; overflow: visible; white-space: normal; color: #46535f; font-size: 1.05rem; line-height: 1.55; }
+html[data-view=classic] .qz-stage .qz-consent { max-width: 62ch; margin: 12px 0 0; } html[data-view=classic] :is(.qz-links, .qz-two) { justify-content: flex-start; } html[data-view=classic] :is(.qz-links button, .qz-two button, .qz-stage summary) { justify-content: flex-start; color: #8f1a25; } html[data-view=classic] .qz-two button { border-color: #8f1a25; }
+html[data-view=classic] .qz-pick { max-width: none; margin: 0 0 12px; } html[data-view=classic] .qz-pick button { border-color: #172b3b88; background: #fff; color: #172b3b; } html[data-view=classic] .qz-pick button[aria-pressed=true] { border-color: #172b3b; background: #172b3b; color: #fff; }
+html[data-view=classic] .qz .qz-deck .qz-sources ul { margin: 0; max-width: none; padding: 0; background: none; } html[data-view=classic] .qz .qz-deck .qz-sources a { color: #8f1a25; } html[data-view=classic] .qz-deck .share-bar { justify-content: flex-start; max-width: none; margin: 14px 0 0; } html[data-view=classic] .qz-deck .share-bar .share-more { border-color: #172b3b88; color: #172b3b; }
+html[data-view=classic] .qz-stage :is(button, a, summary):focus-visible { outline: 3px solid #b3202c; outline-offset: 2px; }
