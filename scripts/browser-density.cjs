@@ -25,12 +25,13 @@ const dir=path.join(process.env.SEARCH_ARTIFACT_DIR||'test-results','density');
    await p.evaluate(()=>window.SitePrivacy.choose({functional:false,analytics:false,media:false}));const save=p.locator('.page-top .bookmark-control');
    if(await save.count()){const b=await save.boundingBox();check(b.width>=44&&b.height>=44,`${lang}/${route}/${width} usable bookmark target`,b);check((await save.getAttribute('aria-pressed'))!==null,`${lang}/${route}/${width} bookmark retains state semantics`);}
    if(route==='screen'){
+    await p.evaluate(()=>{document.querySelector('.screen-lineage').closest('details').open=true});data.branches=await p.locator('.screen-branches article').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}}));data.lineage=await p.locator('.screen-lineage').boundingBox();
     check(data.branches.length===3,`${lang}/${width} all three adaptation formats retained`);
     check(await p.locator('.page-top h1 br').evaluateAll(es=>es.every(e=>getComputedStyle(e).display!=='none')),`${lang}/${width} title words retain their separator`);
     if(width>900){check(Math.max(...data.branches.map(x=>x.y))-Math.min(...data.branches.map(x=>x.y))<2,`${lang}/${width} concise side-by-side formats`,data.branches);check(data.lineage.height<440,`${lang}/${width} bounded format panel`,data.lineage);}
     check(await p.locator('.adaptation-compare-card').count()===4,`${lang}/${width} four comparison versions preserved`);
-    check(await p.locator('.screen-card').count()===10,`${lang}/${width} ten screen entries present`);
-    if(width<681)check(await p.locator('.screen-card').evaluateAll(es=>es.every(e=>e.querySelector(':scope > div').getBoundingClientRect().width>=e.getBoundingClientRect().width-36)),`${lang}/${width} screen cards give prose the full phone width`);
+    check(await p.locator('.screen-card').count()===10,`${lang}/${width} ten screen entries present`);check(await p.locator('.screen-card:visible').count()===1,`${lang}/${width} one screen entry open at a time`);
+    if(width<681)check(await p.locator('.screen-card:visible').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().width>=innerWidth-40)),`${lang}/${width} screen cards give prose the full phone width`);
     await p.screenshot({path:path.join(dir,`${lang}-screen-${width}-full.png`),fullPage:true});
     await p.screenshot({path:path.join(dir,`${lang}-screen-${width}-entry.png`)});
    }
