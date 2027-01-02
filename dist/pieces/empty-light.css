@@ -52,3 +52,5 @@
   .el-mics i { height: 38%; margin-left: 46px; } .el-switch span { padding-inline: 16px; font-size: 1rem; } .el-desk { width: calc(100% - 36px); gap: 20px; padding-top: 22px; } .el-take h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .el-take p { font-size: 1.2rem; margin-bottom: 14px; } .el-small { line-height: 1.45; } .el-pick label span { padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .el * { transition: none !important; } }
+/* The bar and the classic view, in place of the bridge. */
+.el .vb-line { color: var(--cream, #fff4e0); } .el .classic-room { width: min(1040px, 100% - 32px); margin-top: 18px; } .el .classic-room h2 { color: #172b3b; font-size: 1.6rem; text-shadow: none; } .el .classic-room a:focus-visible { outline-color: #b3202c; }

@@ -38,6 +38,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .ti * { animation: none !important; transition: none !important; } }
 html[data-contrast] .ti :is(p, h2, h3) { color: #fff; }
+/* The bar stands between the people and the foot, and the classic view in their place. */
+.ti .vb-line { color: var(--cream); } .ti .classic-room { width: min(1040px, 100% - 32px); margin-top: 16px; } .ti .classic-room a:focus-visible { outline-color: #b3202c; }
+@media (max-width: 680px) { .ti :is(.view-bar, .classic-room) { order: 2; } }
 
 /* The words under the scene, side by side. */
 .character-profile[data-profile-id] { max-width: none; width: min(1560px, 100% - 48px); padding-block: 32px 0; }

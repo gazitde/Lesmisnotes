@@ -54,3 +54,5 @@
 }
 @media (max-width: 360px) { .ov-who { width: calc(var(--w) * .32px * var(--s)); } .ov-who.is-marius { --x: 14%; } .ov-who.is-eponine { --x: 86%; } .ov-who span { padding-inline: 7px; font-size: .875rem; } }
 @media (prefers-reduced-motion: reduce) { .ov * { transition: none !important; } }
+/* The bar and the classic view, between the stage and the recordings. */
+.ov .vb-line { color: var(--cream, #fff4e0); } .ov .classic-room { width: min(1040px, 100% - 32px); margin-top: 18px; } .ov .classic-room h2 { color: #172b3b; font-size: 1.6rem; text-shadow: none; } .ov .classic-room :is(a, button):focus-visible { outline-color: #b3202c; }
