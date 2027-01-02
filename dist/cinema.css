@@ -318,7 +318,6 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 .quiz-track:has(.figure-group) { min-height: 178px; } .track-emblem:has(.figure-group) { display: block; height: 156px; inset-block: auto 8px; top: auto; width: auto; } .track-emblem .figure-group { height: 100%; }
 .quiz-reaction { float: inline-end; height: 130px; margin-inline-start: 18px; } .quiz-explanation::after { content: ''; display: block; clear: both; }
 .badge-art .figure-group { height: 230px; }
-.inn-sign { position: relative; } .inn-hosts { display: block; height: 260px; width: auto; margin: -8px auto 12px; }
 .watch-now { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 34px; align-items: center; margin-bottom: 34px; padding: 30px; border-radius: 22px; background: radial-gradient(90% 120% at 90% 20%, #1c3a4c, var(--night)); color: var(--cream); }
 .watch-now h2 { margin: 0 0 8px; color: #fff; } .watch-now ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 30px; } .watch-now li { break-inside: avoid; }
 .watch-now li a { display: grid; min-height: 56px; align-content: center; padding: 6px 0; border-bottom: 1px solid #ffffff1f; color: #fff; text-decoration: none; } .watch-now li a:hover b { text-decoration: underline; text-underline-offset: 4px; } .watch-now li span { color: #b9cad6; font-size: .92rem; }
@@ -358,12 +357,10 @@ html[lang=he] .which-page h1, html[lang=he] .which-page h2 { font-family: LesMis
 @media (max-width: 680px) { .atlas-france .place-node strong { white-space: nowrap; } }
 
 /* Dishes, letters and small group portraits. */
-.recipe-dish-art { display: grid; place-items: center; padding: 20px; border-radius: 22px; background: radial-gradient(circle at 50% 45%, #8d5236, #3b1c12 80%); }
-.recipe-dish-art .inn-food-art { width: 100%; max-width: 340px; height: auto; filter: drop-shadow(0 16px 18px #0007); }
 .contact-postmark { float: inline-end; width: 96px; height: 96px; margin: 0; margin-inline-start: 18px; border: 0; border-radius: 50%; background: url(/assets/cast/gavroche-face.webp) center / 100% no-repeat, radial-gradient(circle at 50% 35%, #7f9a5f, #33452b); transform: none; }
 .moments-header .figure-group { flex: 0 0 170px; height: 170px; } .people-heading .figure-group { flex: 0 0 200px; height: 190px; }
 .map-invitation-art img { width: 100%; height: auto; }
-@media (max-width: 680px) { .moments-header { display: block; } .moments-header .figure-group, .people-heading .figure-group { flex-basis: 120px; height: 130px; } .recipe-dish-art { padding: 14px; margin-bottom: 18px; } }
+@media (max-width: 680px) { .moments-header { display: block; } .moments-header .figure-group, .people-heading .figure-group { flex-basis: 120px; height: 130px; } }
 @media (max-width: 680px) { .explore-menu#explore-menu { max-height: calc(100dvh - 290px); min-height: 260px; } .explore-menu#explore-menu a { padding-block: 9px; } }
 /* The pair */
 .which-duo .which-winner { display: flex; align-items: flex-end; justify-content: center; } .which-duo .which-winner img { height: 92%; max-width: 56%; margin-inline: -3%; } .which-duo .which-winner .is-second { animation-delay: .25s; transform-origin: bottom; }

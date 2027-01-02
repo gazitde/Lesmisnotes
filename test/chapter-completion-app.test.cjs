@@ -9,7 +9,7 @@ function boot(language){
  const app={innerHTML:'',addEventListener(){}},storage=data=>({getItem:key=>data.get(key)||null,setItem:(key,value)=>data.set(key,value),removeItem:key=>data.delete(key)});
  const ctx={console,URLSearchParams,localStorage:storage(disk),sessionStorage:storage(session),setTimeout:()=>1,clearTimeout(){},document:{documentElement:{},title:'',head:{appendChild(){}},createElement:()=>({setAttribute(){}}),addEventListener(){},querySelectorAll:()=>[],getElementById:id=>id==='app'?app:node(id),querySelector:selector=>selector.startsWith('#')?node(selector.slice(1)):{...node(selector),addEventListener(){}}},location:{pathname:`/${language}/novel-journey/`,search:'',hash:'',origin:'https://example.test'},history:{state:null}};
  ctx.history.replaceState=ctx.history.pushState=(state,_,href)=>{const url=new URL(href,ctx.location.origin);Object.assign(ctx.location,{pathname:url.pathname,search:url.search,hash:url.hash});ctx.history.state=state};ctx.window=ctx;ctx.scrollTo=()=>{};ctx.addEventListener=(name,fn)=>listeners[name]=fn;vm.createContext(ctx);
- for(const name of ['research','extras','character-profiles-data','character-profiles','quiz-engine','seo','policies','privacy','site-config','analytics','places-data','places','recipes-data','recipes','search','chapter-completion'])vm.runInContext(code(name),ctx);
+ for(const name of ['research','extras','character-profiles-data','character-profiles','quiz-engine','seo','policies','privacy','site-config','analytics','places-data','places','recipes-data','recipes','search','chapter-completion','pieces','pieces/book-shelf'])vm.runInContext(code(name),ctx);
  vm.runInContext(code('app').replace(/\}\)\(\);\s*$/,expose),ctx);
  const api=ctx.__completionTest;api.cache(JSON.parse(fs.readFileSync(path.join(root,'dist/reading/part-1.json'),'utf8')));
  return {ctx,api,app,disk,session,listeners,focused:()=>focused};
@@ -95,7 +95,9 @@ for(const language of ['he','en'])test(`reading progress is visible before chapt
   api.navigateReader(href);
   const html=app.innerHTML;
   assert.equal((html.match(/id="chapter-progress-title"/g)||[]).length,1);
-  assert.ok(html.indexOf('class="chapter-progress"') < html.indexOf('id="reading-current"'));
+  // On the entrance the progress closes the shelf itself; inside a chapter it still comes before the reading view.
+  if(href.includes('focus'))assert.ok(html.indexOf('class="chapter-progress"') < html.indexOf('id="reading-current"'));
+  else{const before=html.slice(html.indexOf('id="reading-current"'),html.indexOf('class="chapter-progress"'));assert.equal((before.match(/<details/g)||[]).length,(before.match(/<\/details>/g)||[]).length,'Progress is never folded away')}
   assert.ok(html.indexOf('data-completion-progress') < html.indexOf('class="reader-settings"'));
  }
 });

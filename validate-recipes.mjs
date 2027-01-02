@@ -8,7 +8,7 @@ const nodes=new Map(data.recipes.map(r=>['recipe-'+r.id,{focus(){focused=r.id},s
 const context={window:null,document:{body:{dataset:{}},getElementById:id=>nodes.get(id)}};
 context.window=context;context.addEventListener=(t,f)=>callbacks[t]=f;context.print=()=>prints++;
 vm.createContext(context);
-for(const f of ['recipes-data.js','recipes.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),context);
+for(const f of ['recipes-data.js','recipes.js','pieces.js','pieces/inn-table.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),context);
 assert.deepEqual(JSON.parse(JSON.stringify(context.RECIPE_CONTENT)),data);checks++;
 ok(data.recipes.length===5,'Four dishes plus optional loaf');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('’','’').replaceAll("'",'&#39;');
@@ -51,7 +51,7 @@ ok(!context.InnKitchen.handle({ctrlKey:true,target:{closest:s=>s==='a[data-recip
 context.document.body.dataset.printRecipe='warm-brie';context.InnKitchen.page('en');ok(!context.document.body.dataset.printRecipe,'Navigation resets print target');
 for(const r of data.recipes){for(const kind of ['ingredient','step']){const key=r.id+':'+kind+':0';context.InnKitchen.change({target:{dataset:{recipeCheck:key},checked:true}});for(const lang of ['he','en'])ok(context.InnKitchen.page(lang).includes('data-recipe-check="'+key+'" checked'),'Checks survive language changes');context.InnKitchen.change({target:{dataset:{recipeCheck:key},checked:false}});ok(!context.InnKitchen.page('en').includes('data-recipe-check="'+key+'" checked'),'Unchecked state survives rendering');}}
 ok(!context.InnKitchen.change({target:{dataset:{}}}),'Other form controls remain unaffected');
-const code=fs.readFileSync('dist/recipes.js','utf8'),css=fs.readFileSync('dist/recipes.css','utf8');
+const code=fs.readFileSync('dist/recipes.js','utf8')+fs.readFileSync('dist/pieces/inn-table.js','utf8'),css=fs.readFileSync('dist/recipes.css','utf8');
 ok(!/localStorage|sessionStorage|fetch\(|XMLHttpRequest|sendBeacon/.test(code),'No recipe storage or outbound requests');
 ok(css.includes('@media print'),'Print layout');ok(css.includes(':focus-visible'),'Keyboard focus');
 for(const r of data.recipes)ok(css.includes(`[data-print-recipe="${r.id}"]`),'Individual print selector');

@@ -11,7 +11,7 @@ for(const lang of ['en','he']){
  const page=slug=>fs.readFileSync('dist/'+lang+'/'+slug+'/index.html','utf8');
  test(lang+' full-year calendar follows Hugo’s complete chapter order and includes a real PDF',()=>{
   const html=page('reading-2027');
-  const days=Array.from(html.matchAll(/<div class="season-days">(.+?)<\/div>/g),m=>m[1]);
+  const days=Array.from(html.matchAll(/<div class="yl-days">(.+?)<\/div>/g),m=>m[1]);
   assert.equal(days.length,12);
   let n=0;
   for(const [m,list] of days.entries()){

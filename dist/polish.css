@@ -360,11 +360,6 @@ html[lang=he] .interest-home .hero-copy h1{font-size:clamp(2.7rem,4.5vw,4.1rem)}
 .character-profile .profile-next{margin-top:28px;padding-top:24px}
 .character-profile .profile-prose p{margin-bottom:20px}
 .char-detail{min-height:0;padding:26px}
-.inn-page{padding-top:26px}
-.inn-welcome{gap:30px;margin-bottom:24px}
-.inn-before-cooking{gap:28px;margin:24px 0 30px;align-items:start}
-.inn-recipe{padding:24px;margin-bottom:28px}
-.inn-checkout{margin-block:32px}
 .places-opening{gap:30px;margin-bottom:28px}
 .place-essay{gap:30px;padding-bottom:36px;margin-bottom:36px;align-items:start}
 .geo-explorer{margin-bottom:36px}

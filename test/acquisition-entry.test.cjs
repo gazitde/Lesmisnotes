@@ -23,7 +23,7 @@ for(const lang of ['he','en'])for(const route of routes)test(`${lang}/${route}: 
 test('new crosslinks and answer have no state, media loading or measurement side effects',()=>{
  const start=source.indexOf('function acquisitionNext('),end=source.indexOf('function screenPage(',start),helpers=source.slice(start,end);
  for(const forbidden of ['localStorage','sessionStorage','fetch(','A.track','setSpoilers','<iframe','autoplay'])assert(!helpers.includes(forbidden),forbidden);
- assert(source.includes("readerSelection().level==='root'?acquisitionNext('novel-journey'):''"));
+ assert(source.includes("root=readerSelection().level==='root'")&&source.includes("${root?readingLocator()+`<div class=\"wrap\">${acquisitionNext('novel-journey')}</div>`:"),'The next steps show on the entrance only, never inside a chapter');
 });
 test('complete reading and musical collections remain intact',()=>{
  const w={};vm.runInNewContext(fs.readFileSync('dist/extras.js','utf8'),{window:w});
