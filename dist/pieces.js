@@ -11,3 +11,28 @@ window.PieceStage={
 // Moving between pages without a reload: bring the part that the new page needs.
 function fetchPiece(name){return asked[name]??=new Promise((done,fail)=>{const v=(document.querySelector('script[src^="/pieces.js"]')?.src.split('?')[1]||''),q=v?'?'+v:'',s=document.createElement('script');if(!document.querySelector(`link[href^="/pieces/${name}.css"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=`/pieces/${name}.css${q}`;document.head.append(l)}s.src=`/pieces/${name}.js${q}`;s.onload=done;s.onerror=()=>{delete asked[name];fail()};document.head.append(s)})}
 })();
+/* Under every scene stands the same small bar: how it works, and the way to the classic view and back.
+   The classic view is the same content as plain lists, drawn only when a visitor asks for it. The choice is one for the whole site,
+   kept with the display settings (comfort.js), so it holds on the next page too.
+     html:  ViewBar.html({lang,how:[he,en],tools:''})            goes right after the scene, in the built page
+     mount: ViewBar.mount(el,{stage,get,set,classic(room,chosen)})  el holds the scene and the bar; returns the cleanup
+       stage    the element (or a list) of the scene, hidden while the classic view is on
+       get()    what is chosen in the scene now; set(x) chooses it there. Both may be left out.
+       classic(room,chosen)  fills the room and may return {get(),end()} */
+(()=>{'use strict';
+const on=()=>typeof document!=='undefined'&&document.documentElement.dataset.view==='classic';let count=0;
+window.ViewBar={on,
+ html({lang='he',how,tools=''}){const t=(a,b)=>lang==='he'?a:b,id='vb-'+(++count);return `<div class="view-bar" data-view-bar>${how?`<button type="button" class="vb-button" data-vb-how aria-expanded="false" aria-controls="${id}"><b aria-hidden="true">?</b>${t('איך זה עובד','How this works')}</button>`:''}${tools}<button type="button" class="vb-button vb-switch" data-vb-switch aria-pressed="false"><i aria-hidden="true"></i>${t('תצוגה קלאסית','Classic view')}</button>${how?`<p class="vb-line" id="${id}" hidden>${t(...how)}</p>`:''}</div>`},
+ mount(el,{stage,get,set,classic}){const bar=el.querySelector('[data-view-bar]');if(!bar)return ()=>{};const parts=[stage].flat().filter(Boolean),sw=bar.querySelector('[data-vb-switch]');let room=null,live=null;
+  function draw(byHand){const c=on();sw.setAttribute('aria-pressed',c);if(c===!!room)return;
+   if(c){room=document.createElement('div');room.className='classic-room';const chosen=get?.();live=classic(room,chosen)||{};bar.before(room);for(const p of parts)p.classList.add('vb-off');live.ready?.()}
+   else{const chosen=live?.get?.();live?.end?.();live=null;room.remove();room=null;for(const p of parts)p.classList.remove('vb-off');if(chosen!==undefined)set?.(chosen)}
+   if(byHand){const top=(room||parts[0])?.getBoundingClientRect().top;if(top<70)window.scrollBy(0,top-90)}}
+  const click=e=>{const how=e.target.closest('[data-vb-how]');if(how){const line=bar.querySelector('.vb-line');line.hidden=!line.hidden;how.setAttribute('aria-expanded',!line.hidden);return}
+   if(e.target.closest('[data-vb-switch]')){draw.hand=true;window.Comfort?.view(!on());draw.hand=false;sw.focus({preventScroll:true})}};
+  const change=()=>draw(draw.hand);bar.addEventListener('click',click);window.addEventListener('viewchange',change);draw();
+  return ()=>{bar.removeEventListener('click',click);window.removeEventListener('viewchange',change);live?.end?.();room?.remove();room=null}}
+};
+// Filter chips for a classic list: one choice out of a few. items: [[value,label,count]]
+window.ViewBar.chips=(name,label,items,chosen)=>`<fieldset class="classic-chips"><legend>${label}</legend>${items.map(([v,text,n])=>`<label><input type="radio" name="${name}" value="${v}"${v===chosen?' checked':''}><span>${text}${n==null?'':` <small>${n}</small>`}</span></label>`).join('')}</fieldset>`;
+})();
