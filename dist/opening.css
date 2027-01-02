@@ -89,7 +89,7 @@ html[dir=ltr] .opening-set::after { background: linear-gradient(to right, #08121
 .opening-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .opening-play, .opening-go { display: inline-flex; align-items: center; min-height: 60px; border-radius: 99px; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s; }
 .opening-play { gap: 14px; padding: 7px; padding-inline-end: 28px; background: #d3202f; color: #fff; box-shadow: 0 10px 34px #d3202f66; line-height: 1.25; }
-.opening-play small { display: block; font-size: .875rem; font-weight: 400; color: #fff; } .opening-play:hover { background: #ee2c3c; transform: scale(1.03); }
+.opening-play small { display: block; font-size: .875rem; font-weight: 400; color: #fff; } .opening-play:hover { background: #b81825; transform: scale(1.03); }
 .opening-play i { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff; } .opening-play i::before { content: ''; margin-left: 4px; border-block: 9px solid transparent; border-left: 15px solid #d3202f; }
 .opening-go { padding: 8px 24px; border: 1.5px solid #fff4e0a6; background: #0b172080; color: #fff4e0; } .opening-go:hover { background: #fff4e0; color: #172b3b; }
 .opening :is(a, button):focus-visible { outline: 3px solid #ffd9a0; outline-offset: 3px; }

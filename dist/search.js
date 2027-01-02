@@ -386,7 +386,8 @@
     list.sort((a, b) => b.score - a.score || (a.doc.kind === 'section') - (b.doc.kind === 'section') || a.doc.title[lang].localeCompare(b.doc.title[lang], lang));
     const extra = {}; if (fixes.size && list.length) {
       const shown = list.slice(0, 5).flatMap(hit => hit.doc.title[lang].split(/[\s·:,/]+/));
-      extra.corrected = terms.map(term => fixes.has(term) ? shown.find(word => normalize(word) === fixes.get(term)) || fixes.get(term) : term).join(' ');
+      const typed = String(query).split(/\s+/);
+      extra.corrected = terms.map(term => fixes.has(term) ? shown.find(word => normalize(word) === fixes.get(term)) || fixes.get(term) : typed.find(word => normalize(word) === term) || term).join(' ');
     } if (partial) extra.partial = true;
     return { results: list.slice(0, Math.max(0, limit)), total: list.length, ...extra };
   }
