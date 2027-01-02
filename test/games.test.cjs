@@ -61,6 +61,20 @@ test('every station of the sewers but the last has four more details, and the en
  for(const x of [...Object.values(S.more).flat(),...S.side.flatMap(x=>[x.t,x.s])]){assert.match(x[0],/[א-ת]/);assert.doesNotMatch(x[1],/[א-ת]/);assert.doesNotMatch(x.join(''),/[—–]/)}
  for(const x of S.side)assert.ok(chapters.has('p5-b'+x.at.replace('.','-c')),x.at);
 });
+test('five journeys through the sewers take a different road each time, and the way through is always the widest that is open',()=>{
+ const W=c.Sewers,views={window:{}};vm.runInNewContext(code('sewers-views'),views);const V=views.window.SEWER_VIEWS,K=W.corners;
+ for(const [id,[set,,bars,ok]] of Object.entries(K)){const open=Object.entries(V[set].arch).filter(([k])=>k!==bars).sort((a,b)=>b[1][2]-a[1][2]);assert.equal(open[0][0],ok,id);assert.ok(open.length<2||open[0][1][2]>open[1][1][2]*1.3,'The eye can tell: '+id)}
+ for(let round=0;round<200;round++){const memo={n:0,d:{},e:{},j:{},h:1},met=new Set(),roads=new Set();for(let n=0;n<5;n++){memo.n=n;const p=W.plan(memo),legs=p.filter(x=>x.c).map(x=>x.c);
+  assert.equal([...new Set(p.map(x=>x.i))].join(),'0,1,2,3,4,5,6,7,8','Hugo’s order');assert.equal(p.filter(x=>x.p).length,1,'One patrol');assert.ok(p.every((x,i)=>!i||p[i-1].i<=x.i));assert.equal(legs.length,n===0?1:n===4?3:2);
+  for(const l of legs){assert.ok(!met.has(l),`journey ${n+1}: ${l} again`);met.add(l);memo.j[l]=n+1}roads.add(JSON.stringify(p))}
+ assert.equal(roads.size,5)}
+ assert.equal(JSON.stringify(W.plan({n:0,j:{}})),JSON.stringify(W.plan({n:0,j:{}})),'The first is the same for everybody');
+});
+test('the last words of a journey tell what happened in it',()=>{
+ const W=c.Sewers,base={oil:.8,outs:0,heard:0,wrong:0,dips:0,bread:true,tear:true},seen=new Set();
+ for(const o of [{},{oil:.5},{oil:.2},{outs:1,oil:.3},{heard:1},{heard:2},{heard:4},{wrong:1},{wrong:3},{dips:2},{bread:false},{tear:false},{wrong:2,heard:2}])for(const he of [true,false]){const j={...base,...o},v=W.verdict(j,he),all=v.light+' '+v.says.join(' ')+' '+W.boast(j,he);assert.ok(v.says.length>=1&&v.says.length<=2);assert.equal(/[א-ת]/.test(all),he);assert.doesNotMatch(all,/[—–!]|undefined/);seen.add(he+v.light+v.says.join())}
+ assert.equal(seen.size,26);
+});
 test('what is remembered is listed in the privacy page, and erased with the rest',()=>{
  const d={window:{}};vm.createContext(d);vm.runInContext(code('policies'),d);const listed=d.window.SITE_POLICIES.storageInventory.map(x=>x.key);
  const keys=code('privacy').match(/const OPTIONAL=\[(.*?)\]/)[1].match(/barricade-[a-z0-9-]+/g);
