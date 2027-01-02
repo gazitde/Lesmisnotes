@@ -23,7 +23,7 @@ html[lang=he] .world-page h1, html[lang=he] .world-page h2, html[lang=he] .world
 .world-now, .world-shows { list-style: none; margin: 0; padding: 0; }
 .world-now a { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 50px; padding: 8px 12px; margin-inline: -12px; border-radius: 10px; color: #fff; text-decoration: none; border-bottom: 1px solid #ffffff14; }
 .world-now a:hover { background: #ffffff14; }
-.world-now span { color: #b9cad6; font-size: .92rem; text-align: end; }
+.world-now span { color: #b9cad6; font-size: 1rem; text-align: end; }
 .world-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #d6e4f0; flex: none; }
 .world-dot.is-now { background: #ff5454; box-shadow: 0 0 0 4px #ff545433; }
 .world-dot.is-coming { background: #ffc45c; }
@@ -32,9 +32,9 @@ html[lang=he] .world-page h1, html[lang=he] .world-page h2, html[lang=he] .world
 .world-show-head { display: grid; gap: 2px; }
 .world-show-head b { color: #fff; font-size: 1.08rem; }
 .world-show.is-now .world-show-head b { color: #ff9c95; } .world-show.is-coming .world-show-head b { color: #ffd488; }
-.world-show-head span { color: #b9cad6; font-size: .94rem; }
+.world-show-head span { color: #b9cad6; font-size: 1rem; }
 .world-show p { margin: 8px 0 0; line-height: 1.65; color: #f2ede2; }
-.world-show .world-show-meta { display: grid; gap: 2px; font-size: .875rem; color: #a9bcc9; }
+.world-show .world-show-meta { display: grid; gap: 2px; font-size: 1rem; color: #a9bcc9; }
 .world-show-meta a { display: inline-block; padding-block: 3px; color: #c8dbe7; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .world-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
 .world-page button.world-seen, .world-actions button, .world-mine-actions button, .world-play { min-height: 46px; padding: 8px 20px; border-radius: 99px; border: 1px solid #ffffff55; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
@@ -73,6 +73,10 @@ html[lang=he] .world-page h1, html[lang=he] .world-page h2, html[lang=he] .world
 .world-countries h3 { margin: 0 0 2px; font-size: 1.02rem; color: var(--editorial-ink); }
 .world-countries ul { list-style: none; margin: 0; padding: 0; } .world-countries li { line-height: 1.4; color: var(--editorial-muted); font-size: .9rem; }
 .world-countries a { display: inline-block; padding-block: 6px; color: var(--editorial-accent); text-underline-offset: 4px; font-size: 1rem; }
+.world-page .view-bar { margin-top: 10px; } .world-page .view-bar select { max-width: 13rem; border-radius: 99px; }
+.world-page .classic-room { margin-top: 20px; } .classic-room h1 { margin: 0 0 12px; color: #172b3b; font-size: 1.6rem; line-height: 1.25; }
+.world-line { display: block; font-weight: 400; } .classic-room .world-dot.is-coming { background: #e09a1c; } .world-more { padding: 6px 10px 12px; } .world-more p { margin: 0 0 8px; max-width: 70ch; }
+.world-page .classic-room .world-seen { display: inline-block; width: auto; border-color: #12382f; }
 .world-toast { position: fixed; z-index: 60; bottom: 24px; left: 50%; transform: translate(-50%, 30px); margin: 0; padding: 12px 22px; border-radius: 99px; background: #fff; color: #172b3b; box-shadow: 0 8px 40px #0006; opacity: 0; pointer-events: none; transition: .25s; max-width: 90vw; overflow-wrap: anywhere; }
 .world-toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 1100px) { .world-time { grid-template-columns: auto minmax(0, 1fr); } .world-countries { columns: 3; } }

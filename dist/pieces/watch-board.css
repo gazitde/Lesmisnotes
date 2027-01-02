@@ -71,6 +71,9 @@ html[dir=ltr] .wb-month [data-step="-1"]::before, html[dir=rtl] .wb-month [data-
 /* Display type on both pages breathes a little between words. */
 .wb :is(h2, h3), .watch-page :is(h2, h3) { letter-spacing: -.01em; word-spacing: .08em; }
 
+.piece-watch-board .view-bar select { max-width: 13rem; min-height: 44px; padding: 4px 14px; border-radius: 99px; background: #fff; color: #172b3b; font: inherit; }
+.piece-watch-board .classic-room { margin-top: 18px; } .wb-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0 18px; } .piece-watch-board .classic-list p { max-width: 70ch; margin: 2px 0; } .wb-out { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* Haifa: the announcement with the curtain still down. */
 .watch-page .haifa-season { position: relative; overflow: hidden; margin: 0 0 46px; padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 48px) !important; padding-inline-end: clamp(200px, 30vw, 400px) !important; border: 0 !important; border-radius: 22px; background: linear-gradient(120deg, #23404f, #0f1d28) !important; color: var(--cream) !important; }
 .watch-page .haifa-season::before { content: ""; position: absolute; inset-block: -4px 0; inset-inline-end: -12px; width: clamp(170px, 26vw, 360px); background: url(/assets/sets/curtain.webp) 50% 100% / 106% 104% no-repeat; }

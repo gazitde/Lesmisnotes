@@ -27,7 +27,7 @@ Piece('watch-board',{
   <div class="wb-month"><button type="button" data-step="-1" aria-label="${t('החודש הקודם','Previous month')}"></button><p aria-live="polite"><b></b><span></span></p><button type="button" data-step="1" aria-label="${t('החודש הבא','Next month')}"></button></div></div>
   <div class="wb-board"><div class="wb-strip"><div class="wb-rail"><div class="wb-names" aria-hidden="true"></div><input type="range" min="0" value="0" step="1" aria-label="${t('חודש','Month')}"><img class="wb-runner" src="/assets/cast/gavroche-s.webp" width="33" height="95" alt="" loading="lazy" decoding="async"></div><div class="wb-lights" aria-hidden="true"><i class="wb-beam"></i><div class="wb-bars"></div></div></div></div>
   <div class="wb-wrap"><p class="wb-none" hidden><span></span> <button type="button" data-next></button></p><ol class="wb-tickets">${tickets.map(x=>ticket(x,lang)).join('')}</ol><p class="wb-more" hidden><button type="button" data-more></button></p>
-  <p class="wb-checked">${t(`${list.length} הפקות ב־${places} מדינות ואזורים, נכון ל־${day(D().checked,lang)}. לפני שמזמינים, בדקו את המועדים באתר התיאטרון.`,`${list.length} productions in ${places} countries and territories, as of ${day(D().checked,lang)}. Confirm dates with the theatre before you book.`)} <a href="/${lang}/world/">${t('כל ההפקות על הגלובוס, מ־1980','Every production on the globe, since 1980')}</a></p></div></section>`},
+  <p class="wb-checked">${t(`${list.length} הפקות ב־${places} מדינות ואזורים, נכון ל־${day(D().checked,lang)}. לפני שמזמינים, בדקו את המועדים באתר התיאטרון.`,`${list.length} productions in ${places} countries and territories, as of ${day(D().checked,lang)}. Confirm dates with the theatre before you book.`)} <a href="/${lang}/world/">${t('כל ההפקות על הגלובוס, מ־1980','Every production on the globe, since 1980')}</a></p></div></section>${window.ViewBar?.html({lang,how:['כל שורת אורות היא הפקה אחת, מהיום שבו היא עולה ועד שהיא יורדת. בחרו חודש, והכרטיסים שמתחת יראו מה מוצג אז ואיפה.','Each row of lights is one production, from its first day to its last. Choose a month, and the tickets below show what is on then and where.'],tools:`<select data-wb-jump aria-label="${t('לקפוץ לעיר','Jump to a city')}"><option value="">${t('לקפוץ לעיר','Jump to a city')}</option></select>`})||''}`},
  mount(el,ctx){let end=null,dead=false;const go=()=>{if(!dead&&el.isConnected){if(!el.querySelector('.wb'))el.innerHTML=this.html(ctx);end=live(el,ctx)}};
   if(D())go();else{const s=document.createElement('script');s.src='/world-data.js';s.onload=go;document.head.append(s)}
   return ()=>{dead=true;end?.()}}
@@ -39,6 +39,7 @@ function live(el,{lang}){const t=(he,en)=>lang==='he'?he:en,$=s=>el.querySelecto
  const name=i=>{const a=T0+i;return `${MON[lang][a%12]} ${Math.floor(a/12)}`};
  const plays=(x,i)=>!x.tba&&x.from<T0+i+1&&x.till>T0+i,inside=x=>where==='all'||x.r===where,at=i=>list.filter(x=>inside(x)&&plays(x,i));
  const home=()=>D().cities.find(c=>c.s===base);
+ let flat=null;
  range.max=N-1;root.classList.add('is-live');
  $('.wb-names').innerHTML=Array.from({length:N},(_,i)=>{const a=T0+i,k=a%12;return `<span${k===0||i===0?` data-year="${Math.floor(a/12)}"`:''}><b>${MON[lang][k]}</b><i>${k+1}</i></span>`}).join('');
  // The bars: each run takes the first row where it and its name fit.
@@ -67,7 +68,7 @@ function live(el,{lang}){const t=(he,en)=>lang==='he'?he:en,$=s=>el.querySelecto
  const spot=e=>{const b=strip.getBoundingClientRect(),x=(lang==='he'?b.right-e.clientX:e.clientX-b.left);return Math.max(0,Math.min(N-1,Math.floor(x/b.width*N)))};
  const on={
   input(e){if(e.target===range){lead='';month(+range.value)}},
-  change(e){if(e.target.name==='wb-region'){where=e.target.value;lead='';all=false;lay();draw()}else if(e.target.name==='wb-base'){base=e.target.value;lead='';draw()}},
+  change(e){if(e.target.matches('[data-wb-jump]')){if(e.target.value)find(e.target.value)}else if(e.target.name==='wb-region'){where=e.target.value;lead='';all=false;lay();draw()}else if(e.target.name==='wb-base'){base=e.target.value;lead='';draw()}},
   submit(e){e.preventDefault()},
   click(e){const s=e.target.closest('[data-step]'),n=e.target.closest('[data-next]');if(s){lead='';month(m+ +s.dataset.step)}else if(n){month(+n.dataset.next);range.focus({preventScroll:true})}else if(e.target.closest('[data-more]')){const n=ol.querySelectorAll('li:not([hidden])').length;all=true;draw();ol.querySelectorAll('li:not([hidden])')[n]?.querySelector('a').focus({preventScroll:true})}}
  };
@@ -77,5 +78,23 @@ function live(el,{lang}){const t=(he,en)=>lang==='he'?he:en,$=s=>el.querySelecto
  const down=e=>{if(e.button)return;drag=[e.clientX,e.pointerType!=='mouse'];if(!drag[1])pick(e)},move=e=>{if(!drag||Math.abs(e.clientX-drag[0])<8)return;drag[1]=false;drag[0]=-1e4;const i=spot(e);if(i!==m){lead='';month(i)}},up=e=>{if(drag&&drag[1]&&e.type==='pointerup')pick(e);drag=null};
  lights.addEventListener('pointerdown',down);lights.addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
  const ro=new ResizeObserver(()=>{if(strip.clientWidth!==width){lay();draw()}});ro.observe(strip);lay();draw();
- return ()=>{ro.disconnect();removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}}
+ // One city out of all of them: its first month on the board and its ticket in front, or its line in the plain list.
+ function find(id){if(flat)return flat(id);const x=byId.get(id);if(!inside(x))region_('all');lead=id;m=Math.max(0,Math.min(N-1,(x.tba?+x.p.f*12:Math.floor(x.from))-T0));all=x.tba;draw();const li=items.get(id);li.scrollIntoView({block:'center'});li.querySelector('a').focus({preventScroll:true})}
+ function region_(r){where=r;const i=$(`[name=wb-region][value=${r}]`);if(i)i.checked=true;lay()}
+ // Everything in one list, for a visitor who asked for it. Month and place come along from the board and go back to it.
+ function classic(room,c){const f={month:c.month,where:c.where,q:''},lands=[...new Map(list.map(x=>['cc-'+x.c.cc,L(x.c.c)]))].sort((a,b)=>a[1].localeCompare(b[1],lang)),opts=(a,on)=>a.map(([v,n])=>`<option value="${v}"${v===on?' selected':''}>${esc(n)}</option>`).join('');let mark=c.lead;
+  const month=(x,i)=>x.tba?Math.floor((T0+i)/12)===+x.p.f:plays(x,i),order=lang==='he'?[...list.filter(x=>x.tba),...list.filter(x=>!x.tba)]:list,low=s=>s.toLowerCase().replace(/[׳״'’"]/g,''),text=x=>low([x.c.n.he,x.c.n.en,x.c.c.he,x.c.c.en,L(x.p.v)].join(' '));
+  room.innerHTML=`<h3>${t('כל ההפקות ברשימה אחת','Every production in one list')}</h3><p><button type="button" class="vb-button" data-back>${t('חזרה אל לוח האורות','Back to the board of lights')}</button></p><div class="wb-filters"><label class="classic-find">${t('חודש','Month')}<select data-f="month">${opts([['',t('כל החודשים','Every month')],...Array.from({length:N},(_,i)=>[String(i),name(i)])],f.month)}</select></label><label class="classic-find">${t('מדינה או אזור','Country or region')}<select data-f="where">${opts([['all',t('בכל העולם','Everywhere')],['europe',t('ישראל ואירופה','Israel and Europe')],['america',t('אמריקה','The Americas')],['asia',t('אסיה והפסיפיק','Asia and the Pacific')],...lands],f.where)}</select></label><label class="classic-find">${t('לחפש עיר או תיאטרון','Find a city or theatre')}<input type="search" data-f="q" autocomplete="off"></label></div><p class="classic-count" role="status"></p><ol class="classic-list"></ol>`;
+  const r=s=>room.querySelector(s);
+  function draw(){const on=order.filter(x=>(f.where==='all'||x.r===f.where||'cc-'+x.c.cc===f.where)&&(f.month===''||month(x,+f.month))&&text(x).includes(f.q));
+   r('ol').innerHTML=on.map(x=>`<li data-id="${esc(x.p.id)}" tabindex="-1"${x.p.id===mark?' aria-current="true"':''}><b><a href="/${lang}/world/${x.c.s}/">${esc(L(x.c.n))}</a></b>, ${esc(L(x.c.c))}<p><b>${esc(when(x,lang))}</b></p><p><bdi>${esc(L(x.p.v).replace(/ \(since .*$/,''))}</bdi>${x.p.l?`. ${t('ב'+L(x.p.l),'In '+L(x.p.l))}`:''}</p><p>${esc(L(x.p.h))}</p><a class="wb-out" href="${esc(official(x.p))}" target="_blank" rel="noopener noreferrer">${PRESS.test(official(x.p))?t('למקור','Source'):t('לכרטיסים ולפרטים','Tickets and details')}<span class="wb-sr"> ${esc(L(x.c.n))} ${t('(נפתח בלשונית חדשה)','(opens in a new tab)')}</span></a></li>`).join('');
+   r('.classic-count').textContent=on.length?t(`${on.length} מתוך ${list.length} הפקות`,`${on.length} of ${list.length} productions`):t('אין הפקה כזאת ברשימה. נסו חודש או מקום אחר.','Nothing in the list matches. Try another month or place.')}
+  const change=e=>{const k=e.target.dataset.f;if(!k)return;f[k]=k==='q'?low(e.target.value.trim()):e.target.value;draw()};
+  room.addEventListener('change',change);room.addEventListener('input',change);room.addEventListener('click',e=>{if(e.target.closest('[data-back]'))$('[data-vb-switch]').click()});
+  const land=()=>{const li=mark&&r(`[data-id="${mark}"]`);li?.scrollIntoView({block:'center'});return li};
+  flat=id=>{mark=id;Object.assign(f,{month:'',where:'all',q:''});for(const i of room.querySelectorAll('[data-f]'))i.value=f[i.dataset.f];draw();land()?.focus({preventScroll:true})};
+  draw();return {get:()=>({month:f.month,where:f.where.startsWith('cc-')?region(f.where.slice(3)):f.where,lead:mark}),end(){flat=null}}}
+ const jump=$('[data-wb-jump]');if(jump){const twice=s=>list.filter(x=>x.c.s===s).length>1;jump.insertAdjacentHTML('beforeend',[...list].sort((a,b)=>L(a.c.n).localeCompare(L(b.c.n),lang)).map(x=>`<option value="${esc(x.p.id)}">${esc(L(x.c.n)+(twice(x.c.s)?', '+when(x,lang):''))}</option>`).join(''))}
+ const view=window.ViewBar?.mount(el,{stage:['.wb-choose','.wb-month','.wb-board','.wb-none','.wb-tickets','.wb-more'].map($),get:()=>({month:m?String(m):'',where,lead}),set(c){lead=c.lead;m=+c.month;all=false;region_(c.where);draw()},classic});
+ return ()=>{view?.();ro.disconnect();removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}}
 })();
