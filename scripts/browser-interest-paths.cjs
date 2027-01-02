@@ -19,7 +19,7 @@ const routes={
 const optionalKeys=[
   'barricade-lang','barricade-listening','barricade-quiz-run',
   'barricade-bookmarks','barricade-last-journey','barricade-last-reading','barricade-completed-chapters-v1','barricade-world-seen','barricade-door'
-,'barricade-which','barricade-sewers','barricade-quiz-seen','barricade-which-seen','barricade-sewers-seen'];
+,'barricade-which','barricade-sewers','barricade-quiz-seen','barricade-which-seen','barricade-sewers-seen','barricade-comfort'];
 const consentKey='barricade-consent-v1';
 let checks=0,currentCase='startup';
 const check=(value,message)=>{assert.ok(value,`${currentCase}: ${message}`);checks++};

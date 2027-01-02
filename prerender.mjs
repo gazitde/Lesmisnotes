@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import {readingCalendar} from './scripts/reading-calendar.mjs';
 import {writeSearchData} from './scripts/search-data.mjs';
 import {guideForReaders} from './scripts/llms.mjs';
-const assetRevision=crypto.createHash('sha256').update(fs.readdirSync('dist').filter(n=>/\.(js|css)$/.test(n)).sort().map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')).digest('hex').slice(0,12);
+const assetRevision=crypto.createHash('sha256').update([...fs.readdirSync('dist'),...fs.readdirSync('dist/pieces').map(n=>'pieces/'+n)].filter(n=>/\.(js|css)$/.test(n)).sort().map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')).digest('hex').slice(0,12);
 const research=fs.readFileSync('dist/research.js','utf8');
 const extras=fs.readFileSync('dist/extras.js','utf8');
 const listeningPointers=fs.readFileSync('dist/listening-pointers.js','utf8');
