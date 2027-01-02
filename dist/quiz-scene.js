@@ -171,8 +171,8 @@ function act(action){
  else if(action==='quiz-share')controller?.shareImage();else if(action==='quiz-download-png')controller?.downloadImage()}
 // Every press on the page comes through app.js. Says whether it was the quiz's.
 function click(b){if(!app)return false;const d=b.dataset;
- if(d.quizTrack){track=d.quizTrack;update('',false);document.querySelector(`[data-quiz-track="${track}"]`)?.focus();return true}
- if(d.quizLength){length=Number(d.quizLength);update('',false);document.querySelector(`[data-quiz-length="${length}"]`)?.focus();return true}
+ if(d.quizTrack){track=d.quizTrack;update('',false);document.querySelector(`[data-quiz-track="${track}"]`)?.focus({preventScroll:true});return true}
+ if(d.quizLength){length=Number(d.quizLength);update('',false);document.querySelector(`[data-quiz-length="${length}"]`)?.focus({preventScroll:true});return true}
  if(d.quizOption!==undefined){if(run&&state()==='ask')answer(Number(d.quizOption));return true}
  if(d.action?.startsWith('quiz-')){act(d.action);return true}return false}
 // 1 to 4 choose, the arrows move between the planks, Enter goes on.
