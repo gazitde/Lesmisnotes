@@ -67,6 +67,14 @@
       "height": 220,
       "sha256": "f37365e63430a6e9ac372abfee44e6439885c2787c27e216bc96cf9bea3094d7",
       "modifications": "Proportional downscale and JPEG optimization only; no crop, retouching, or generative changes."
+    },
+    {
+      "localPath": "dist/assets/hugo-castle-with-angel-wall.webp",
+      "sourceLocalPath": "dist/assets/hugo-castle-with-angel.jpg",
+      "width": 1340,
+      "height": 839,
+      "sha256": "1d7dda4009119376150029afb367bbebbb9e948ed94cc5e032b286183a87f72a",
+      "modifications": "Proportional downscale to WebP for the wall of drawings on the Hugo page; no crop, retouching, or generative changes."
     }
   ]
 }

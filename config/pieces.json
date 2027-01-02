@@ -1,1 +1,30 @@
-{"israel":["israel-stage"],"watch":["watch-board"]}
+{
+ "israel": [
+  "israel-stage"
+ ],
+ "watch": [
+  "watch-board"
+ ],
+ "hugo": [
+  "hugo-walk",
+  "hugo-ink"
+ ],
+ "history": [
+  "reign"
+ ],
+ "special-events": [
+  "evenings"
+ ],
+ "screen": [
+  "reel"
+ ],
+ "novel-journey": [
+  "book-shelf"
+ ],
+ "reading-2027": [
+  "year-lights"
+ ],
+ "recipes": [
+  "inn-table"
+ ]
+}
