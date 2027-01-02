@@ -568,10 +568,10 @@
     return match && routeKinds[match[1]] === route ? { kind: match[1], key: match[2] } : null;
   }
   // Results can lead to one item on a page: a name, a price, a year, a section.
-  const ANCHOR = /^#(?:(?:name|legend|person|word|price|year|scene|cast|book)-[a-z0-9-]+|before-practical|seat-advice|show-calendar-title|haifa-season|watch-before-booking|at-home|cameri-1987|revival-1999|habima-2016|hebrew-words|read-in-hebrew|film-versus-stage)$/;
+  const ANCHOR = /^#(?:(?:name|legend|person|word|price|year|scene|cast|book)-[a-z0-9-]+|before-practical|seat-advice|show-calendar-title|haifa-season|watch-before-booking|at-home|cameri-1987|revival-1999|habima-2016|hebrew-words|read-in-hebrew|film-versus-stage|hugo-ink|before-family|watch-at-home|my-map|israel-listen-in-hebrew|israel-read-in-hebrew|valjean-24601|hist-ask-title|related-works)$/;
   function landOnAnchor() {
     const hash = root.location?.hash || '', element = ANCHOR.test(hash) && root.document.getElementById?.(hash.slice(1)); if (!element) return;
-    if (element.matches?.('details.legend')) element.open = true;
+    if (element.matches?.('details.legend,details.watch-fold')) element.open = true;
     element.setAttribute('tabindex', '-1'); element.focus({ preventScroll: true }); element.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function focusTarget(target) {

@@ -1,0 +1,29 @@
+/* The site map: topics as small pictures, then every page under its topic. Columns on wide screens, one plain list on a phone. */
+.sm { padding-block: 26px 60px; color: #172b3b; } .sm [hidden] { display: none !important; }
+.sm ul { margin: 0; padding: 0; list-style: none; }
+.sm-topics ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sm-topics a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 8px; padding-inline-end: 14px; border-radius: 18px; background: #172b3b; color: #fff4e0; text-decoration: none; transition: background .2s; }
+.sm-topics a:hover { background: #24445a; } .sm-topics img { flex: none; width: 76px; height: 60px; border-radius: 12px; object-fit: cover; object-position: 50% 30%; background: #35586b; } .sm-topics b { font-size: 1.15rem; line-height: 1.25; }
+.sm-tools { display: grid; grid-template-columns: minmax(240px, 1fr) auto; align-items: end; gap: 16px 28px; margin: 26px 0 18px; }
+.sm-find { display: grid; gap: 6px; } .sm-find span { font-weight: 700; } .sm-find input { box-sizing: border-box; width: 100%; min-height: 52px; padding: 8px 18px; border: 2px solid #172b3b; border-radius: 99px; background: #fff; color: #172b3b; font: inherit; font-size: 1.1rem; } .sm-find input::placeholder { color: #5b6873; opacity: 1; }
+.sm-tools .classic-chips { margin: 0; }
+.sm-safe { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; width: fit-content; cursor: pointer; } .sm-safe input { width: 24px; height: 24px; margin: 0; accent-color: #b3202c; }
+.sm-count { min-height: 1.6em; margin: 0 0 10px; font-weight: 700; } .sm-count:empty { min-height: 0; margin: 0; }
+.sm-none { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 20px; padding: 18px 22px; border-radius: 18px; background: #fff; font-size: 1.1rem; }
+.sm-list { columns: 3 380px; column-gap: 22px; }
+.sm-list > section { break-inside: avoid; margin: 0 0 22px; padding: 20px 24px 14px; border-radius: 20px; background: #fff; scroll-margin-top: 100px; }
+.sm-list > section:target { box-shadow: 0 0 0 3px #e0343f; } .sm-list h2 { margin: 0 0 6px; font-size: 1.7rem; line-height: 1.2; }
+.sm-pages > li { padding: 4px 0 8px; border-top: 1px solid #172b3b1f; }
+.sm-page { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-height: 44px; color: #172b3b; text-decoration: none; } .sm-page b { font-size: 1.14rem; line-height: 1.35; } .sm-page:hover b { color: #a8152a; text-decoration: underline; text-underline-offset: 5px; }
+.sm-page small { padding: 2px 10px; border-radius: 99px; font-size: .92rem; font-weight: 600; line-height: 1.5; } .sm-plot { background: #f6e3c0; color: #5a3406; } .sm-been { background: #dcebe2; color: #1b4a33; }
+.sm-pages ul { display: flex; flex-wrap: wrap; gap: 0 20px; } .sm-pages ul a { display: inline-flex; align-items: center; min-height: 44px; color: #8f1a25; text-decoration: underline; text-decoration-color: #8f1a2566; text-underline-offset: 5px; } .sm-pages ul a:hover { text-decoration-color: currentColor; }
+.sm-faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px 6px; padding: 12px 0 8px !important; border-top: 1px solid #172b3b1f; } .sm-faces a { display: grid; justify-items: center; gap: 4px; color: #172b3b; text-align: center; text-decoration: none; line-height: 1.25; } .sm-faces img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; background: #35586b; } .sm-faces b { font-size: 1rem; } .sm-faces a:hover b { text-decoration: underline; }
+.sm :is(a, button):focus-visible, .sm input:focus-visible { outline: 3px solid #b3202c; outline-offset: 3px; }
+@media (max-width: 1000px) { .sm-tools { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+ .sm { padding-block: 16px 40px; } .sm-topics ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .sm-topics a { gap: 9px; min-height: 60px; padding: 6px; border-radius: 14px; } .sm-topics img { width: 44px; height: 48px; border-radius: 10px; } .sm-topics b { font-size: 1.02rem; }
+ .sm-tools { margin: 20px 0 14px; } .sm-list > section { margin-bottom: 14px; padding: 16px 16px 8px; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sm-topics a { transition: none; } }
+@media (forced-colors: active) { .sm-list > section, .sm-topics a { border: 1px solid CanvasText; } }
+html[data-contrast] .sm-page small { border: 1px solid #000; }
